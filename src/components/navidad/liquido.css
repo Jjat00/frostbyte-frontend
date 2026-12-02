@@ -22,7 +22,9 @@
   isolation: isolate;
   overflow: hidden;
   min-height: 100svh;
-  padding: 1.25rem 0 2.5rem;
+  /* Arriba deja el alto del header fijo (como el pt-20 del Hero normal):
+     sin esto, en móvil la marca queda debajo del logo del header. */
+  padding: 5rem 0 2.5rem;
   background: var(--nv-flavor);
   transition: background-color 0.9s ease;
   color: var(--nv-ink);
