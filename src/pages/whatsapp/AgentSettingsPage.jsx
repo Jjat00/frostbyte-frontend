@@ -15,6 +15,7 @@ import {
   Pencil,
   Phone,
   Plus,
+  Receipt,
   RotateCcw,
   Save,
   Smile,
@@ -67,7 +68,14 @@ const CAPABILITIES = [
   },
 ];
 
-const TEXT_FIELDS = ['agent_name', 'tone_preset', 'tone', 'banned_words', 'owner_phones'];
+const TEXT_FIELDS = [
+  'agent_name',
+  'tone_preset',
+  'tone',
+  'banned_words',
+  'owner_phones',
+  'bookkeeping_phones',
+];
 
 const BLANK_TONE = { name: '', description: '', sample: '', persona: '' };
 
@@ -162,6 +170,7 @@ const AgentSettingsPage = () => {
         tone: settings.tone || '',
         banned_words: settings.banned_words || '',
         owner_phones: settings.owner_phones || '',
+        bookkeeping_phones: settings.bookkeeping_phones || '',
       });
     }
   }, [settings, draft]);
@@ -198,6 +207,7 @@ const AgentSettingsPage = () => {
           tone: data.tone || '',
           banned_words: data.banned_words || '',
           owner_phones: data.owner_phones || '',
+          bookkeeping_phones: data.bookkeeping_phones || '',
         });
         toast({ title: 'Listo, así queda' });
       },
@@ -527,6 +537,26 @@ const AgentSettingsPage = () => {
                   value={draft.owner_phones}
                   inputMode="tel"
                   onChange={(e) => setDraft({ ...draft, owner_phones: e.target.value })}
+                />
+              </Field>
+            </section>
+
+            {/* Gastos y compras por chat */}
+            <section className="fb-card p-4 md:p-5">
+              <div className="mb-4 flex items-center gap-2">
+                <Receipt className="h-4 w-4 text-secondary" />
+                <h2 className="text-sm font-semibold text-light">Gastos y compras</h2>
+              </div>
+              <Field
+                label="Números que pueden anotar gastos"
+                hint="Separados por coma, con indicativo. Desde estos números le cuentas por texto, nota de voz o foto de la factura lo que gastaste o compraste para el inventario, y lo anota: los gastos salen en Gastos y las compras suben el stock. Es aparte de los números del dueño: puedes dárselo a alguien del equipo sin que pueda cambiar cómo habla."
+              >
+                <input
+                  className={inputClass}
+                  value={draft.bookkeeping_phones}
+                  inputMode="tel"
+                  placeholder="573164277879"
+                  onChange={(e) => setDraft({ ...draft, bookkeeping_phones: e.target.value })}
                 />
               </Field>
             </section>
