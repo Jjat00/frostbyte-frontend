@@ -78,6 +78,7 @@ export const NAVIDAD_MENU_IMAGES = new Set([
   "salchipapa-criolla-de-carne",
   "salchipapa-de-carne",
   "salchipapa-dos-carnes",
+  "salchipapa-en-vaso",
   "salchipapa-especial-frostbyte",
   "shots",
   "shots-de-sabores",
