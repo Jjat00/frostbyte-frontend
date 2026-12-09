@@ -37,6 +37,7 @@ export const NAVIDAD_MENU_IMAGES = new Set([
   "gintonic",
   "granizado-de-chicle",
   "granizado-de-mandarina",
+  "granizado-pink-roos-whisky",
   "granizado-sabor-lujuria",
   "iced-latte",
   "jarra-de-mojito-13-l",

@@ -40,6 +40,7 @@ export const NAVIDAD_CUPS = {
   "granizado-sabor-lujuria": cup("lujuria", "Lujuria", ["#4a0a52", "#a3228f", "#f08ad6"]),
   // Desactivado en el panel el 2026-11-14 (lo reemplazó Lujuria); si vuelve, sale solo.
   venom: cup("venom", "Venom", ["#101014", "#3a3b46", "#9a9dab"]),
+  "granizado-pink-roos-whisky": cup("g-granizado-pink-roos-whisky", "Pink", ["#59012d", "#e12181", "#f799c8"]),
   "pecera-granizada": cup("pecera", "Pecera", ["#8e0f4a", "#e8366e", "#ffb347"]),
   "pecera-granizado-con-alcohol": cup("pecera-alcohol", "Pecera", ["#6e1230", "#d9481f", "#ffc56b"]),
   // Fuera de la carta a 2026-11-13; si vuelve a activarse, sale solo.
