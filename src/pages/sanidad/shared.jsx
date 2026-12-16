@@ -5,7 +5,7 @@ import { sanidadService } from '@/services/sanidad.service';
 import { useSanidadMutation } from '@/hooks/useSanidad';
 import { cn } from '@/lib/utils';
 import { Button, Choice, Field, Note, SelectMenu, Sheet, inputClass } from './ui';
-import { MOMENTOS, errorMessage, formatTemp, fueraDeRango, num, rangoTexto } from './utils';
+import { MOMENTOS, errorMessage, formatDate, formatTemp, fueraDeRango, num, rangoTexto } from './utils';
 
 /** Toast de éxito o error con el mensaje legible de la API. */
 export const useNotify = () => {
@@ -17,14 +17,14 @@ export const useNotify = () => {
   };
 };
 
-/** 'apertura' en la mañana, 'cierre' en la tarde (hora de Colombia). */
+/** 'apertura' de 6 a. m. a 3 p. m.; después y hasta las 6 a. m., 'cierre' (hora de Colombia). */
 const momentoSugerido = () => {
   const hour = Number(
     new Intl.DateTimeFormat('en-US', { timeZone: 'America/Bogota', hour: 'numeric', hourCycle: 'h23' }).format(
       new Date()
     )
   );
-  return hour < 15 ? 'apertura' : 'cierre';
+  return hour >= 6 && hour < 15 ? 'apertura' : 'cierre';
 };
 
 /** '-18,5' o '4.2' -> '4.2' (lo que espera la API). */
@@ -220,7 +220,12 @@ export const AccionCorrectivaSheet = ({ registro, onClose }) => {
 };
 
 /** Hoja para marcar una tarea de limpieza como hecha, con observación opcional. */
-export const LimpiezaHechaSheet = ({ tarea, onClose }) => {
+/**
+ * Marca una tarea como hecha. Con `fecha` (AAAA-MM-DD) se anota en ese día:
+ * para lo que sí se hizo y quedó sin marcar. El registro guarda también cuándo
+ * se anotó, así que en la planilla se ve que fue después.
+ */
+export const LimpiezaHechaSheet = ({ tarea, fecha, onClose }) => {
   const notify = useNotify();
   const [obs, setObs] = useState('');
   const crear = useSanidadMutation(sanidadService.limpiezas.create);
@@ -231,7 +236,12 @@ export const LimpiezaHechaSheet = ({ tarea, onClose }) => {
 
   const enviar = () =>
     crear.mutate(
-      { tarea: tarea.id, observaciones: obs.trim() },
+      {
+        tarea: tarea.id,
+        observaciones: obs.trim(),
+        // Mediodía de esa jornada (va de 6 a. m. a 6 a. m.), siempre en el pasado
+        ...(fecha ? { hecho_en: `${fecha}T12:00:00-05:00` } : {}),
+      },
       {
         onSuccess: () => {
           notify.ok('Limpieza anotada', tarea.nombre);
@@ -245,7 +255,7 @@ export const LimpiezaHechaSheet = ({ tarea, onClose }) => {
     <Sheet
       open={!!tarea}
       onClose={onClose}
-      title="Marcar como hecha"
+      title={fecha ? `Se hizo el ${formatDate(fecha)}` : 'Marcar como hecha'}
       description={tarea ? `${tarea.area}: ${tarea.nombre}` : ''}
       footer={
         <>
@@ -268,6 +278,9 @@ export const LimpiezaHechaSheet = ({ tarea, onClose }) => {
             </span>
           )}
         </Note>
+      )}
+      {fecha && (
+        <Note>Solo si de verdad se hizo ese día. Queda anotado que se marcó después.</Note>
       )}
       <Field label="Observaciones (opcional)">
         <textarea

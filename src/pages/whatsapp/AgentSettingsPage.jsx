@@ -583,6 +583,22 @@ const AgentSettingsPage = () => {
                   onChange={(e) => setDraft({ ...draft, sanitary_phones: e.target.value })}
                 />
               </Field>
+              <div className="mt-4 flex items-start gap-3 border-t border-white/[0.06] pt-4">
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-medium text-light">Recordar temperaturas y limpieza</p>
+                  <p className="mt-0.5 text-[0.72rem] leading-relaxed text-light/40">
+                    Frosty les escribe a estos números una hora después de abrir si falta la temperatura de apertura,
+                    y al cerrar el local desde el panel si falta la de cierre o la limpieza del día. Un mensaje por
+                    jornada como máximo.
+                  </p>
+                </div>
+                <Switch
+                  label="Recordar temperaturas y limpieza"
+                  checked={!!settings?.sanitary_reminders}
+                  disabled={updateSettings.isPending}
+                  onChange={(value) => toggleCapability('sanitary_reminders', value)}
+                />
+              </div>
             </section>
 
             {/* Qué puede mandar */}

@@ -234,7 +234,15 @@ export const PlanillaLimpieza = () => {
                 <td>{r.area}</td>
                 <td>{r.tarea_nombre}</td>
                 <td>{r.quien}</td>
-                <td>{r.observaciones}</td>
+                <td>
+                  {[
+                    r.observaciones,
+                    // Marcada días después de hacerse: que se vea en la evidencia
+                    r.anotado_en && dateOf(r.anotado_en) !== dateOf(r.hecho_en) ? `Anotado el ${dateOf(r.anotado_en)}` : '',
+                  ]
+                    .filter(Boolean)
+                    .join('. ')}
+                </td>
               </tr>
             ))
           )}

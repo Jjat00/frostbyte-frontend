@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   AlertTriangle,
+  CalendarX,
   Check,
   CheckCircle2,
   GraduationCap,
@@ -29,9 +30,11 @@ import {
   formatTemp,
 } from './utils';
 
-const hoyLargo = () => {
+// La jornada va de 6 a. m. a 6 a. m.: a la 1 a. m. sigue siendo la de anoche.
+const hoyLargo = (jornada) => {
+  const fecha = jornada ? new Date(`${jornada}T12:00:00-05:00`) : new Date();
   const s = new Intl.DateTimeFormat('es-CO', { timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long' }).format(
-    new Date()
+    fecha
   );
   return s.charAt(0).toUpperCase() + s.slice(1);
 };
@@ -72,6 +75,7 @@ const HoyPage = () => {
   const [anotar, setAnotar] = useState(null); // { equipoId, momento }
   const [accionDe, setAccionDe] = useState(null);
   const [limpiezaNota, setLimpiezaNota] = useState(null);
+  const [tardia, setTardia] = useState(null); // { tarea, fecha }
   const { marcar, enCurso } = useMarcarLimpieza();
   const { data: tareas = [] } = useSanidadList('tareas');
   const { data: manipuladores } = useSanidadList('manipuladores');
@@ -85,6 +89,8 @@ const HoyPage = () => {
   const mants = (r.mantenimientos || []).filter((m) => m.estado !== 'al_dia');
   const insumos = r.insumos_por_vencer || [];
   const cap = r.capacitacion;
+  const atrasoTemps = r.atrasos?.temperaturas || [];
+  const atrasoLimpieza = r.atrasos?.limpieza || [];
 
   const faltanTemps = temps.reduce((n, t) => n + (t.apertura ? 0 : 1) + (t.cierre ? 0 : 1), 0);
   const pendientes =
@@ -116,7 +122,7 @@ const HoyPage = () => {
     <div className="mx-auto max-w-6xl">
       <PageHeader
         title="Hoy"
-        description={hoyLargo()}
+        description={hoyLargo(data?.jornada)}
         actions={
           pendientes === 0 ? (
             <Badge tone="ok">Todo al día</Badge>
@@ -179,6 +185,57 @@ const HoyPage = () => {
             </ul>
           )}
         </Card>
+
+        {/* Lo que quedó sin anotar en las últimas jornadas */}
+        {(atrasoTemps.length > 0 || atrasoLimpieza.length > 0) && (
+          <Card accent className="lg:col-span-2">
+            <CardTitle
+              icon={CalendarX}
+              hint="Jornadas anteriores (hasta 7 días) en que el local abrió y algo quedó sin anotar. En la planilla del mes se ven como huecos."
+            >
+              Quedó sin anotar
+            </CardTitle>
+            {atrasoTemps.length > 0 && (
+              <>
+                <ul className="divide-y divide-white/[0.06]">
+                  {atrasoTemps.map((f) => (
+                    <li key={`${f.jornada}-${f.equipo_id}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5 first:pt-0">
+                      <span className="w-24 shrink-0 text-[0.75rem] text-light/50">{formatDate(f.jornada)}</span>
+                      <span className="min-w-0 flex-1 text-[0.85rem] text-light">{f.equipo}</span>
+                      <span className="text-[0.75rem] text-amber-200/80">
+                        Faltó {f.faltan.map((m) => (m === 'apertura' ? 'al abrir' : 'al cerrar')).join(' y ')}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <Note className="mt-2">
+                  Una temperatura no se puede medir después: esos huecos quedan así. Lo que sirve es que no se repitan.
+                </Note>
+              </>
+            )}
+            {atrasoLimpieza.length > 0 && (
+              <ul className={cn('divide-y divide-white/[0.06]', atrasoTemps.length > 0 && 'mt-4 border-t border-white/[0.06] pt-3')}>
+                {atrasoLimpieza.map((f) => (
+                  <li key={`${f.tarea_id}-${f.desde}`} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 first:pt-0">
+                    <span className="w-24 shrink-0 text-[0.75rem] text-light/50">
+                      {f.desde === f.hasta ? formatDate(f.desde) : `${formatDate(f.desde)} al ${formatDate(f.hasta)}`}
+                    </span>
+                    <span className="min-w-0 flex-1 text-[0.85rem] text-light">
+                      {f.area}: {f.nombre}
+                    </span>
+                    <Button
+                      variant="ghost"
+                      className="px-3 py-1.5 text-[0.78rem]"
+                      onClick={() => setTardia({ tarea: tareaCompleta({ id: f.tarea_id, area: f.area, nombre: f.nombre }), fecha: f.hasta })}
+                    >
+                      Sí se hizo
+                    </Button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </Card>
+        )}
 
         {/* Fuera de rango sin acción */}
         {fuera.length > 0 && (
@@ -423,6 +480,7 @@ const HoyPage = () => {
       </Sheet>
       <AccionCorrectivaSheet registro={accionDe} onClose={() => setAccionDe(null)} />
       <LimpiezaHechaSheet tarea={limpiezaNota} onClose={() => setLimpiezaNota(null)} />
+      <LimpiezaHechaSheet tarea={tardia?.tarea} fecha={tardia?.fecha} onClose={() => setTardia(null)} />
     </div>
   );
 };
