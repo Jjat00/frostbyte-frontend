@@ -109,7 +109,7 @@ const SesionSheet = ({ sesion, manipuladores, onClose }) => {
           </Field>
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Fecha">
-              <DateInput value={form.fecha} onChange={(v) => set('fecha', v)} />
+              <DateInput value={form.fecha} onChange={(v) => set('fecha', v)} max={todayISO()} />
             </Field>
             <Field label="Duración (horas)">
               <input
@@ -177,11 +177,9 @@ const CapacitacionesPage = () => {
         title="Capacitaciones"
         description="Sesiones de formación en manipulación de alimentos. La meta es de 10 horas al año por establecimiento."
         actions={
-          admin && (
-            <Button icon={Plus} onClick={() => setEdit({})}>
-              Nueva sesión
-            </Button>
-          )
+          <Button icon={Plus} onClick={() => setEdit({})}>
+            Nueva sesión
+          </Button>
         }
       />
 
@@ -275,7 +273,8 @@ const CapacitacionesPage = () => {
         </div>
       )}
 
-      {admin && <SesionSheet sesion={edit} manipuladores={manipQ.data || []} onClose={() => setEdit(null)} />}
+      {/* Cualquiera del equipo anota una sesión; editarla o borrarla es del admin */}
+      <SesionSheet sesion={edit} manipuladores={manipQ.data || []} onClose={() => setEdit(null)} />
       <ConfirmDialog
         open={!!borrar}
         tone="danger"

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight, ClipboardList, FileSignature, GraduationCap, Printer, Sparkles, Thermometer, Truck } from 'lucide-react';
 import { useSanidadList } from '@/hooks/useSanidad';
-import { Card, CardTitle, MonthPicker, Note, PageHeader, Spinner, YearPicker } from './ui';
+import { Card, CardTitle, ErrorBox, MonthPicker, Note, PageHeader, Spinner, YearPicker } from './ui';
 import { currentMonth, currentYear, formatDate, formatHours } from './utils';
 
 // Las planillas que se imprimen para la visita del IDSN, en el orden en que
@@ -91,6 +91,8 @@ const PlanillasPage = () => {
         </CardTitle>
         {sesionesQ.isLoading ? (
           <Spinner className="py-4" />
+        ) : sesionesQ.error ? (
+          <ErrorBox error={sesionesQ.error} onRetry={sesionesQ.refetch} />
         ) : sesiones.length === 0 ? (
           <Note>No hay capacitaciones anotadas en {ano}. Se crean en Capacitaciones.</Note>
         ) : (
@@ -112,6 +114,8 @@ const PlanillasPage = () => {
         <CardTitle icon={FileSignature}>Actas de entrega de dotación</CardTitle>
         {manipQ.isLoading ? (
           <Spinner className="py-4" />
+        ) : manipQ.error ? (
+          <ErrorBox error={manipQ.error} onRetry={manipQ.refetch} />
         ) : dotaciones.length === 0 ? (
           <Note>No hay entregas de dotación anotadas. Se anotan en Personal, en los documentos de cada persona.</Note>
         ) : (

@@ -63,6 +63,9 @@ const RecepcionSheet = ({ target, onClose }) => {
   const temp = form?.temperatura_recepcion.replace(',', '.').trim();
   const tempValida = !temp || num(temp) !== null;
 
+  // El backend la marca revisada solo con esto; si falta algo queda de borrador
+  const completa = !!form && form.empaque_ok !== null && form.aceptado !== null && !!form.recibido_por.trim();
+
   const enviar = () =>
     guardar.mutate(
       {
@@ -81,7 +84,7 @@ const RecepcionSheet = ({ target, onClose }) => {
       },
       {
         onSuccess: () => {
-          notify.ok('Recepción guardada', target.insumo);
+          notify.ok(completa ? 'Recepción revisada' : 'Guardada como borrador', target.insumo);
           onClose();
         },
         onError: (err) => notify.fail(err, 'No se pudo guardar la recepción'),
@@ -161,6 +164,12 @@ const RecepcionSheet = ({ target, onClose }) => {
               onChange={(e) => set('recibido_por', e.target.value)}
             />
           </Field>
+          {!completa && (
+            <Note>
+              Queda como revisada cuando marcas el empaque, si se aceptó y quién la recibió. Si falta algo, se guarda
+              como borrador y sigue saliendo sin revisar.
+            </Note>
+          )}
           {guardar.error && (
             <Note tone="bad">{errorMessage(guardar.error)}</Note>
           )}

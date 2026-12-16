@@ -341,7 +341,16 @@ export const PlanillaAsistencia = () => {
   const blancos = Math.max(3, 10 - asistentes.length);
 
   return (
-    <Shell vertical loading={q.isLoading || manipQ.isLoading} error={q.error} onRetry={q.refetch}>
+    <Shell
+      vertical
+      loading={q.isLoading || manipQ.isLoading}
+      // Sin la lista del personal faltarían cédulas y cargos: no se imprime a medias
+      error={q.error || manipQ.error}
+      onRetry={() => {
+        if (q.error) q.refetch();
+        if (manipQ.error) manipQ.refetch();
+      }}
+    >
       {s && (
         <>
           <Encabezado
@@ -420,7 +429,12 @@ export const ActaDotacion = () => {
   const noEsDotacion = d && d.tipo !== 'dotacion';
 
   return (
-    <Shell vertical loading={q.isLoading || (d && personaQ.isLoading)} error={q.error || personaQ.error} onRetry={q.refetch}>
+    <Shell vertical loading={q.isLoading || (d && personaQ.isLoading)} error={q.error || personaQ.error}
+      onRetry={() => {
+        if (q.error) q.refetch();
+        if (personaQ.error) personaQ.refetch();
+      }}
+    >
       {noEsDotacion && <SinDatos>Este documento no es una entrega de dotación.</SinDatos>}
       {d && !noEsDotacion && (
         <>
