@@ -80,6 +80,7 @@ const SanidadLimpiezaPage = lazyLoad(() => import("./pages/sanidad/LimpiezaPage"
 const SanidadPersonalPage = lazyLoad(() => import("./pages/sanidad/PersonalPage"));
 const SanidadCapacitacionesPage = lazyLoad(() => import("./pages/sanidad/CapacitacionesPage"));
 const SanidadMantenimientosPage = lazyLoad(() => import("./pages/sanidad/MantenimientosPage"));
+const SanidadRecepcionPage = lazyLoad(() => import("./pages/sanidad/RecepcionPage"));
 
 // Gastos
 const ExpensesLayout = lazyLoad(() => import("./pages/expenses/ExpensesLayout"));
@@ -659,6 +660,7 @@ export const router = createBrowserRouter([
       { path: "personal", element: <Lazy><SanidadPersonalPage /></Lazy> },
       { path: "capacitaciones", element: <Lazy><SanidadCapacitacionesPage /></Lazy> },
       { path: "mantenimientos", element: <Lazy><SanidadMantenimientosPage /></Lazy> },
+      { path: "recepcion", element: <Lazy><SanidadRecepcionPage /></Lazy> },
     ],
   },
   // Panel de gastos operativos (protegido)

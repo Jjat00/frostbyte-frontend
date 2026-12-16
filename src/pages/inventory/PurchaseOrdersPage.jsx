@@ -22,11 +22,13 @@ import {
   RotateCcw,
   Calendar,
   Store,
+  ClipboardCheck,
 } from 'lucide-react';
 import { inventoryService } from '@/services/inventory.service';
 import { businessService } from '@/services/business.service';
 import { useBusinessStore } from '@/stores/useBusinessStore';
 import { matchesSearch } from "@/lib/search";
+import RecepcionSheet, { recepcionDesdeItem } from '@/pages/sanidad/RecepcionSheet';
 
 // Punto de color por negocio (alineado con BusinessSelector)
 const businessDot = (color) => {
@@ -144,6 +146,8 @@ const PurchaseOrdersPage = () => {
   const [addItemModal, setAddItemModal] = useState(null);
   const [newItem, setNewItem] = useState({ raw_material: '', quantity_needed: '', estimated_unit_price: '' });
   const [editItemModal, setEditItemModal] = useState(null);
+  // Recepción sanitaria de un ítem comprado (lote, vencimiento, INVIMA...)
+  const [recepcion, setRecepcion] = useState(null);
   const [editItemData, setEditItemData] = useState({
     quantity: '',
     unit_price: '',
@@ -544,6 +548,19 @@ const PurchaseOrdersPage = () => {
           ) : (
             <span className="text-xs text-yellow-400">Pendiente</span>
           )}
+          {item.is_purchased && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setRecepcion(recepcionDesdeItem(order.id, item));
+              }}
+              className={`p-1 rounded transition-colors hover:bg-white/[0.06] ${item.recibido_en ? 'text-green-400' : 'text-gray hover:text-light'}`}
+              title={item.recibido_en ? 'Recepción revisada' : 'Recepción'}
+              aria-label="Recepción"
+            >
+              <ClipboardCheck className="w-3.5 h-3.5" />
+            </button>
+          )}
           <button
             onClick={(e) => {
               e.stopPropagation();
@@ -878,6 +895,19 @@ const PurchaseOrdersPage = () => {
                                         className="text-xs px-2 py-1 bg-green-500/10 text-green-400 rounded hover:bg-green-500/20 transition-colors"
                                       >
                                         Registrar
+                                      </button>
+                                    )}
+                                    {item.is_purchased && (
+                                      <button
+                                        onClick={(e) => {
+                                          e.stopPropagation();
+                                          setRecepcion(recepcionDesdeItem(order.id, item));
+                                        }}
+                                        className={`inline-flex items-center gap-1 text-xs px-2 py-1 rounded transition-colors hover:bg-white/[0.06] ${item.recibido_en ? 'text-green-400' : 'text-gray hover:text-light'}`}
+                                        title={item.recibido_en ? 'Recepción revisada' : 'Anotar la recepción'}
+                                      >
+                                        <ClipboardCheck className="w-3.5 h-3.5" />
+                                        Recepción
                                       </button>
                                     )}
                                     <button
@@ -1584,6 +1614,8 @@ const PurchaseOrdersPage = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <RecepcionSheet target={recepcion} onClose={() => setRecepcion(null)} />
     </div>
   );
 };
