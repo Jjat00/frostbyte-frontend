@@ -18,6 +18,7 @@ import {
   Receipt,
   RotateCcw,
   Save,
+  ShieldCheck,
   Smile,
   Sparkles,
   Trash2,
@@ -75,6 +76,7 @@ const TEXT_FIELDS = [
   'banned_words',
   'owner_phones',
   'bookkeeping_phones',
+  'sanitary_phones',
 ];
 
 const BLANK_TONE = { name: '', description: '', sample: '', persona: '' };
@@ -171,6 +173,7 @@ const AgentSettingsPage = () => {
         banned_words: settings.banned_words || '',
         owner_phones: settings.owner_phones || '',
         bookkeeping_phones: settings.bookkeeping_phones || '',
+        sanitary_phones: settings.sanitary_phones || '',
       });
     }
   }, [settings, draft]);
@@ -208,6 +211,7 @@ const AgentSettingsPage = () => {
           banned_words: data.banned_words || '',
           owner_phones: data.owner_phones || '',
           bookkeeping_phones: data.bookkeeping_phones || '',
+          sanitary_phones: data.sanitary_phones || '',
         });
         toast({ title: 'Listo, así queda' });
       },
@@ -557,6 +561,26 @@ const AgentSettingsPage = () => {
                   inputMode="tel"
                   placeholder="573164277879"
                   onChange={(e) => setDraft({ ...draft, bookkeeping_phones: e.target.value })}
+                />
+              </Field>
+            </section>
+
+            {/* Sanidad por chat */}
+            <section className="fb-card p-4 md:p-5">
+              <div className="mb-4 flex items-center gap-2">
+                <ShieldCheck className="h-4 w-4 text-secondary" />
+                <h2 className="text-sm font-semibold text-light">Sanidad</h2>
+              </div>
+              <Field
+                label="Números que anotan temperaturas y limpieza"
+                hint="Desde estos números Frosty anota temperaturas y limpieza (Sanidad). No da permiso de tocar la carta ni la plata. El dueño y quienes anotan gastos también pueden hacerlo."
+              >
+                <input
+                  className={inputClass}
+                  value={draft.sanitary_phones}
+                  inputMode="tel"
+                  placeholder="573164277879"
+                  onChange={(e) => setDraft({ ...draft, sanitary_phones: e.target.value })}
                 />
               </Field>
             </section>
