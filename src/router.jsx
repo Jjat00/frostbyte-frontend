@@ -76,6 +76,7 @@ const RecetarioFormPage = lazyLoad(() => import("./pages/recetarios/RecetarioFor
 const SanidadLayout = lazyLoad(() => import("./pages/sanidad/SanidadLayout"));
 const SanidadHoyPage = lazyLoad(() => import("./pages/sanidad/HoyPage"));
 const SanidadTemperaturasPage = lazyLoad(() => import("./pages/sanidad/TemperaturasPage"));
+const SanidadLimpiezaPage = lazyLoad(() => import("./pages/sanidad/LimpiezaPage"));
 
 // Gastos
 const ExpensesLayout = lazyLoad(() => import("./pages/expenses/ExpensesLayout"));
@@ -651,6 +652,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Lazy><SanidadHoyPage /></Lazy> },
       { path: "temperaturas", element: <Lazy><SanidadTemperaturasPage /></Lazy> },
+      { path: "limpieza", element: <Lazy><SanidadLimpiezaPage /></Lazy> },
     ],
   },
   // Panel de gastos operativos (protegido)
