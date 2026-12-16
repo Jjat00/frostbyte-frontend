@@ -225,7 +225,7 @@ const MantenimientosPage = () => {
         title="Mantenimientos"
         description="Tanque de agua, control de plagas, extintores y demás. Cada uno con su último registro y la próxima fecha."
       />
-      {!admin && <Note>Los mantenimientos los registra el admin cuando llega el certificado.</Note>}
+      {!admin && <Note>Puedes registrar un mantenimiento cuando se haga. Corregirlo o borrarlo es del admin.</Note>}
 
       {q.isLoading ? (
         <Spinner />
@@ -286,22 +286,20 @@ const MantenimientosPage = () => {
                     <ChevronDown className={cn('h-3.5 w-3.5 transition-transform', abierto === m.id && 'rotate-180')} />
                   </button>
                   {admin && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => setConfig(m)}
-                        className="rounded-lg p-2 text-light/40 hover:bg-white/[0.06] hover:text-light"
-                        aria-label="Configurar"
-                        title="Configurar"
-                      >
-                        <Settings2 className="h-4 w-4" />
-                      </button>
-                      {m.activo && (
-                        <Button icon={ClipboardEdit} className="px-3 py-2" onClick={() => setRegistrar(m)}>
-                          Registrar
-                        </Button>
-                      )}
-                    </>
+                    <button
+                      type="button"
+                      onClick={() => setConfig(m)}
+                      className="rounded-lg p-2 text-light/40 hover:bg-white/[0.06] hover:text-light"
+                      aria-label="Configurar"
+                      title="Configurar"
+                    >
+                      <Settings2 className="h-4 w-4" />
+                    </button>
+                  )}
+                  {m.activo && (
+                    <Button icon={ClipboardEdit} className="px-3 py-2" onClick={() => setRegistrar(m)}>
+                      Registrar
+                    </Button>
                   )}
                 </div>
 
@@ -336,12 +334,8 @@ const MantenimientosPage = () => {
         </div>
       )}
 
-      {admin && (
-        <>
-          <RegistroSheet mant={registrar} onClose={() => setRegistrar(null)} />
-          <ConfigSheet mant={config} onClose={() => setConfig(null)} />
-        </>
-      )}
+      <RegistroSheet mant={registrar} onClose={() => setRegistrar(null)} />
+      {admin && <ConfigSheet mant={config} onClose={() => setConfig(null)} />}
       <ConfirmDialog
         open={!!borrar}
         tone="danger"
