@@ -41,6 +41,15 @@ export const useSanidadList = (resource, params, options = {}) => {
   });
 };
 
+/** Un registro por id: useSanidadItem('capacitaciones', 3). */
+export const useSanidadItem = (resource, id) =>
+  useQuery({
+    queryKey: ['sanidad', resource, 'item', String(id)],
+    queryFn: () => sanidadService[resource].get(id),
+    enabled: !!id,
+    staleTime: STALE,
+  });
+
 export const usePlanillaRecepcion = (mes) =>
   useQuery({
     queryKey: sanidadKeys.recepcion(mes),

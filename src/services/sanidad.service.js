@@ -20,6 +20,7 @@ const del = async (url) => (await apiClient.delete(url)).data;
 
 const crud = (resource) => ({
   list: (params) => get(`${BASE_URL}/${resource}/`, params),
+  get: (id) => get(`${BASE_URL}/${resource}/${id}/`),
   create: (data) => post(`${BASE_URL}/${resource}/`, data),
   update: (id, data) => patch(`${BASE_URL}/${resource}/${id}/`, data),
   remove: (id) => del(`${BASE_URL}/${resource}/${id}/`),

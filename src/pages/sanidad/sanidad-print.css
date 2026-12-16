@@ -16,6 +16,16 @@
     background: #fff !important;
   }
 
+  /* Asistencia, acta de dotación y la planilla en blanco van en vertical */
+  @page vertical {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  .planilla-vertical {
+    page: vertical;
+  }
+
   .sanidad-root {
     background: #fff !important;
     min-height: 0 !important;

@@ -81,6 +81,15 @@ const SanidadPersonalPage = lazyLoad(() => import("./pages/sanidad/PersonalPage"
 const SanidadCapacitacionesPage = lazyLoad(() => import("./pages/sanidad/CapacitacionesPage"));
 const SanidadMantenimientosPage = lazyLoad(() => import("./pages/sanidad/MantenimientosPage"));
 const SanidadRecepcionPage = lazyLoad(() => import("./pages/sanidad/RecepcionPage"));
+const SanidadPlanillasPage = lazyLoad(() => import("./pages/sanidad/PlanillasPage"));
+const lazyPlanilla = (name) =>
+  lazyLoad(() => import("./pages/sanidad/planillas").then((m) => ({ default: m[name] })));
+const PlanillaTemperaturas = lazyPlanilla("PlanillaTemperaturas");
+const PlanillaLimpieza = lazyPlanilla("PlanillaLimpieza");
+const PlanillaRecepcion = lazyPlanilla("PlanillaRecepcion");
+const PlanillaAsistencia = lazyPlanilla("PlanillaAsistencia");
+const ActaDotacion = lazyPlanilla("ActaDotacion");
+const PlanillaTemperaturasBlanco = lazyPlanilla("PlanillaTemperaturasBlanco");
 
 // Gastos
 const ExpensesLayout = lazyLoad(() => import("./pages/expenses/ExpensesLayout"));
@@ -661,6 +670,13 @@ export const router = createBrowserRouter([
       { path: "capacitaciones", element: <Lazy><SanidadCapacitacionesPage /></Lazy> },
       { path: "mantenimientos", element: <Lazy><SanidadMantenimientosPage /></Lazy> },
       { path: "recepcion", element: <Lazy><SanidadRecepcionPage /></Lazy> },
+      { path: "planillas", element: <Lazy><SanidadPlanillasPage /></Lazy> },
+      { path: "planillas/temperaturas", element: <Lazy><PlanillaTemperaturas /></Lazy> },
+      { path: "planillas/limpieza", element: <Lazy><PlanillaLimpieza /></Lazy> },
+      { path: "planillas/recepcion", element: <Lazy><PlanillaRecepcion /></Lazy> },
+      { path: "planillas/asistencia/:id", element: <Lazy><PlanillaAsistencia /></Lazy> },
+      { path: "planillas/dotacion/:id", element: <Lazy><ActaDotacion /></Lazy> },
+      { path: "planillas/temperaturas-en-blanco", element: <Lazy><PlanillaTemperaturasBlanco /></Lazy> },
     ],
   },
   // Panel de gastos operativos (protegido)
