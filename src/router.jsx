@@ -77,6 +77,9 @@ const SanidadLayout = lazyLoad(() => import("./pages/sanidad/SanidadLayout"));
 const SanidadHoyPage = lazyLoad(() => import("./pages/sanidad/HoyPage"));
 const SanidadTemperaturasPage = lazyLoad(() => import("./pages/sanidad/TemperaturasPage"));
 const SanidadLimpiezaPage = lazyLoad(() => import("./pages/sanidad/LimpiezaPage"));
+const SanidadPersonalPage = lazyLoad(() => import("./pages/sanidad/PersonalPage"));
+const SanidadCapacitacionesPage = lazyLoad(() => import("./pages/sanidad/CapacitacionesPage"));
+const SanidadMantenimientosPage = lazyLoad(() => import("./pages/sanidad/MantenimientosPage"));
 
 // Gastos
 const ExpensesLayout = lazyLoad(() => import("./pages/expenses/ExpensesLayout"));
@@ -653,6 +656,9 @@ export const router = createBrowserRouter([
       { index: true, element: <Lazy><SanidadHoyPage /></Lazy> },
       { path: "temperaturas", element: <Lazy><SanidadTemperaturasPage /></Lazy> },
       { path: "limpieza", element: <Lazy><SanidadLimpiezaPage /></Lazy> },
+      { path: "personal", element: <Lazy><SanidadPersonalPage /></Lazy> },
+      { path: "capacitaciones", element: <Lazy><SanidadCapacitacionesPage /></Lazy> },
+      { path: "mantenimientos", element: <Lazy><SanidadMantenimientosPage /></Lazy> },
     ],
   },
   // Panel de gastos operativos (protegido)

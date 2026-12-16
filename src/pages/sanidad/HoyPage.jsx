@@ -356,7 +356,7 @@ const HoyPage = () => {
               Capacitación {cap.ano}
             </CardTitle>
             <div className="flex items-baseline gap-2">
-              <span className="font-display text-2xl font-semibold text-light">{formatHours(cap.horas)}</span>
+              <span className="text-2xl font-semibold tabular-nums text-light">{formatHours(cap.horas)}</span>
               <span className="text-[0.8rem] text-light/50">de {formatHours(cap.meta)} horas al año</span>
             </div>
             <div className="mt-3 h-2 overflow-hidden rounded-full bg-white/[0.06]">
