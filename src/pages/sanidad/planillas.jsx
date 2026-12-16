@@ -304,7 +304,7 @@ export const PlanillaRecepcion = () => {
           ) : (
             filas.map((f) => (
               <tr key={f.item_id}>
-                <td>{dateOf(f.fecha)}</td>
+                <td>{dateOf(f.fecha)}{f.fecha_estimada && ' (aprox.)'}</td>
                 <td>{f.insumo}</td>
                 <td>
                   {num(f.cantidad)} {f.unidad}

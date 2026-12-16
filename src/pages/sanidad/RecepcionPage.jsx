@@ -78,7 +78,7 @@ const RecepcionPage = () => {
                   <div className="min-w-0 flex-1">
                     <p className="text-[0.86rem] font-medium text-light">{f.insumo}</p>
                     <p className="text-[0.72rem] text-light/45">
-                      {dateOf(f.fecha)} · {num(f.cantidad)} {f.unidad}
+                      {dateOf(f.fecha)}{f.fecha_estimada && ' (aprox.)'} · {num(f.cantidad)} {f.unidad}
                       {f.proveedor && ` · ${f.proveedor}`}
                     </p>
                   </div>
@@ -128,7 +128,7 @@ const RecepcionPage = () => {
                       !f.revisado && 'bg-amber-400/[0.04]'
                     )}
                   >
-                    <td className="whitespace-nowrap px-3 py-2.5 text-light/60">{dateOf(f.fecha)}</td>
+                    <td className="whitespace-nowrap px-3 py-2.5 text-light/60">{dateOf(f.fecha)}{f.fecha_estimada && ' (aprox.)'}</td>
                     <td className="px-3 py-2.5 text-light">
                       <span className="flex items-center gap-2">
                         <Dot tone={f.revisado ? 'ok' : 'warn'} />

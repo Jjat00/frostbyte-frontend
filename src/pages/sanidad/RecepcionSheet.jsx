@@ -5,7 +5,9 @@ import { useAuthStore } from '@/stores/useAuthStore';
 import { cn } from '@/lib/utils';
 import { Button, DateInput, Field, Note, Sheet, YesNo, inputClass } from './ui';
 import { useNotify } from './shared';
-import { errorMessage, num } from './utils';
+import { errorMessage, num, todayISO } from './utils';
+
+const diaColombia = (iso) => (iso ? new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Bogota' }).format(new Date(iso)) : '');
 
 /**
  * Formulario de recepción de un insumo comprado: lo que se revisa al
@@ -22,7 +24,12 @@ export const recepcionDesdeItem = (ordenId, item) => ({
   detalle: [item.quantity_purchased && `${num(item.quantity_purchased)} ${item.unit_abbreviation || ''}`, item.supplier || item.raw_material_supplier]
     .filter(Boolean)
     .join(' · '),
-  valores: { ...item, observaciones: item.observaciones_recepcion },
+  valores: {
+    ...item,
+    observaciones: item.observaciones_recepcion,
+    fecha: item.comprado_en,
+    fecha_estimada: item.comprado_en_estimado,
+  },
 });
 
 /** Desde una fila de la planilla de recepción de Sanidad. */
@@ -56,6 +63,9 @@ const RecepcionSheet = ({ target, onClose }) => {
       // Quien abre el formulario suele ser quien recibió: se propone su nombre
       recibido_por: vacio(v.recibido_por) || (v.revisado || v.recibido_en ? '' : user?.full_name || user?.first_name || ''),
       observaciones: vacio(v.observaciones),
+      fecha_estimada: !!v.fecha_estimada,
+      fecha_compra: diaColombia(v.fecha),
+      fecha_compra_original: diaColombia(v.fecha),
     });
   }, [target, user]);
 
@@ -80,6 +90,10 @@ const RecepcionSheet = ({ target, onClose }) => {
           aceptado: form.aceptado,
           recibido_por: form.recibido_por.trim(),
           observaciones_recepcion: form.observaciones.trim(),
+          // Fecha estimada de una compra vieja: al tocarla, queda confirmada
+          ...(form.fecha_estimada && form.fecha_compra && form.fecha_compra !== form.fecha_compra_original
+            ? { comprado_en: `${form.fecha_compra}T12:00:00-05:00` }
+            : {}),
         },
       },
       {
@@ -118,6 +132,14 @@ const RecepcionSheet = ({ target, onClose }) => {
     >
       {form && (
         <>
+          {form.fecha_estimada && (
+            <Field label="Fecha de compra (estimada)">
+              <DateInput value={form.fecha_compra} onChange={(v) => set('fecha_compra', v)} max={todayISO()} />
+              <p className="mt-1 text-[0.72rem] text-light/50">
+                Es una compra anterior al registro por ítem y la fecha sale de la orden. Corrígela si la sabes.
+              </p>
+            </Field>
+          )}
           <div className="grid gap-3 sm:grid-cols-2">
             <Field label="Lote">
               <input className={inputClass} value={form.lote} onChange={(e) => set('lote', e.target.value)} />
