@@ -66,6 +66,7 @@ const RecepcionSheet = ({ target, onClose }) => {
       fecha_estimada: !!v.fecha_estimada,
       fecha_compra: diaColombia(v.fecha),
       fecha_compra_original: diaColombia(v.fecha),
+      confirmar_fecha: false,
     });
   }, [target, user]);
 
@@ -90,9 +91,10 @@ const RecepcionSheet = ({ target, onClose }) => {
           aceptado: form.aceptado,
           recibido_por: form.recibido_por.trim(),
           observaciones_recepcion: form.observaciones.trim(),
-          // Fecha estimada de una compra vieja: al tocarla, queda confirmada
-          ...(form.fecha_estimada && form.fecha_compra && form.fecha_compra !== form.fecha_compra_original
-            ? { comprado_en: `${form.fecha_compra}T12:00:00-05:00` }
+          // Fecha estimada de una compra vieja: se confirma (o corrige) solo
+          // si el admin lo dice; editar lo demás no la da por buena.
+          ...(form.fecha_estimada && form.fecha_compra && (form.confirmar_fecha || form.fecha_compra !== form.fecha_compra_original)
+            ? { fecha_compra: form.fecha_compra }
             : {}),
         },
       },
@@ -134,9 +136,25 @@ const RecepcionSheet = ({ target, onClose }) => {
         <>
           {form.fecha_estimada && (
             <Field label="Fecha de compra (estimada)">
-              <DateInput value={form.fecha_compra} onChange={(v) => set('fecha_compra', v)} max={todayISO()} />
+              <div className="flex flex-wrap items-center gap-2">
+                <DateInput value={form.fecha_compra} onChange={(v) => set('fecha_compra', v)} max={todayISO()} />
+                <button
+                  type="button"
+                  aria-pressed={form.confirmar_fecha}
+                  onClick={() => set('confirmar_fecha', !form.confirmar_fecha)}
+                  className={cn(
+                    'inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-[0.8rem] transition-colors',
+                    form.confirmar_fecha
+                      ? 'border-secondary/60 bg-secondary/15 text-secondary'
+                      : 'border-white/10 text-light/60 hover:bg-white/[0.06] hover:text-light'
+                  )}
+                >
+                  <Check className="h-4 w-4" /> Esta fecha es la real
+                </button>
+              </div>
               <p className="mt-1 text-[0.72rem] text-light/50">
-                Es una compra anterior al registro por ítem y la fecha sale de la orden. Corrígela si la sabes.
+                Es una compra anterior al registro por ítem y la fecha sale de la orden. Corrígela o confírmala si la
+                sabes; si no, sigue saliendo como aproximada.
               </p>
             </Field>
           )}
