@@ -1,0 +1,85 @@
+/* Impresión de las planillas de Sanidad.
+
+   Al imprimir solo sale la hoja: el layout del panel (menús, barra inferior,
+   fondo oscuro con grano) se esconde con `print:hidden` en el JSX y aquí se
+   apagan las capas decorativas de fb-screen, que son pseudo-elementos y no
+   se pueden ocultar con una clase. */
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .sanidad-root {
+    background: #fff !important;
+    min-height: 0 !important;
+  }
+
+  .sanidad-root::before,
+  .sanidad-root::after {
+    display: none !important;
+  }
+
+  .planilla-hoja {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .planilla-hoja table {
+    page-break-inside: auto;
+  }
+
+  .planilla-hoja tr {
+    page-break-inside: avoid;
+  }
+
+  .planilla-hoja thead {
+    display: table-header-group;
+  }
+
+  /* Que el navegador imprima los grises de fondo de la cabecera de la tabla */
+  .planilla-hoja * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* La planilla en pantalla: una hoja de papel, siempre blanca y negra. */
+.planilla-hoja {
+  background: #fff;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.planilla-hoja table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10.5px;
+}
+
+.planilla-hoja th,
+.planilla-hoja td {
+  border: 1px solid #000;
+  padding: 4px 5px;
+  vertical-align: top;
+  text-align: left;
+  color: #000;
+}
+
+.planilla-hoja th {
+  background: #e5e5e5;
+  font-weight: 700;
+}
+
+.planilla-hoja .planilla-celda-alta td {
+  height: 26px;
+}

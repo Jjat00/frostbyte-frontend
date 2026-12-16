@@ -39,6 +39,10 @@ import {
   Smile,
   MessageCircle,
   ShoppingBag,
+  ShieldCheck,
+  Thermometer,
+  Sparkles,
+  Printer,
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useSongRequestsNotification } from '@/hooks';
@@ -259,6 +263,18 @@ const HomePage = () => {
       ],
     },
     {
+      id: 'sanidad',
+      title: 'Sanidad',
+      description: 'Temperaturas, limpieza, personal y planillas para la visita del IDSN',
+      icon: ShieldCheck,
+      path: '/sanidad',
+      features: [
+        { icon: Thermometer, text: 'Temperaturas' },
+        { icon: Sparkles, text: 'Limpieza' },
+        { icon: Printer, text: 'Planillas' },
+      ],
+    },
+    {
       id: 'games',
       title: 'Juegos',
       description: 'Administra salas de juego activas por mesa',
@@ -322,7 +338,7 @@ const HomePage = () => {
 
   const modules = isAdmin()
     ? allModules
-    : allModules.filter(m => ['orders', 'whatsapp-chats', 'products', 'music', 'feedback', 'recetarios', 'games'].includes(m.id));
+    : allModules.filter(m => ['orders', 'whatsapp-chats', 'products', 'music', 'feedback', 'recetarios', 'sanidad', 'games'].includes(m.id));
 
   // Quick stats data
   const currentHour = new Date().getHours();

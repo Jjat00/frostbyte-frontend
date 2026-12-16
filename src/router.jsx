@@ -72,6 +72,11 @@ const RecetariosListPage = lazyLoad(() => import("./pages/recetarios/RecetariosL
 const RecetarioDetailPage = lazyLoad(() => import("./pages/recetarios/RecetarioDetailPage"));
 const RecetarioFormPage = lazyLoad(() => import("./pages/recetarios/RecetarioFormPage"));
 
+// Sanidad (registros para la visita del IDSN; staff, lo de configurar solo admin)
+const SanidadLayout = lazyLoad(() => import("./pages/sanidad/SanidadLayout"));
+const SanidadHoyPage = lazyLoad(() => import("./pages/sanidad/HoyPage"));
+const SanidadTemperaturasPage = lazyLoad(() => import("./pages/sanidad/TemperaturasPage"));
+
 // Gastos
 const ExpensesLayout = lazyLoad(() => import("./pages/expenses/ExpensesLayout"));
 const ExpensesDashboard = lazyLoad(() => import("./pages/expenses/ExpensesDashboard"));
@@ -630,6 +635,22 @@ export const router = createBrowserRouter([
           </Lazy>
         ),
       },
+    ],
+  },
+  // Sanidad: lo usa todo el staff; los permisos finos (configurar, corregir)
+  // los decide la API y la interfaz solo esconde lo que no aplica.
+  {
+    path: "/sanidad",
+    element: (
+      <Lazy>
+        <ProtectedRoute>
+          <SanidadLayout />
+        </ProtectedRoute>
+      </Lazy>
+    ),
+    children: [
+      { index: true, element: <Lazy><SanidadHoyPage /></Lazy> },
+      { path: "temperaturas", element: <Lazy><SanidadTemperaturasPage /></Lazy> },
     ],
   },
   // Panel de gastos operativos (protegido)
