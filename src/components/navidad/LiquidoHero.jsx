@@ -103,7 +103,10 @@ const LiquidoHero = () => {
       ...cup,
       // En el teléfono baja la versión pequeña del vaso.
       src: TOUCH || LOW_END ? cup.small : cup.src,
-      name: product.name,
+      name:
+        cup.prefix && !product.name.toLowerCase().startsWith(cup.prefix.split(" ")[0].toLowerCase())
+          ? `${cup.prefix} ${product.name}`
+          : product.name,
       slug: product.slug,
       price: priceLabel(product),
       anchor: cup.anchor || "#granizados",

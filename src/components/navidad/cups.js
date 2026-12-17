@@ -57,7 +57,9 @@ export const NAVIDAD_CUPS = {
  * Para volver a los granizados: `HERO_SOURCE = "granizados"` en LiquidoHero.
  */
 const CATEGORY = {
-  frappes: { anchor: "#frappes", more: "Ver todos los frappés" },
+  // `prefix`: va antes del nombre junto al precio si el producto no lo trae
+  // ("Oreo" -> "Frappé de Oreo"; "Frappé de Oreo" queda igual).
+  frappes: { anchor: "#frappes", more: "Ver todos los frappés", prefix: "Frappé de" },
   micheladas: { anchor: "#micheladas", more: "Ver todas las micheladas" },
   mocktails: { anchor: "#mocktails", more: "Ver todos los cócteles" },
 };
