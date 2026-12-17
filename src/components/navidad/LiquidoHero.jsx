@@ -8,7 +8,7 @@ import {
 } from "@/components/HeroParts";
 import { useProductsByCategory } from "@/hooks";
 import { activeVariants } from "@/lib/variants";
-import { NAVIDAD_CUPS } from "@/components/navidad/cups";
+import { NAVIDAD_CUPS, NAVIDAD_BEST_SELLERS } from "@/components/navidad/cups";
 import { mountCup, preloadCup } from "@/components/navidad/cupStage";
 import { mountLiquid } from "@/components/navidad/liquid";
 import { isLowEnd, isTouch } from "@/components/navidad/device";
@@ -31,6 +31,11 @@ gsap.registerPlugin(useGSAP);
  * Los accesos y el bloque de Instagram son los del hero habitual
  * (`HeroParts`): la campaña cambia la escena, no lo que el local ofrece.
  *
+ * Desde el 2026-12-16 las granizadoras están dañadas y el hero muestra los
+ * más vendidos de frappés, micheladas y cócteles (`NAVIDAD_BEST_SELLERS`).
+ * Cada uno sale solo si sigue activo en la carta, con su nombre y precio de
+ * la API. Para volver a los granizados: HERO_SOURCE = "granizados".
+ *
  * Rendimiento: el fondo se pinta a media resolución y se degrada solo si el
  * teléfono no puede (ver liquid.js); fondo, vaso y temporizador se detienen
  * fuera de pantalla y con la pestaña oculta. Con movimiento reducido no hay
@@ -38,6 +43,8 @@ gsap.registerPlugin(useGSAP);
  */
 
 const SECONDS = 6;
+// "granizados" | "mas-vendidos" (ver arriba).
+const HERO_SOURCE = "mas-vendidos";
 // Mientras llega la carta: rojo de Navidad, sin vaso.
 const WAITING_PALETTE = ["#5a0a12", "#9d0812", "#e3122b"];
 
@@ -82,21 +89,39 @@ const LiquidoHero = () => {
   const shown = React.useRef(null);
 
   const { services, featuredCount, handleAnchorClick } = useHeroServices();
-  const { data } = useProductsByCategory("granizados");
+  const bestSellers = HERO_SOURCE === "mas-vendidos";
+  // Mismas consultas (y caché) que las secciones de la carta: no piden de más.
+  const { data: granizados } = useProductsByCategory(bestSellers ? null : "granizados");
+  const { data: frappes } = useProductsByCategory(bestSellers ? "frappes" : null);
+  const { data: micheladas } = useProductsByCategory(bestSellers ? "micheladas" : null);
+  const { data: mocktails } = useProductsByCategory(bestSellers ? "mocktails" : null);
 
   // La carta manda: activo, no "próximamente", con versión navideña y precio.
-  const flavors = React.useMemo(
-    () =>
-      (data?.results || [])
-        .filter((product) => product.is_active !== false && !product.is_coming_soon && NAVIDAD_CUPS[product.slug])
-        .map((product) => {
-          const cup = NAVIDAD_CUPS[product.slug];
-          // En el teléfono baja la versión pequeña del vaso.
-          return { ...cup, src: TOUCH || LOW_END ? cup.small : cup.src, name: product.name, slug: product.slug, price: priceLabel(product) };
-        })
-        .filter((flavor) => flavor.price),
-    [data]
-  );
+  const flavors = React.useMemo(() => {
+    const available = (product) => product && product.is_active !== false && !product.is_coming_soon;
+    const toFlavor = (cup, product) => ({
+      ...cup,
+      // En el teléfono baja la versión pequeña del vaso.
+      src: TOUCH || LOW_END ? cup.small : cup.src,
+      name: product.name,
+      slug: product.slug,
+      price: priceLabel(product),
+      anchor: cup.anchor || "#granizados",
+      more: cup.more || "Ver todos los granizados",
+    });
+    let list;
+    if (bestSellers) {
+      const bySlug = new Map(
+        [frappes, micheladas, mocktails].flatMap((data) => data?.results || []).map((product) => [product.slug, product])
+      );
+      list = NAVIDAD_BEST_SELLERS.filter((cup) => available(bySlug.get(cup.slug))).map((cup) => toFlavor(cup, bySlug.get(cup.slug)));
+    } else {
+      list = (granizados?.results || [])
+        .filter((product) => available(product) && NAVIDAD_CUPS[product.slug])
+        .map((product) => toFlavor(NAVIDAD_CUPS[product.slug], product));
+    }
+    return list.filter((flavor) => flavor.price);
+  }, [bestSellers, granizados, frappes, micheladas, mocktails]);
 
   const [index, setIndex] = React.useState(0);
   const [dir, setDir] = React.useState(1);
@@ -359,13 +384,13 @@ const LiquidoHero = () => {
                   <span className="nv-liq__progress" aria-hidden="true">
                     <b ref={barRef} />
                   </span>
-                  <a href="#granizados" onClick={handleAnchorClick} className="nv-liq__more">
-                    Ver todos los granizados
+                  <a href={flavor.anchor} onClick={handleAnchorClick} className="nv-liq__more">
+                    {flavor.more}
                   </a>
                 </div>
               )}
               <p className="nv-liq__tag">
-                Granizados, frappés, cócteles, micheladas y shots en Cumbal, Nariño.
+                {bestSellers ? "Frappés" : "Granizados, frappés"}, cócteles, micheladas y shots en Cumbal, Nariño.
               </p>
               <HeroSocial onAnchorClick={handleAnchorClick} />
             </div>

@@ -46,3 +46,31 @@ export const NAVIDAD_CUPS = {
   // Fuera de la carta a 2026-11-13; si vuelve a activarse, sale solo.
   bluebuerry: cup("blueberry", "Blueberry", ["#33209c", "#6a4df0", "#a99bff"]),
 };
+
+/**
+ * Lo que sale en el hero mientras no hay granizados (a 2026-12-16 las dos
+ * granizadoras están dañadas): los más vendidos de los últimos 90 días de
+ * cada categoría, intercalados. Mismo formato que NAVIDAD_CUPS; las fotos son
+ * las navideñas de la carta, recortadas al lienzo del hero con
+ * `D:\contenido\frostbyte\navidad-2026\frappes\hero.sh`.
+ *
+ * Para volver a los granizados: `HERO_SOURCE = "granizados"` en LiquidoHero.
+ */
+const CATEGORY = {
+  frappes: { anchor: "#frappes", more: "Ver todos los frappés" },
+  micheladas: { anchor: "#micheladas", more: "Ver todas las micheladas" },
+  mocktails: { anchor: "#mocktails", more: "Ver todos los cócteles" },
+};
+
+const pick = (slug, category, key, word, liquid) => ({ slug, category, ...CATEGORY[category], ...cup(key, word, liquid) });
+
+export const NAVIDAD_BEST_SELLERS = [
+  pick("cafe", "frappes", "f-cafe", "Café", ["#412411", "#ac6a3f", "#deb9a0"]),
+  pick("michelada-budweiser", "micheladas", "f-michelada-budweiser", "Budweiser", ["#5d3a00", "#e9970a", "#fbd38f"]),
+  // La copa es transparente y guarda un poco del rojo de su foto: fondo rojo.
+  pick("gintonic", "mocktails", "f-gintonic", "Gin tonic", ["#4a0b12", "#b3222f", "#f2a7ae"]),
+  pick("oreo", "frappes", "f-oreo", "Oreo", ["#1d120d", "#5a3a2a", "#cdb7a4"]),
+  pick("michelada-corona", "micheladas", "f-michelada-corona", "Corona", ["#593405", "#e08f2b", "#f7cf9e"]),
+  pick("mojito", "mocktails", "f-mojito", "Mojito", ["#1f3d0a", "#6fb51f", "#d4f08a"]),
+  pick("brownie", "frappes", "f-brownie", "Brownie", ["#35160c", "#914831", "#d1a395"]),
+];
