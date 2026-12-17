@@ -32,7 +32,8 @@ gsap.registerPlugin(useGSAP);
  * (`HeroParts`): la campaña cambia la escena, no lo que el local ofrece.
  *
  * Desde el 2026-12-16 las granizadoras están dañadas y el hero muestra los
- * más vendidos de frappés, micheladas y cócteles (`NAVIDAD_BEST_SELLERS`).
+ * más vendidos de frappés, micheladas y cócteles, más tres salchipapas
+ * (`NAVIDAD_BEST_SELLERS`).
  * Cada uno sale solo si sigue activo en la carta, con su nombre y precio de
  * la API. Para volver a los granizados: HERO_SOURCE = "granizados".
  *
@@ -95,6 +96,7 @@ const LiquidoHero = () => {
   const { data: frappes } = useProductsByCategory(bestSellers ? "frappes" : null);
   const { data: micheladas } = useProductsByCategory(bestSellers ? "micheladas" : null);
   const { data: mocktails } = useProductsByCategory(bestSellers ? "mocktails" : null);
+  const { data: salchipapas } = useProductsByCategory(bestSellers ? "salchipapas" : null);
 
   // La carta manda: activo, no "próximamente", con versión navideña y precio.
   const flavors = React.useMemo(() => {
@@ -115,7 +117,7 @@ const LiquidoHero = () => {
     let list;
     if (bestSellers) {
       const bySlug = new Map(
-        [frappes, micheladas, mocktails].flatMap((data) => data?.results || []).map((product) => [product.slug, product])
+        [frappes, micheladas, mocktails, salchipapas].flatMap((data) => data?.results || []).map((product) => [product.slug, product])
       );
       list = NAVIDAD_BEST_SELLERS.filter((cup) => available(bySlug.get(cup.slug))).map((cup) => toFlavor(cup, bySlug.get(cup.slug)));
     } else {
@@ -124,7 +126,7 @@ const LiquidoHero = () => {
         .map((product) => toFlavor(NAVIDAD_CUPS[product.slug], product));
     }
     return list.filter((flavor) => flavor.price);
-  }, [bestSellers, granizados, frappes, micheladas, mocktails]);
+  }, [bestSellers, granizados, frappes, micheladas, mocktails, salchipapas]);
 
   const [index, setIndex] = React.useState(0);
   const [dir, setDir] = React.useState(1);
@@ -393,7 +395,9 @@ const LiquidoHero = () => {
                 </div>
               )}
               <p className="nv-liq__tag">
-                {bestSellers ? "Frappés" : "Granizados, frappés"}, cócteles, micheladas y shots en Cumbal, Nariño.
+                {bestSellers
+                  ? "Frappés, cócteles, micheladas, shots y salchipapas en Cumbal, Nariño."
+                  : "Granizados, frappés, cócteles, micheladas y shots en Cumbal, Nariño."}
               </p>
               <HeroSocial onAnchorClick={handleAnchorClick} />
             </div>

@@ -50,7 +50,7 @@ export const NAVIDAD_CUPS = {
 /**
  * Lo que sale en el hero mientras no hay granizados (a 2026-12-16 las dos
  * granizadoras están dañadas): los más vendidos de los últimos 90 días de
- * cada categoría, intercalados. Mismo formato que NAVIDAD_CUPS; las fotos son
+ * cada categoría, intercalados, y tres salchipapas de Frostbyte Food. Mismo formato que NAVIDAD_CUPS; las fotos son
  * las navideñas de la carta, recortadas al lienzo del hero con
  * `D:\contenido\frostbyte\navidad-2026\frappes\hero.sh`.
  *
@@ -62,6 +62,7 @@ const CATEGORY = {
   frappes: { anchor: "#frappes", more: "Ver todos los frappés", prefix: "Frappé de" },
   micheladas: { anchor: "#micheladas", more: "Ver todas las micheladas" },
   mocktails: { anchor: "#mocktails", more: "Ver todos los cócteles" },
+  salchipapas: { anchor: "#salchipapas", more: "Ver las salchipapas" },
 };
 
 const pick = (slug, category, key, word, liquid) => ({ slug, category, ...CATEGORY[category], ...cup(key, word, liquid) });
@@ -71,8 +72,17 @@ export const NAVIDAD_BEST_SELLERS = [
   pick("michelada-budweiser", "micheladas", "f-michelada-budweiser", "Budweiser", ["#5d3a00", "#e9970a", "#fbd38f"]),
   // La copa es transparente y guarda un poco del rojo de su foto: fondo rojo.
   pick("gintonic", "mocktails", "f-gintonic", "Gin tonic", ["#4a0b12", "#b3222f", "#f2a7ae"]),
+  pick("salchipapa-criolla-de-carne", "salchipapas", "f-salchipapa-criolla-de-carne", "Criolla", ["#491d04", "#bd5a23", "#e6b093"]),
   pick("oreo", "frappes", "f-oreo", "Oreo", ["#1d120d", "#5a3a2a", "#cdb7a4"]),
   pick("michelada-corona", "micheladas", "f-michelada-corona", "Corona", ["#593405", "#e08f2b", "#f7cf9e"]),
   pick("mojito", "mocktails", "f-mojito", "Mojito", ["#1f3d0a", "#6fb51f", "#d4f08a"]),
+  pick("salchipapa-en-vaso", "salchipapas", "f-salchipapa-en-vaso", "En vaso", ["#542108", "#d5652f", "#f1b99e"]),
   pick("brownie", "frappes", "f-brownie", "Brownie", ["#35160c", "#914831", "#d1a395"]),
+  pick("michelada-club-colombia", "micheladas", "f-michelada-club-colombia", "Club Colombia", ["#593500", "#e1921e", "#f7d097"]),
+  pick("cuba-libre", "mocktails", "f-cuba-libre", "Cuba libre", ["#1e0c06", "#5a2a14", "#d9a27a"]),
+  pick("salchipapa-clasica", "salchipapas", "f-salchipapa-clasica", "Clásica", ["#542400", "#d56c1e", "#f1bc95"]),
+  pick("fresa-frappe", "frappes", "f-fresa-frappe", "Fresa", ["#541513", "#d54e48", "#f1aeab"]),
+  pick("mojito-de-fresa", "mocktails", "f-mojito-de-fresa", "Mojito fresa", ["#571203", "#dc4624", "#f5aa9a"]),
+  pick("frappe-de-frutos-rojos", "frappes", "f-frappe-de-frutos-rojos", "Frutos rojos", ["#400206", "#a81c24", "#dc8b8f"]),
+  pick("whisky-sunrise", "mocktails", "f-whisky-sunrise", "Sunrise", ["#520e00", "#d12c09", "#ef9a88"]),
 ];
