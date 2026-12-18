@@ -92,6 +92,8 @@ export const NAVIDAD_MENU_IMAGES = new Set([
   "soda-italiana-de-mango",
   "soda-italiana-de-maracuya",
   "soda-italiana-frutos-rojos",
+  "soda-navidena-de-cereza",
+  "soda-navidena-mango-biche",
   "tequila-jose-cuervo",
   "tequila-reposado-centenario",
   "vaso-de-h2o",
