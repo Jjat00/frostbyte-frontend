@@ -16,7 +16,11 @@ import { TransparencyToggle } from "@/components/ai-generator/TransparencyToggle
 import { GenerationProgress } from "@/components/ai-generator/GenerationProgress";
 import { GeneratedImageActions } from "@/components/ai-generator/GeneratedImageActions";
 import { ProductSelectorModal } from "@/components/ai-generator/ProductSelectorModal";
-import { ModelSelector } from "@/components/ai-generator/ModelSelector";
+import {
+  DEFAULT_AI_MODEL,
+  ModelSelector,
+  resolveAiModel,
+} from "@/components/ai-generator/ModelSelector";
 import { GenerationGallery } from "@/components/ai-generator/GenerationGallery";
 import {
   useImageGeneration,
@@ -25,13 +29,6 @@ import {
 import { cn } from "@/lib/utils";
 import { urlToFile } from "@/lib/imageFromUrl";
 import toast from "react-hot-toast";
-
-// Modelos que NO soportan background transparente en el endpoint de OpenAI.
-const MODELS_WITHOUT_TRANSPARENCY = new Set(["gpt-image-2"]);
-
-// Modelo preseleccionado. Los cuatro modelos funcionan; GPT Image 1.5 es
-// el que arranca elegido por decision de Jaime.
-const DEFAULT_AI_MODEL = "gpt-image-1.5";
 
 /**
  * Página principal para generación de imágenes de productos con IA
@@ -61,14 +58,6 @@ const AIImageGeneratorPage = () => {
   const [continueSourceUrl, setContinueSourceUrl] = useState(null);
   const [isPreparingEdit, setIsPreparingEdit] = useState(false);
 
-  const supportsTransparency = !MODELS_WITHOUT_TRANSPARENCY.has(aiModel);
-
-  // Si el modelo seleccionado no soporta transparencia, forzarla en off
-  useEffect(() => {
-    if (!supportsTransparency && transparent) {
-      setTransparent(false);
-    }
-  }, [supportsTransparency, transparent]);
 
   // Hooks personalizados
   const { validateFile } = useImageValidation();
@@ -225,7 +214,7 @@ const AIImageGeneratorPage = () => {
         setContinueSourceUrl(sourceUrl);
         setReferenceImage(null);
         setPrompt(generation.user_prompt || "");
-        setAiModel(generation.ai_model || DEFAULT_AI_MODEL);
+        setAiModel(resolveAiModel(generation.ai_model));
         setTransparent(!!generation.transparent_background);
         setErrors({});
         toast.success("Listo para seguir editando esa imagen");
@@ -429,17 +418,8 @@ const AIImageGeneratorPage = () => {
             <TransparencyToggle
               value={transparent}
               onChange={setTransparent}
-              disabled={isGenerating || !supportsTransparency}
+              disabled={isGenerating}
             />
-            {!supportsTransparency && (
-              <div className="flex items-start gap-2 text-xs text-amber-400/90 bg-amber-500/10 border border-amber-500/20 rounded-lg p-3">
-                <Info className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                <span>
-                  El modelo seleccionado no soporta fondo transparente. Si
-                  lo necesitas, usa GPT Image 1.5 o Gemini.
-                </span>
-              </div>
-            )}
           </div>
 
           <div className="flex items-center justify-between gap-4 pt-4">

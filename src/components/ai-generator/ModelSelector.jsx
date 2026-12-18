@@ -1,44 +1,62 @@
 import { cn } from "@/lib/utils";
 import { Cpu, Zap, Crown, Sparkles } from "lucide-react";
 
-const AI_MODELS = [
+// Modelos vigentes a 2026-12 (los mismos IDs que apps/ai_generator/image_models.py).
+// Todos dan fondo transparente: si OpenAI lo rechaza, el backend recorta con rembg.
+export const AI_MODELS = [
   {
-    id: "gemini-3-pro-image-preview",
-    name: "Gemini Pro Image",
-    provider: "Google",
-    description: "Mejor calidad, texto nitido",
+    id: "gpt-image-2.6-sunburst",
+    name: "GPT Image 2.6 Sunburst",
+    provider: "OpenAI",
+    description: "Detalle fino y edición con referencias",
     icon: Crown,
-    badge: null,
-    badgeColor: null,
+    badge: "Recomendado",
+    badgeColor: "text-secondary",
   },
   {
-    id: "gemini-3.1-flash-image-preview",
-    name: "Gemini Flash Image",
-    provider: "Google",
-    description: "Rapido y eficiente",
+    id: "gpt-image-2.6-flare",
+    name: "GPT Image 2.6 Flare",
+    provider: "OpenAI",
+    description: "Rápido para iterar",
     icon: Zap,
     badge: null,
     badgeColor: null,
   },
   {
-    id: "gpt-image-1.5",
-    name: "GPT Image 1.5",
-    provider: "OpenAI",
-    description: "Alta calidad, fondo transparente nativo",
-    icon: Cpu,
-    badge: "Recomendado",
-    badgeColor: "text-secondary",
-  },
-  {
-    id: "gpt-image-2",
-    name: "GPT Image 2",
-    provider: "OpenAI",
-    description: "Texto nítido, edición multi-referencia, 4K",
+    id: "gemini-nano-banana-3",
+    name: "Nano Banana 3",
+    provider: "Google",
+    description: "El más nuevo de Gemini, rápido y eficiente",
     icon: Sparkles,
     badge: "Nuevo",
     badgeColor: "text-primary",
   },
+  {
+    id: "gemini-3-pro-image",
+    name: "Nano Banana Pro",
+    provider: "Google",
+    description: "Piezas profesionales, texto nítido",
+    icon: Cpu,
+    badge: null,
+    badgeColor: null,
+  },
 ];
+
+export const DEFAULT_AI_MODEL = "gpt-image-2.6-sunburst";
+
+// IDs apagados por OpenAI y Google -> su reemplazo (para "regenerar" una
+// generación antigua con el modelo equivalente).
+const LEGACY_AI_MODELS = {
+  "gpt-image-1.5": "gpt-image-2.6-sunburst",
+  "gpt-image-2": "gpt-image-2.6-sunburst",
+  "gemini-3-pro-image-preview": "gemini-3-pro-image",
+  "gemini-3.1-flash-image-preview": "gemini-nano-banana-3",
+};
+
+export function resolveAiModel(id) {
+  const resolved = LEGACY_AI_MODELS[id] || id;
+  return AI_MODELS.some((m) => m.id === resolved) ? resolved : DEFAULT_AI_MODEL;
+}
 
 /**
  * Selector de modelo de IA para generacion de imagenes

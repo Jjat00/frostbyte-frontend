@@ -21,7 +21,7 @@ export const aiImageService = {
     referenceImage = null,
     prompt = '',
     transparent = true,
-    aiModel = 'gpt-image-1.5',
+    aiModel = 'gpt-image-2.6-sunburst',
     onProgress = null,
   }) {
     const formData = new FormData();

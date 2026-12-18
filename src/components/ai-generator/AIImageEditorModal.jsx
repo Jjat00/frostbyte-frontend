@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { DualImageUploader } from './DualImageUploader';
 import { PromptBuilder } from './PromptBuilder';
-import { ModelSelector } from './ModelSelector';
+import { DEFAULT_AI_MODEL, ModelSelector, resolveAiModel } from './ModelSelector';
 import { TransparencyToggle } from './TransparencyToggle';
 import { GenerationProgress } from './GenerationProgress';
 import {
@@ -24,9 +24,6 @@ import {
 import { cn } from '@/lib/utils';
 import { urlToFile } from '@/lib/imageFromUrl';
 
-// Modelos que NO soportan background transparente en el endpoint de OpenAI.
-const MODELS_WITHOUT_TRANSPARENCY = new Set(['gpt-image-2']);
-const DEFAULT_AI_MODEL = 'gpt-image-1.5';
 
 /**
  * Modal para generar o editar con IA la imagen de un producto sin salir del
@@ -86,7 +83,6 @@ export function AIImageEditorModal({
     return candidate?.generated_image_url === initialImageUrl ? candidate : null;
   }, [historyData, initialImageUrl]);
 
-  const supportsTransparency = !MODELS_WITHOUT_TRANSPARENCY.has(aiModel);
   const hasGenerated = !!generatedData;
   const isUploading = uploadProgress > 0 && uploadProgress < 100;
 
@@ -127,13 +123,8 @@ export function AIImageEditorModal({
   useEffect(() => {
     if (!isOpen || !previousGeneration) return;
     setPrompt((prev) => prev || previousGeneration.user_prompt || '');
-    if (previousGeneration.ai_model) setAiModel(previousGeneration.ai_model);
+    if (previousGeneration.ai_model) setAiModel(resolveAiModel(previousGeneration.ai_model));
   }, [isOpen, previousGeneration]);
-
-  // Si el modelo elegido no soporta transparencia, apagarla
-  useEffect(() => {
-    if (!supportsTransparency && transparent) setTransparent(false);
-  }, [supportsTransparency, transparent]);
 
   const handleOriginalSelect = useCallback((file) => {
     setOriginalImage(file);
@@ -379,17 +370,8 @@ export function AIImageEditorModal({
                   <TransparencyToggle
                     value={transparent}
                     onChange={setTransparent}
-                    disabled={isGenerating || !supportsTransparency}
+                    disabled={isGenerating}
                   />
-                  {!supportsTransparency && (
-                    <div className="flex items-start gap-2 rounded-lg bg-amber-500/10 p-3 text-xs text-amber-400/90">
-                      <Info className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>
-                        El modelo seleccionado no soporta fondo transparente. Si
-                        lo necesitas, usa GPT Image 1.5 o Gemini.
-                      </span>
-                    </div>
-                  )}
                 </div>
 
                 {generationErrorMessage && (
