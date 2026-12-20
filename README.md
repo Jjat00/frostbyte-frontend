@@ -1,6 +1,6 @@
 # Frostbyte
 
-Aplicación web del local Frostbyte (granizados y cocteles en Cumbal, Nariño), en producción en [frostbyte.com.co](https://frostbyte.com.co). Dos caras: la **carta digital pública** en `/` (con pedidos a domicilio y para recoger, reservas y cuenta de cliente con Google) y los **módulos de gestión** para el equipo (pedidos y cocina, mesas por piso, productos, inventario, gastos, analítica, música, recetarios, reservas, juegos y el agente de WhatsApp Frosty). En `/landing` está la página comercial de Frostbyte como plataforma para restaurantes y bares.
+Aplicación web del local Frostbyte (granizados y cocteles en Cumbal, Nariño), en producción en [frostbyte.com.co](https://frostbyte.com.co). Dos caras: la **carta digital pública** en `/` (con pedidos a domicilio y para recoger, reservas y cuenta de cliente con Google) y los **módulos de gestión** para el equipo (pedidos y cocina, mesas por piso, productos, inventario, gastos, analítica, música, recetarios, reservas, registros de Sanidad, juegos y el agente de WhatsApp Frosty). En `/landing` está la página comercial de Frostbyte como plataforma para restaurantes y bares.
 
 ## Stack Tecnológico
 
@@ -35,6 +35,7 @@ src/
 │   ├── whatsapp/       # Configuración de Frosty y bandeja de chats
 │   ├── reservations/   # Gestión de reservas (staff)
 │   ├── recetarios/     # Recetarios del equipo
+│   ├── sanidad/        # Registros sanitarios y planillas para la visita del IDSN
 │   ├── music/ · youtube/  # Paneles de música y pantalla TV
 │   ├── game/           # Duelo Frostbyte e Impostor
 │   ├── LandingPage.jsx # Landing comercial (/landing)
@@ -62,7 +63,7 @@ Frostbyte incluye múltiples interfaces de IA en vistas públicas y privadas:
 ### Vistas Privadas (Panel de Administración)
 | Feature | Página | Descripción |
 |---------|--------|-------------|
-| **Generador de Imágenes** | `/productos/generador-ia` | Carga imagen original + referencia, selecciona modelo (GPT Image 1.5 por defecto, GPT Image 2, Gemini Pro o Flash), escribe prompt, genera imagen profesional. También se abre desde el formulario de producto y las galerías |
+| **Generador de Imágenes** | `/productos/generador-ia` | Carga imagen original + referencia, selecciona modelo (GPT Image 2.6 Sunburst por defecto, GPT Image 2.6 Flare, Nano Banana 3 o Nano Banana Pro), escribe prompt, genera imagen profesional. También se abre desde el formulario de producto y las galerías |
 | **Frosty (agente de WhatsApp)** | `/agente-whatsapp` · `/chats-whatsapp` | Configuración del agente (admin) y bandeja de chats de solo lectura (admin y empleados) |
 | **Galería de Generaciones** | Pestaña dentro del generador | Historial de imágenes generadas con metadatos |
 | **Sugerencia de Descripción** | Formulario de productos | Genera descripciones automáticas para nuevos productos |
@@ -78,7 +79,7 @@ Frostbyte incluye múltiples interfaces de IA en vistas públicas y privadas:
 - Transcripción de voz con IA (Whisper)
 - Tracking por mesa con piso (`/mesa/:floor/:tableNumber`)
 - **Cuenta de cliente con Google** (`/mi-cuenta`): domicilios y pedidos para recoger con carrito, mapa y seguimiento en vivo (`/domicilios`, `/mis-pedidos`; el checkout avisa cuánto falta para el pedido mínimo a la ubicación marcada, sin bloquear) y reservas de mesa, grupo o Sala VIP (`/reservas`, `/mis-reservas`)
-- Campañas de temporada detrás de un interruptor (heros, banners y tarjeta de celebración en `/amor-amistad/tarjeta`)
+- Campañas de temporada detrás de un interruptor, `LIVE_CAMPAIGN` en `src/config/campaign.js` (heros, banners y tarjeta de celebración en `/amor-amistad/tarjeta`). Activa a 2026-12: Navidad (`src/components/navidad/`), con hero y fotos navideñas en la carta. `/?campana=halloween` muestra otra solo en esa pestaña
 - **Solicitudes de música** - el admin elige la fuente (Spotify o YouTube, default YouTube) y los clientes ven la UI correspondiente:
   - **Spotify**: búsqueda, Now Playing con letras sincronizadas, cola en tiempo real
   - **YouTube**: búsqueda de videos, "Reproduciendo ahora" con thumbnail (se actualiza cuando cambia la pantalla del local, incluyendo videos del Mix automático), cola en tiempo real
@@ -92,6 +93,8 @@ Frostbyte incluye múltiples interfaces de IA en vistas públicas y privadas:
 - **Estado del local** (`/home`): abrir y cerrar, domicilios en línea y, solo para el admin, la zona de cobertura y el **pedido mínimo a domicilio según la distancia**: el valor mínimo en productos (sin el envío) y la zona cercana sin mínimo, dibujada en el mapa o por radio en metros. Aplica en la app y en Frosty; para recoger no hay mínimo
 - **Reservas** (`/reservas-admin`): panel del staff
 - **Recetarios** (`/recetarios`): guías de preparación paso a paso
+- **Sanidad** (`/sanidad`): lo pendiente de hoy, temperaturas de neveras y congeladores, plan de limpieza, personal y capacitaciones, mantenimientos, recepción de materias primas (también desde las órdenes de compra) y planillas imprimibles para la visita del IDSN
+- **Frosty** (`/agente-whatsapp`): además del tono y los stickers, aquí se define qué números del equipo anotan gastos y compras, y cuáles anotan temperaturas y limpieza
 - **Inventario**: Control de materias primas, recetas y órdenes de compra
 - **Gastos**: Seguimiento de gastos operacionales y recurrentes
 - **Música**: Panel unificado con pestañas Spotify y YouTube. Selector superior para elegir qué fuente ven los clientes. Cada fuente con sus propios controles:
@@ -103,10 +106,10 @@ Frostbyte incluye múltiples interfaces de IA en vistas públicas y privadas:
 
 ### Generador de Imágenes IA (Privado)
 - Generación de imágenes de productos con IA (Gemini / OpenAI)
-- Selector de modelo: GPT Image 1.5 (default), GPT Image 2 (sin fondo transparente), Gemini Pro Image, Gemini Flash Image
+- Selector de modelo: GPT Image 2.6 Sunburst (default), GPT Image 2.6 Flare, Nano Banana 3 y Nano Banana Pro (`ModelSelector.jsx`, los mismos IDs que el backend)
 - Carga de imagen original y imagen de referencia (opcional)
 - Editor de prompt con sugerencias preestablecidas
-- Toggle para fondo transparente (OpenAI: nativo, Gemini: rembg post-procesado)
+- Toggle para fondo transparente (OpenAI: nativo y, si lo rechaza, rembg; Gemini: rembg)
 - Descarga de imágenes generadas
 - Guardado persistente en Cloudflare R2
 - Asignación directa a productos
@@ -157,6 +160,7 @@ El admin elige la fuente activa desde el selector del panel `/musica`. Los clien
 | `/chats-whatsapp/:contactId?` | Protegido | Bandeja de chats de WhatsApp (solo lectura) |
 | `/reservas-admin` | Protegido | Reservas desde la barra |
 | `/recetarios/*` · `/feedback` | Protegido | Recetarios y feedback |
+| `/sanidad/*` | Protegido | Registros sanitarios: hoy, temperaturas, limpieza, personal, capacitaciones, mantenimientos, recepción y planillas (configurar, solo admin) |
 | `/analytics/*` | Admin | Finanzas, canales y horario |
 | `/frostbyte-tv` | Público | Carta en diapositivas para las pantallas del local |
 | **`/productos/generador-ia`** | **Admin** | **Generador de imágenes IA con selector de modelo (Gemini/OpenAI), editor de prompts, galería y asignación a productos** |
