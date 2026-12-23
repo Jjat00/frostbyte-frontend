@@ -216,7 +216,7 @@ const DocumentoSheet = ({ doc, onClose }) => {
               disabled={!esNuevo}
             />
           </Field>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-4 sm:grid-cols-2">
             <Field label={form.tipo === 'dotacion' ? 'Fecha de entrega' : 'Fecha de expedición'}>
               <DateInput value={form.fecha} onChange={(v) => set('fecha', v)} max={todayISO()} />
             </Field>

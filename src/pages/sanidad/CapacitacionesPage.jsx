@@ -107,7 +107,7 @@ const SesionSheet = ({ sesion, manipuladores, onClose }) => {
               placeholder="Lavado de manos y prácticas higiénicas"
             />
           </Field>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-4 sm:grid-cols-2">
             <Field label="Fecha">
               <DateInput value={form.fecha} onChange={(v) => set('fecha', v)} max={todayISO()} />
             </Field>

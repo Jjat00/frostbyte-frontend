@@ -158,7 +158,7 @@ const RecepcionSheet = ({ target, onClose }) => {
               </p>
             </Field>
           )}
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-4 sm:grid-cols-2">
             <Field label="Lote">
               <input className={inputClass} value={form.lote} onChange={(e) => set('lote', e.target.value)} />
             </Field>

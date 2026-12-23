@@ -20,7 +20,7 @@ import { currentMonth, errorMessage, isForbidden, monthLabel, shiftMonth } from 
 
 // 16 px en el celular: con menos, iOS hace zoom al enfocar y descuadra la hoja.
 export const inputClass =
-  'w-full min-w-0 rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-3 text-base text-light md:text-sm ' +
+  'block w-full min-w-0 rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-3 text-base text-light md:text-sm ' +
   'placeholder:text-light/25 focus:border-secondary/40 focus:outline-none disabled:opacity-50';
 
 export const PageHeader = ({ title, description, actions }) => (
@@ -330,13 +330,21 @@ export const YearPicker = ({ value, onChange, max }) => (
   </div>
 );
 
-/** Campo de fecha con el estilo del panel (calendario oscuro). */
+/**
+ * Campo de fecha con el estilo del panel (calendario oscuro).
+ * Safari de iPhone le pone ancho mínimo, márgenes y texto centrado propios, y lo
+ * encoge si está vacío: se le quita todo eso y se fija el alto de los demás campos.
+ */
 export const DateInput = ({ value, onChange, ...props }) => (
   <input
     type="date"
     value={value || ''}
     onChange={(e) => onChange(e.target.value)}
-    className={cn(inputClass, '[color-scheme:dark]')}
+    className={cn(
+      inputClass,
+      'h-[50px] max-w-full appearance-none text-left [color-scheme:dark] md:h-[46px]',
+      '[&::-webkit-date-and-time-value]:m-0 [&::-webkit-date-and-time-value]:text-left'
+    )}
     {...props}
   />
 );

@@ -137,7 +137,7 @@ const TareaSheet = ({ tarea, areas, onClose }) => {
           placeholder="Retirar residuos, lavar con jabón, enjuagar, desinfectar y dejar secar"
         />
       </Field>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-x-3 gap-y-4 sm:grid-cols-2">
         <Field label="Producto">
           <input
             className={inputClass}
@@ -158,7 +158,7 @@ const TareaSheet = ({ tarea, areas, onClose }) => {
       <Field label="Frecuencia">
         <Choice options={FRECUENCIAS} value={form.frecuencia} onChange={(v) => set('frecuencia', v)} />
       </Field>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-x-3 gap-y-4 sm:grid-cols-2">
         <Field label="Orden" hint="Las de número menor salen primero.">
           <input
             className={inputClass}
