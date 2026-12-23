@@ -7,7 +7,7 @@
  * este valor (la fecha del cambio) y todas se piden de nuevo una vez. Las
  * fotos nuevas, con nombre nuevo, no lo necesitan.
  */
-export const NV_IMG_V = "2026-11-15";
+export const NV_IMG_V = "2026-12-22";
 
 /** Ruta de una foto navideña con su versión. */
 export const nvImg = (path) => `${path}?v=${NV_IMG_V}`;
