@@ -41,7 +41,7 @@ export const NAVIDAD_CUPS = {
   // Desactivado en el panel el 2026-11-14 (lo reemplazó Lujuria); si vuelve, sale solo.
   venom: cup("venom", "Venom", ["#101014", "#3a3b46", "#9a9dab"]),
   "granizado-de-bon-bon-bum": cup("g-granizado-de-bon-bon-bum", "Bon Bon Bum", ["#580403", "#de2625", "#f59b9a"]),
-  lulo: cup("g-lulo", "Lulo", ["#4a462d", "#beb782", "#e7e3c9"]),
+  lulo: cup("g-lulo", "Lulo", ["#2f5a12", "#7cb342", "#d3eda0"]),
   maracuya: cup("g-maracuya", "Maracuyá", ["#5c4200", "#e8aa0d", "#fadc90"]),
   "granizado-pink-roos-whisky": cup("g-granizado-pink-roos-whisky", "Pink", ["#59012d", "#e12181", "#f799c8"]),
   "granizado-navidad": cup("g-granizado-navidad", "Navidad", ["#0c3d14", "#1f9a35", "#9be0a5"]),
@@ -53,13 +53,11 @@ export const NAVIDAD_CUPS = {
 };
 
 /**
- * Lo que sale en el hero mientras no hay granizados (a 2026-12-16 las dos
- * granizadoras están dañadas): los más vendidos de los últimos 90 días de
- * cada categoría, intercalados, y tres salchipapas de Frostbyte Food. Mismo formato que NAVIDAD_CUPS; las fotos son
- * las navideñas de la carta, recortadas al lienzo del hero con
+ * Lo que acompaña a los granizados en el hero: los más vendidos de cada
+ * categoría (90 días, a 2026-12-16), intercalados, y tres salchipapas de
+ * Frostbyte Food. Mismo formato que NAVIDAD_CUPS; las fotos son las navideñas
+ * de la carta, recortadas al lienzo del hero con
  * `D:\contenido\frostbyte\navidad-2026\frappes\hero.sh`.
- *
- * Para volver a los granizados: `HERO_SOURCE = "granizados"` en LiquidoHero.
  */
 const CATEGORY = {
   // `prefix`: va antes del nombre junto al precio si el producto no lo trae

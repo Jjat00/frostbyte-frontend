@@ -25,17 +25,14 @@ gsap.registerPlugin(useGSAP);
  * En el centro, el granizado con gorro y bufanda, con volumen (foto +
  * profundidad), y detrás su nombre gigante, que entra letra por letra.
  *
- * Los sabores son los de la carta: los granizados activos que tienen versión
- * navideña en `cups.js`, con el nombre y el precio que trae la API. Pasan
+ * Lo que sale es lo de la carta: los granizados activos que tienen versión
+ * navideña en `cups.js`, repartidos entre los más vendidos de frappés,
+ * micheladas y cócteles y tres salchipapas (`NAVIDAD_BEST_SELLERS`). Cada uno
+ * sale solo si sigue activo, con el nombre y el precio que trae la API. Si las
+ * granizadoras fallan, basta con desactivar los granizados en el panel. Pasan
  * solos cada SECONDS segundos; también con las flechas o deslizando el vaso.
  * Los accesos y el bloque de Instagram son los del hero habitual
  * (`HeroParts`): la campaña cambia la escena, no lo que el local ofrece.
- *
- * Desde el 2026-12-16 las granizadoras están dañadas y el hero muestra los
- * más vendidos de frappés, micheladas y cócteles, más tres salchipapas
- * (`NAVIDAD_BEST_SELLERS`).
- * Cada uno sale solo si sigue activo en la carta, con su nombre y precio de
- * la API. Para volver a los granizados: HERO_SOURCE = "granizados".
  *
  * Rendimiento: el fondo se pinta a media resolución y se degrada solo si el
  * teléfono no puede (ver liquid.js); fondo, vaso y temporizador se detienen
@@ -44,8 +41,6 @@ gsap.registerPlugin(useGSAP);
  */
 
 const SECONDS = 6;
-// "granizados" | "mas-vendidos" (ver arriba).
-const HERO_SOURCE = "mas-vendidos";
 // Mientras llega la carta: rojo de Navidad, sin vaso.
 const WAITING_PALETTE = ["#5a0a12", "#9d0812", "#e3122b"];
 
@@ -58,6 +53,13 @@ function priceLabel(product) {
   if (!prices.length) return null;
   const lowest = Math.min(...prices);
   return prices.length > 1 ? `Desde ${formatPrice(lowest)}` : formatPrice(lowest);
+}
+
+/** Abre con un granizado y reparte los demás, parejos, entre los más vendidos. */
+function mixFlavors(granizados, bestSellers) {
+  if (!granizados.length) return bestSellers;
+  const cut = (i) => Math.round((i * bestSellers.length) / granizados.length);
+  return granizados.flatMap((flavor, i) => [flavor, ...bestSellers.slice(cut(i), cut(i + 1))]);
 }
 
 const Chevron = ({ flip = false }) => (
@@ -90,16 +92,20 @@ const LiquidoHero = () => {
   const shown = React.useRef(null);
 
   const { services, featuredCount, handleAnchorClick } = useHeroServices();
-  const bestSellers = HERO_SOURCE === "mas-vendidos";
   // Mismas consultas (y caché) que las secciones de la carta: no piden de más.
-  const { data: granizados } = useProductsByCategory(bestSellers ? null : "granizados");
-  const { data: frappes } = useProductsByCategory(bestSellers ? "frappes" : null);
-  const { data: micheladas } = useProductsByCategory(bestSellers ? "micheladas" : null);
-  const { data: mocktails } = useProductsByCategory(bestSellers ? "mocktails" : null);
-  const { data: salchipapas } = useProductsByCategory(bestSellers ? "salchipapas" : null);
+  const { data: granizados, isLoading: granizadosLoading } = useProductsByCategory("granizados");
+  const { data: frappes, isLoading: frappesLoading } = useProductsByCategory("frappes");
+  const { data: micheladas, isLoading: micheladasLoading } = useProductsByCategory("micheladas");
+  const { data: mocktails, isLoading: mocktailsLoading } = useProductsByCategory("mocktails");
+  const { data: salchipapas, isLoading: salchipapasLoading } = useProductsByCategory("salchipapas");
+
+  // Hasta tener todas las categorías no sale ningún vaso: si llegaran de a una,
+  // la lista se reordenaría mientras alguien pasa los sabores.
+  const loading = granizadosLoading || frappesLoading || micheladasLoading || mocktailsLoading || salchipapasLoading;
 
   // La carta manda: activo, no "próximamente", con versión navideña y precio.
   const flavors = React.useMemo(() => {
+    if (loading) return [];
     const available = (product) => product && product.is_active !== false && !product.is_coming_soon;
     const toFlavor = (cup, product) => ({
       ...cup,
@@ -114,23 +120,21 @@ const LiquidoHero = () => {
       anchor: cup.anchor || "#granizados",
       more: cup.more || "Ver todos los granizados",
     });
-    let list;
-    if (bestSellers) {
-      const bySlug = new Map(
-        [frappes, micheladas, mocktails, salchipapas].flatMap((data) => data?.results || []).map((product) => [product.slug, product])
-      );
-      list = NAVIDAD_BEST_SELLERS.filter((cup) => available(bySlug.get(cup.slug))).map((cup) => toFlavor(cup, bySlug.get(cup.slug)));
-    } else {
-      list = (granizados?.results || [])
-        .filter((product) => available(product) && NAVIDAD_CUPS[product.slug])
-        .map((product) => toFlavor(NAVIDAD_CUPS[product.slug], product));
-    }
-    return list.filter((flavor) => flavor.price);
-  }, [bestSellers, granizados, frappes, micheladas, mocktails, salchipapas]);
+    const bySlug = new Map(
+      [frappes, micheladas, mocktails, salchipapas].flatMap((data) => data?.results || []).map((product) => [product.slug, product])
+    );
+    const best = NAVIDAD_BEST_SELLERS.filter((cup) => available(bySlug.get(cup.slug))).map((cup) => toFlavor(cup, bySlug.get(cup.slug)));
+    const iced = (granizados?.results || [])
+      .filter((product) => available(product) && NAVIDAD_CUPS[product.slug])
+      .map((product) => toFlavor(NAVIDAD_CUPS[product.slug], product));
+    const priced = (flavor) => flavor.price;
+    return mixFlavors(iced.filter(priced), best.filter(priced));
+  }, [loading, granizados, frappes, micheladas, mocktails, salchipapas]);
 
   const [index, setIndex] = React.useState(0);
   const [dir, setDir] = React.useState(1);
   const count = flavors.length;
+  const hasGranizados = flavors.some((item) => item.anchor === "#granizados");
   const flavor = count ? flavors[index % count] : null;
   const flavorKey = flavor?.key;
 
@@ -210,11 +214,16 @@ const LiquidoHero = () => {
     if (halted.current) timer.current.pause();
   }, [count, go]);
 
-  // ── Cambio de sabor: color del fondo, vaso, palabra y temporizador.
+  // El temporizador va aparte del cambio de vaso: si cambia la cantidad de
+  // sabores a mitad de una transición, reiniciarlo no debe cancelarla.
+  React.useEffect(() => {
+    if (flavorKey) restartTimer();
+  }, [flavorKey, restartTimer]);
+
+  // ── Cambio de sabor: color del fondo, vaso y palabra.
   React.useEffect(() => {
     if (!flavor) return undefined;
     liquid.current?.setPalette(flavor.liquid);
-    restartTimer();
 
     const word = wordRef.current;
     const animate = !reducedMotion();
@@ -248,7 +257,7 @@ const LiquidoHero = () => {
     };
     // `flavors`/`index` se leen solo para precargar el siguiente.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flavorKey, restartTimer]);
+  }, [flavorKey]);
 
   // ── Detener todo fuera de pantalla y con la pestaña oculta.
   React.useEffect(() => {
@@ -395,9 +404,9 @@ const LiquidoHero = () => {
                 </div>
               )}
               <p className="nv-liq__tag">
-                {bestSellers
-                  ? "Frappés, cócteles, micheladas, shots y salchipapas en Cumbal, Nariño."
-                  : "Granizados, frappés, cócteles, micheladas y shots en Cumbal, Nariño."}
+                {hasGranizados
+                  ? "Granizados, frappés, cócteles, micheladas, shots y salchipapas en Cumbal, Nariño."
+                  : "Frappés, cócteles, micheladas, shots y salchipapas en Cumbal, Nariño."}
               </p>
               <HeroSocial onAnchorClick={handleAnchorClick} />
             </div>
