@@ -87,7 +87,7 @@ const iconoDeArea = (area = '') => {
 };
 
 const accionClass =
-  'inline-flex items-center gap-1 rounded-lg px-2 py-1.5 text-[0.72rem] text-light/45 hover:bg-white/[0.06] hover:text-light';
+  'inline-flex items-center gap-1 rounded-lg px-2 py-2.5 text-[0.72rem] text-light/45 md:py-1.5 hover:bg-white/[0.06] hover:text-light';
 
 /** Una tarea: qué limpiar en negrilla, dónde y con qué debajo, y el botón para marcarla. */
 const FilaTarea = ({ tarea: t, admin, conResumen, enCurso, onMarcar, onNota, onEditar }) => {
@@ -110,8 +110,8 @@ const FilaTarea = ({ tarea: t, admin, conResumen, enCurso, onMarcar, onNota, onE
         {hecha ? <CheckCircle2 className="h-[1.15rem] w-[1.15rem]" /> : <Icono className="h-[1.15rem] w-[1.15rem]" />}
       </span>
       <div className="min-w-0 flex-1">
-        <div className="flex items-start gap-2">
-          <div className="min-w-0 flex-1">
+        <div className="flex flex-wrap items-start gap-2">
+          <div className="min-w-0 flex-1 basis-32">
             <p className={cn('text-[0.92rem] leading-snug', hecha ? 'text-light/70' : 'font-semibold text-light')}>
               {t.nombre}
             </p>
@@ -126,14 +126,15 @@ const FilaTarea = ({ tarea: t, admin, conResumen, enCurso, onMarcar, onNota, onE
               {t.concentracion && <>{t.producto ? ' a ' : ' · '}{t.concentracion}</>}
             </p>
           </div>
-          {t.activa && conResumen && (
+          {/* Sin resumen no se sabe si está hecha, pero siempre se puede marcar. */}
+          {t.activa && (
             hecha ? (
               <Badge tone="ok">Hecha {PERIODO[t.frecuencia]}</Badge>
             ) : (
               <Button
                 icon={Check}
                 variant="primary"
-                className="shrink-0 px-3.5 py-2"
+                className="shrink-0 px-3.5 py-2.5 md:py-2"
                 loading={enCurso === t.id}
                 onClick={() => onMarcar(t)}
               >
