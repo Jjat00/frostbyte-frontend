@@ -1,6 +1,6 @@
-# Frostbyte - Cold Beverages Bar
+# Frostbyte - Cold Beverages Shop
 
-Frostbyte is a cold beverages bar (lugar de bebidas frías) specializing in frozen drinks, cocktails, and refreshing beverages. The establishment offers:
+Frostbyte is a cold beverages shop (establecimiento de bebidas frías, granizadería) in Cumbal, Nariño, Colombia, specializing in frozen drinks, cocktails, and refreshing beverages. The establishment offers:
 - **Granizados** - Shaved ice drinks with various flavors
 - **Cocteles** - Cocktails
 - **Shots** - Shot drinks
@@ -32,4 +32,17 @@ The digital menu displays products in the following categories:
 
 ## Contact & Location
 
-For location and contact information, please visit the main website.
+- **Address**: Cra. 8 #18-13, Cumbal, Nariño, Colombia
+- **Phone / WhatsApp**: +57 316 4277879 (https://wa.me/573164277879)
+- **Website**: https://frostbyte.com.co/
+- **Google Maps**: https://maps.google.com/maps?cid=6516754935463884621
+- **Instagram**: https://www.instagram.com/frostbyte.col/
+- **TikTok**: https://www.tiktok.com/@frostbyte.col
+
+## Opening Hours (Horario)
+
+Local time in Colombia (UTC-5):
+
+- **Monday to Thursday** (lunes a jueves): 2:00 PM - 10:00 PM
+- **Friday and Saturday** (viernes y sábado): 2:00 PM - 1:00 AM (next day)
+- **Sunday** (domingo): 1:00 PM - 9:00 PM
