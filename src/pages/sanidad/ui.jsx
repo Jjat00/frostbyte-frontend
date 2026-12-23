@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   AlertTriangle,
@@ -17,8 +18,9 @@ import { currentMonth, errorMessage, isForbidden, monthLabel, shiftMonth } from 
 // (fb-card, fb-sheet, fb-eyebrow, fb-btn) y reemplazan los controles nativos
 // del navegador: aquí no hay <select>, confirm() ni alert().
 
+// 16 px en el celular: con menos, iOS hace zoom al enfocar y descuadra la hoja.
 export const inputClass =
-  'w-full rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-3 text-sm text-light ' +
+  'w-full min-w-0 rounded-xl border border-white/[0.1] bg-white/[0.04] px-3.5 py-3 text-base text-light md:text-sm ' +
   'placeholder:text-light/25 focus:border-secondary/40 focus:outline-none disabled:opacity-50';
 
 export const PageHeader = ({ title, description, actions }) => (
@@ -43,9 +45,9 @@ export const Card = ({ className, children, accent }) => (
 
 export const CardTitle = ({ icon: Icon, children, right, hint }) => (
   <div className="mb-3">
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       {Icon && <Icon className="h-4 w-4 shrink-0 text-secondary" />}
-      <h2 className="min-w-0 flex-1 text-sm font-semibold text-light">{children}</h2>
+      <h2 className="min-w-0 flex-1 basis-32 text-sm font-semibold text-light">{children}</h2>
       {right}
     </div>
     {hint && <p className="mt-1 text-[0.72rem] leading-relaxed text-light/40">{hint}</p>}
@@ -53,7 +55,7 @@ export const CardTitle = ({ icon: Icon, children, right, hint }) => (
 );
 
 export const Field = ({ label, hint, error, children, className }) => (
-  <div className={cn('block', className)}>
+  <div className={cn('block min-w-0', className)}>
     {label && <span className="fb-eyebrow mb-2 block">{label}</span>}
     {children}
     {error ? (
@@ -349,7 +351,7 @@ export const Switch = ({ checked, onChange, disabled, label }) => (
     disabled={disabled}
     onClick={() => onChange(!checked)}
     className={cn(
-      'inline-flex h-6 w-11 shrink-0 items-center rounded-full border p-0 transition-colors disabled:opacity-50',
+      'relative inline-flex h-6 w-11 shrink-0 items-center before:absolute before:-inset-2 before:content-[""] rounded-full border p-0 transition-colors disabled:opacity-50',
       checked ? 'border-secondary/40 bg-secondary/70' : 'border-white/[0.12] bg-white/[0.07]'
     )}
   >
@@ -363,10 +365,40 @@ export const Switch = ({ checked, onChange, disabled, label }) => (
 );
 
 /**
+ * Alto que tapa el teclado del celular y alto que queda libre. El teclado no
+ * encoge la página, así que sin esto taparía los botones de la hoja.
+ */
+const useTeclado = (open) => {
+  const [teclado, setTeclado] = useState(null);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!open || !vv) return undefined;
+    const medir = () => {
+      const tapado = document.documentElement.clientHeight - vv.height - vv.offsetTop;
+      // Con zoom de pellizco el área visible también se encoge, pero no es el teclado
+      setTeclado(vv.scale < 1.05 && tapado > 80 ? { tapado, libre: vv.height } : null);
+    };
+    medir();
+    vv.addEventListener('resize', medir);
+    vv.addEventListener('scroll', medir);
+    return () => {
+      vv.removeEventListener('resize', medir);
+      vv.removeEventListener('scroll', medir);
+      setTeclado(null);
+    };
+  }, [open]);
+  return teclado;
+};
+
+/**
  * Hoja flotante (formulario o detalle): bottom sheet en el celular, tarjeta
  * centrada en escritorio. Usa fb-sheet: lo que flota necesita fondo opaco.
+ * Va en el <body>: dentro del layout, que tiene su propio z-index, la barra
+ * inferior del celular tapaba los botones de guardar.
  */
 export const Sheet = ({ open, title, description, onClose, children, footer, size = 'md' }) => {
+  const teclado = useTeclado(open);
+
   useEffect(() => {
     if (!open) return undefined;
     const esc = (e) => e.key === 'Escape' && onClose?.();
@@ -374,7 +406,7 @@ export const Sheet = ({ open, title, description, onClose, children, footer, siz
     return () => document.removeEventListener('keydown', esc);
   }, [open, onClose]);
 
-  return (
+  return createPortal(
     <AnimatePresence>
       {open && (
         <>
@@ -382,7 +414,7 @@ export const Sheet = ({ open, title, description, onClose, children, footer, siz
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-black/75"
+            className="fixed inset-0 z-[70] bg-black/75 print:hidden"
             onClick={onClose}
           />
           <motion.div
@@ -390,15 +422,19 @@ export const Sheet = ({ open, title, description, onClose, children, footer, siz
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 40 }}
             className={cn(
-              'fixed inset-x-0 bottom-0 z-[71] sm:inset-0 sm:m-auto sm:h-fit sm:p-4',
+              'fixed inset-x-0 bottom-0 z-[71] print:hidden sm:inset-0 sm:m-auto sm:h-fit sm:p-4',
               size === 'lg' ? 'sm:max-w-2xl' : 'sm:max-w-lg'
             )}
+            style={teclado ? { bottom: teclado.tapado } : undefined}
             role="dialog"
             aria-modal="true"
             aria-label={title}
           >
-            <div className="fb-sheet flex max-h-[90vh] flex-col rounded-t-[20px] sm:rounded-[18px]">
-              <div className="flex items-start gap-3 border-b border-white/[0.07] px-5 py-4">
+            <div
+              className="fb-sheet flex max-h-[90dvh] flex-col rounded-t-[20px] sm:rounded-[18px]"
+              style={teclado ? { maxHeight: teclado.libre - 8 } : undefined}
+            >
+              <div className="flex shrink-0 items-start gap-3 border-b border-white/[0.07] px-5 py-4">
                 <div className="min-w-0 flex-1">
                   <h3 className="font-display text-[0.9rem] font-semibold uppercase tracking-[0.12em] text-light">
                     {title}
@@ -408,21 +444,22 @@ export const Sheet = ({ open, title, description, onClose, children, footer, siz
                 <button
                   type="button"
                   onClick={onClose}
-                  className="-mr-1 rounded-lg p-1.5 text-light/50 hover:bg-white/[0.06] hover:text-light"
+                  className="-mr-2 -mt-2 rounded-lg p-2.5 text-light/50 hover:bg-white/[0.06] hover:text-light"
                   aria-label="Cerrar"
                 >
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">{children}</div>
+              <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 py-4">{children}</div>
               {footer && (
-                <div className="safe-area-pb flex gap-2 border-t border-white/[0.07] px-5 py-3">{footer}</div>
+                <div className="flex shrink-0 gap-2 border-t border-white/[0.07] px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">{footer}</div>
               )}
             </div>
           </motion.div>
         </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
 

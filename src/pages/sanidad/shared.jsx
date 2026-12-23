@@ -33,8 +33,9 @@ const normalizaTemp = (v) => v.replace(',', '.').trim();
 /**
  * Formulario rápido de temperatura. Muestra el rango del equipo y marca en
  * rojo antes de enviar si el valor se sale, pidiendo la acción correctiva.
+ * `enHoja`: dentro de un Sheet, el botón se queda pegado abajo a la vista.
  */
-export const TemperaturaForm = ({ equipos = [], equipoInicial, momentoInicial, onDone, compact }) => {
+export const TemperaturaForm = ({ equipos = [], equipoInicial, momentoInicial, onDone, compact, enHoja }) => {
   const notify = useNotify();
   const activos = useMemo(() => equipos.filter((e) => e.activo), [equipos]);
   const [equipoId, setEquipoId] = useState(equipoInicial ?? '');
@@ -88,7 +89,7 @@ export const TemperaturaForm = ({ equipos = [], equipoInicial, momentoInicial, o
 
   return (
     <form onSubmit={enviar} className="space-y-4">
-      <div className={cn('grid gap-4', !compact && 'md:grid-cols-2')}>
+      <div className={cn('grid grid-cols-1 gap-4', !compact && 'md:grid-cols-2')}>
         <Field label="Equipo">
           <SelectMenu
             value={equipoId}
@@ -142,16 +143,23 @@ export const TemperaturaForm = ({ equipos = [], equipoInicial, momentoInicial, o
         </>
       )}
 
-      <Button
-        type="submit"
-        variant="primary"
-        icon={Save}
-        loading={crear.isPending}
-        disabled={!equipo || !valido}
-        className="w-full py-3"
+      <div
+        className={cn(
+          enHoja &&
+            'sticky bottom-0 z-10 -mx-5 -mb-4 border-t border-white/[0.07] bg-dark-secondary px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3'
+        )}
       >
-        Anotar temperatura
-      </Button>
+        <Button
+          type="submit"
+          variant="primary"
+          icon={Save}
+          loading={crear.isPending}
+          disabled={!equipo || !valido}
+          className="w-full py-3"
+        >
+          Anotar temperatura
+        </Button>
+      </div>
     </form>
   );
 };

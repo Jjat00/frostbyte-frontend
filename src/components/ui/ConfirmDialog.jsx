@@ -1,4 +1,5 @@
 import React from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { Loader2, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -59,7 +60,9 @@ const ConfirmDialog = ({
 }) => {
   const toneCfg = TONES[tone] || TONES.default;
 
-  return (
+  // En el <body>: dentro de un layout con su propio z-index, la barra inferior
+  // del celular quedaría encima de los botones.
+  return createPortal(
     <AnimatePresence>
       {open && (
         <>
@@ -84,7 +87,7 @@ const ConfirmDialog = ({
           >
             {/* fb-sheet, nunca fb-card: lo que flota necesita fondo opaco o
                 se lee la pantalla de debajo a través del diálogo. */}
-            <div className="fb-sheet rounded-[18px] max-h-[85vh] space-y-4 overflow-y-auto p-5">
+            <div className="fb-sheet rounded-[18px] max-h-[85dvh] space-y-4 overflow-y-auto p-5">
               <div className="flex items-start gap-3">
                 {Icon && (
                   <div className={cn("p-2.5 rounded-xl shrink-0", toneCfg.iconWrap)}>
@@ -127,7 +130,8 @@ const ConfirmDialog = ({
           </motion.div>
         </>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
 

@@ -471,6 +471,7 @@ const HoyPage = () => {
         {anotar && (
           <TemperaturaForm
             compact
+            enHoja
             equipos={equipos}
             equipoInicial={anotar.equipoId}
             momentoInicial={anotar.momento}
