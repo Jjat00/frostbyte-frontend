@@ -283,27 +283,30 @@ const PersonaCard = ({ persona, admin, onEdit, onAddDoc, onEditDoc, onDeleteDoc 
         )}
       </div>
 
-      <div className="mt-3 grid grid-cols-3 gap-1.5">
-        {TIPOS_DOC.map((t) => {
-          const doc = ultimos[t.value];
-          const est = ESTADO_DOC[docEstado(doc)];
-          return (
-            <div key={t.value} className="fb-inset px-2.5 py-2">
-              <p className="text-[0.68rem] text-light/50">{t.short}</p>
-              <Badge tone={est.tone} className="mt-1">
-                {est.label}
-              </Badge>
-              {doc?.vence && <p className="mt-1 text-[0.66rem] text-light/40">vence {formatDate(doc.vence)}</p>}
-            </div>
-          );
-        })}
+      {/* Tres columnas solo si la tarjeta da el ancho; si no, una fila por documento */}
+      <div className="@container mt-3">
+        <div className="grid grid-cols-1 gap-1.5 @min-[20rem]:grid-cols-3">
+          {TIPOS_DOC.map((t) => {
+            const doc = ultimos[t.value];
+            const est = ESTADO_DOC[docEstado(doc)];
+            return (
+              <div key={t.value} className="fb-inset flex flex-wrap items-center gap-x-2 px-2.5 py-2 @min-[20rem]:block">
+                <p className="flex-1 text-[0.68rem] text-light/50">{t.short}</p>
+                <Badge tone={est.tone} className="@min-[20rem]:mt-1">
+                  {est.label}
+                </Badge>
+                {doc?.vence && <p className="w-full text-[0.66rem] text-light/40 @min-[20rem]:mt-1">vence {formatDate(doc.vence)}</p>}
+              </div>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="mt-3 flex items-center gap-2">
+      <div className="mt-3 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={() => setAbierta((v) => !v)}
-          className="flex flex-1 items-center gap-1.5 text-[0.75rem] text-light/55 hover:text-light"
+          className="flex flex-1 items-center gap-1.5 py-2.5 text-[0.75rem] text-light/55 hover:text-light"
         >
           <ChevronDown className={cn('h-4 w-4 transition-transform', abierta && 'rotate-180')} />
           {docs.length === 0 ? 'Sin documentos' : `${docs.length} ${docs.length === 1 ? 'documento' : 'documentos'}`}
@@ -427,7 +430,7 @@ const PersonalPage = () => {
         </Card>
       ) : (
         <>
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {visibles.map((p) => (
               <PersonaCard
                 key={p.id}
@@ -444,7 +447,7 @@ const PersonalPage = () => {
             <button
               type="button"
               onClick={() => setVerInactivos((v) => !v)}
-              className="text-[0.75rem] text-light/50 hover:text-light"
+              className="py-2.5 text-[0.75rem] text-light/50 hover:text-light"
             >
               {verInactivos ? 'Ocultar inactivos' : `Ver ${inactivos} inactivo${inactivos === 1 ? '' : 's'}`}
             </button>

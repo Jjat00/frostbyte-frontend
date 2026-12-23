@@ -134,13 +134,13 @@ const HoyPage = () => {
         }
       />
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         {/* Temperaturas de hoy */}
         <Card accent={faltanTemps > 0} className="lg:col-span-2">
           <CardTitle
             icon={Thermometer}
             right={
-              <Link to="/sanidad/temperaturas" className="text-[0.75rem] text-secondary hover:underline">
+              <Link to="/sanidad/temperaturas" className="-my-2.5 shrink-0 py-2.5 text-[0.75rem] text-secondary hover:underline">
                 Ver mes
               </Link>
             }
@@ -160,7 +160,7 @@ const HoyPage = () => {
                 return (
                   <li key={t.equipo_id} className="flex flex-wrap items-center gap-x-3 gap-y-2 py-3 first:pt-0 last:pb-0">
                     <div className="min-w-0 flex-1 basis-40">
-                      <p className="truncate text-[0.88rem] font-medium text-light">{t.equipo}</p>
+                      <p className="text-[0.88rem] font-medium sm:truncate text-light">{t.equipo}</p>
                       <p className="text-[0.72rem] text-light/45">
                         {t.ultima !== null && t.ultima !== undefined
                           ? `Última hoy: ${formatTemp(t.ultima)}`
@@ -201,7 +201,7 @@ const HoyPage = () => {
                   {atrasoTemps.map((f) => (
                     <li key={`${f.jornada}-${f.equipo_id}`} className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5 first:pt-0">
                       <span className="w-24 shrink-0 text-[0.75rem] text-light/50">{formatDate(f.jornada)}</span>
-                      <span className="min-w-0 flex-1 text-[0.85rem] text-light">{f.equipo}</span>
+                      <span className="min-w-0 flex-1 basis-40 text-[0.85rem] text-light">{f.equipo}</span>
                       <span className="text-[0.75rem] text-amber-200/80">
                         Faltó {f.faltan.map((m) => (m === 'apertura' ? 'al abrir' : 'al cerrar')).join(' y ')}
                       </span>
@@ -220,12 +220,12 @@ const HoyPage = () => {
                     <span className="w-24 shrink-0 text-[0.75rem] text-light/50">
                       {f.desde === f.hasta ? formatDate(f.desde) : `${formatDate(f.desde)} al ${formatDate(f.hasta)}`}
                     </span>
-                    <span className="min-w-0 flex-1 text-[0.85rem] text-light">
+                    <span className="min-w-0 flex-1 basis-40 text-[0.85rem] text-light">
                       {f.area}: {f.nombre}
                     </span>
                     <Button
                       variant="ghost"
-                      className="px-3 py-1.5 text-[0.78rem]"
+                      className="ml-auto px-3 py-2.5 text-[0.78rem] md:py-1.5"
                       onClick={() => setTardia({ tarea: tareaCompleta({ id: f.tarea_id, area: f.area, nombre: f.nombre }), fecha: f.hasta })}
                     >
                       Sí se hizo
@@ -277,7 +277,7 @@ const HoyPage = () => {
           <CardTitle
             icon={Sparkles}
             right={
-              <Link to="/sanidad/limpieza" className="text-[0.75rem] text-secondary hover:underline">
+              <Link to="/sanidad/limpieza" className="-my-2.5 shrink-0 py-2.5 text-[0.75rem] text-secondary hover:underline">
                 Ver todo
               </Link>
             }
@@ -293,15 +293,15 @@ const HoyPage = () => {
                   <p className="fb-eyebrow mb-1.5">{area}</p>
                   <ul className="space-y-1.5">
                     {lista.map((t) => (
-                      <li key={t.id} className="fb-inset flex items-center gap-2 px-3 py-2">
-                        <div className="min-w-0 flex-1">
+                      <li key={t.id} className="fb-inset flex flex-wrap items-center gap-2 px-3 py-2">
+                        <div className="min-w-0 flex-1 basis-28">
                           <p className="text-[0.83rem] text-light">{t.nombre}</p>
                           <p className="text-[0.7rem] text-light/40">{t.frecuencia}</p>
                         </div>
                         <button
                           type="button"
                           onClick={() => setLimpiezaNota(tareaCompleta(t))}
-                          className="rounded-lg p-2 text-light/45 hover:bg-white/[0.06] hover:text-light"
+                          className="ml-auto rounded-lg p-2 text-light/45 hover:bg-white/[0.06] hover:text-light"
                           aria-label="Hecho con observación"
                           title="Hecho con observación"
                         >
@@ -330,7 +330,7 @@ const HoyPage = () => {
             <CardTitle
               icon={Users}
               right={
-                <Link to="/sanidad/personal" className="text-[0.75rem] text-secondary hover:underline">
+                <Link to="/sanidad/personal" className="-my-2.5 shrink-0 py-2.5 text-[0.75rem] text-secondary hover:underline">
                   Ver personal
                 </Link>
               }
@@ -368,7 +368,7 @@ const HoyPage = () => {
             <CardTitle
               icon={Wrench}
               right={
-                <Link to="/sanidad/mantenimientos" className="text-[0.75rem] text-secondary hover:underline">
+                <Link to="/sanidad/mantenimientos" className="-my-2.5 shrink-0 py-2.5 text-[0.75rem] text-secondary hover:underline">
                   Ver todos
                 </Link>
               }
@@ -405,7 +405,7 @@ const HoyPage = () => {
             <CardTitle
               icon={GraduationCap}
               right={
-                <Link to="/sanidad/capacitaciones" className="text-[0.75rem] text-secondary hover:underline">
+                <Link to="/sanidad/capacitaciones" className="-my-2.5 shrink-0 py-2.5 text-[0.75rem] text-secondary hover:underline">
                   Ver sesiones
                 </Link>
               }
@@ -438,7 +438,7 @@ const HoyPage = () => {
           <CardTitle
             icon={PackageX}
             right={
-              <Link to="/sanidad/recepcion" className="text-[0.75rem] text-secondary hover:underline">
+              <Link to="/sanidad/recepcion" className="-my-2.5 shrink-0 py-2.5 text-[0.75rem] text-secondary hover:underline">
                 Recepción
               </Link>
             }

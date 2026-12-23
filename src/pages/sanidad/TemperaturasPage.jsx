@@ -195,7 +195,7 @@ const TemperaturasPage = () => {
         description="Neveras y congeladores se miden al abrir y al cerrar. Si una se sale del rango, se anota qué se hizo."
       />
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,380px)_minmax(0,1fr)]">
         <Card>
           <CardTitle icon={Thermometer}>Anotar</CardTitle>
           {equiposQ.error ? (
@@ -238,18 +238,26 @@ const TemperaturasPage = () => {
                     {lista.map((r) => (
                       <li key={r.id} className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2.5">
                         <span className="w-[4.75rem] shrink-0 whitespace-nowrap text-[0.75rem] text-light/45">{timeOf(r.registrado_en)}</span>
-                        <span className="min-w-0 flex-1 truncate text-[0.82rem] text-light">{r.equipo_nombre}</span>
+                        {/* En el celular el nombre va arriba, completo, con los botones al lado */}
+                        <span
+                          className={cn(
+                            'min-w-0 flex-1 text-[0.82rem] text-light max-sm:order-first sm:truncate',
+                            admin ? 'max-sm:basis-[calc(100%-5.75rem)]' : 'max-sm:basis-full'
+                          )}
+                        >
+                          {r.equipo_nombre}
+                        </span>
                         <span className="text-[0.72rem] text-light/45">{r.momento_display}</span>
                         <span
                           className={cn(
-                            'w-16 text-right text-[0.85rem] font-semibold',
+                            'w-16 text-right text-[0.85rem] max-sm:ml-auto font-semibold',
                             r.fuera_de_rango ? 'text-red-300' : 'text-light'
                           )}
                         >
                           {formatTemp(r.temperatura)}
                         </span>
                         {admin && (
-                          <span className="flex items-center">
+                          <span className="flex items-center max-sm:order-first">
                             {r.fuera_de_rango && (
                               <button
                                 type="button"
@@ -271,7 +279,7 @@ const TemperaturasPage = () => {
                           </span>
                         )}
                         {(r.fuera_de_rango || r.quien) && (
-                          <div className="w-full pl-[5.5rem] text-[0.72rem] leading-relaxed">
+                          <div className="w-full sm:pl-[5.5rem] text-[0.72rem] leading-relaxed">
                             {r.fuera_de_rango && (
                               <p className={r.accion_correctiva ? 'text-light/60' : 'text-red-300'}>
                                 <AlertTriangle className="mr-1 inline h-3 w-3" />
@@ -316,14 +324,14 @@ const TemperaturasPage = () => {
             Todavía no hay equipos. {admin ? 'Agrega las neveras y congeladores del local.' : 'Pídele al admin que los agregue.'}
           </Empty>
         ) : (
-          <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {equipos.map((e) => {
               const Icon = e.tipo === 'congelador' ? Snowflake : Refrigerator;
               return (
                 <div key={e.id} className={cn('fb-inset flex items-center gap-3 p-3', !e.activo && 'opacity-55')}>
                   <Icon className="h-5 w-5 shrink-0 text-light/50" />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[0.85rem] font-medium text-light">{e.nombre}</p>
+                    <p className="text-[0.85rem] font-medium sm:truncate text-light">{e.nombre}</p>
                     <p className="text-[0.72rem] text-light/45">
                       {e.tipo_display} · piso {e.piso} · {rangoTexto(e)}
                     </p>

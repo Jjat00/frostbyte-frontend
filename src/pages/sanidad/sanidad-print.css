@@ -63,6 +63,17 @@
   }
 }
 
+/* En el celular, los botones de solo ícono con tamaño de dedo. */
+@media (max-width: 767px) {
+  .sanidad-root main button[aria-label]:not([role="switch"]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+  }
+}
+
 /* La planilla en pantalla: una hoja de papel, siempre blanca y negra. */
 .planilla-hoja {
   background: #fff;

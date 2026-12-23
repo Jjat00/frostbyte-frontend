@@ -111,7 +111,7 @@ const TareaSheet = ({ tarea, areas, onClose }) => {
                 type="button"
                 onClick={() => set('area', a)}
                 className={cn(
-                  'fb-pill px-2.5 py-1',
+                  'fb-pill px-2.5 py-2.5 md:py-1',
                   form.area === a && 'border-secondary/45 text-light'
                 )}
               >
