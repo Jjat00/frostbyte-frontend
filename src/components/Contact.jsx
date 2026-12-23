@@ -47,7 +47,7 @@ const Contact = () => {
     {
       icon: Clock,
       title: 'Horario',
-      content: 'Lun-Dom: 10AM - 10PM',
+      content: 'Lun-Jue: 2PM - 10PM · Vie-Sáb: 2PM - 1AM · Dom: 1PM - 9PM',
     },
   ];
 
