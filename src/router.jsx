@@ -74,6 +74,7 @@ const RecetarioFormPage = lazyLoad(() => import("./pages/recetarios/RecetarioFor
 
 // Sanidad (registros para la visita del IDSN; staff, lo de configurar solo admin)
 const SanidadLayout = lazyLoad(() => import("./pages/sanidad/SanidadLayout"));
+const AvisosPage = lazyLoad(() => import("./pages/avisos/AvisosPage"));
 const SanidadHoyPage = lazyLoad(() => import("./pages/sanidad/HoyPage"));
 const SanidadTemperaturasPage = lazyLoad(() => import("./pages/sanidad/TemperaturasPage"));
 const SanidadLimpiezaPage = lazyLoad(() => import("./pages/sanidad/LimpiezaPage"));
@@ -235,6 +236,19 @@ export const router = createBrowserRouter([
         <Lazy>
           <AdminRoute>
             <WhatsAppAgentPage />
+          </AdminRoute>
+        </Lazy>
+      </ProtectedRoute>
+    ),
+  },
+  // Avisos push al celular del equipo (en prueba, solo admin)
+  {
+    path: "/avisos",
+    element: (
+      <ProtectedRoute>
+        <Lazy>
+          <AdminRoute>
+            <AvisosPage />
           </AdminRoute>
         </Lazy>
       </ProtectedRoute>

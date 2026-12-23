@@ -43,6 +43,8 @@ import {
   Thermometer,
   Sparkles,
   Printer,
+  Bell,
+  Smartphone,
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useSongRequestsNotification } from '@/hooks';
@@ -332,6 +334,17 @@ const HomePage = () => {
         { icon: MessageSquare, text: 'Tono' },
         { icon: Smile, text: 'Stickers' },
         { icon: Shield, text: 'Permisos' },
+      ],
+    },
+    {
+      id: 'avisos',
+      title: 'Avisos al celular',
+      description: 'Activa las notificaciones en este celular y pruébalas',
+      icon: Bell,
+      path: '/avisos',
+      features: [
+        { icon: Bell, text: 'Activar' },
+        { icon: Smartphone, text: 'Probar' },
       ],
     },
   ];
