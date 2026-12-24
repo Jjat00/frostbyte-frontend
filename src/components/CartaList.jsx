@@ -16,7 +16,7 @@ import { getCategoryStyles } from "@/lib/productStyles";
 import SalchipapasPromoBanner from "@/components/SalchipapasPromoBanner";
 import SectionHeading from "@/components/SectionHeading";
 import { campaignOn, isCampaign } from "@/config/campaign";
-import { activeVariants } from "@/lib/variants";
+import { activeVariants, wineServing } from "@/lib/variants";
 
 const formatPrice = (price) => {
   if (!price) return "$0";
@@ -202,6 +202,9 @@ const CategoryGroup = ({ category }) => {
                 <span className="mb-1 min-w-[12px] flex-1 border-b border-dotted border-white/[0.08]" />
                 <span className="flex-shrink-0 text-xs font-medium text-light sm:text-sm md:text-[0.95rem]">
                   {formatPrice(defaultVariant?.price)}
+                  {wineServing(product, defaultVariant) && (
+                    <span className="font-normal text-light/55"> {wineServing(product, defaultVariant)}</span>
+                  )}
                 </span>
               </div>
             </li>

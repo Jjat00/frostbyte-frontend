@@ -2,7 +2,7 @@ import React from "react";
 import { createPortal } from "react-dom";
 import { useLocation } from "react-router-dom";
 import { useActiveCategories, useProductsByCategory } from "@/hooks";
-import { activeVariants } from "@/lib/variants";
+import { activeVariants, wineServing } from "@/lib/variants";
 import { GRANIZADO_EXTRAS } from "@/components/Granizados";
 import { MICHELADA_EXTRAS } from "@/components/Micheladas";
 import { NAVIDAD_MENU_IMAGES } from "@/components/navidad/menuImages";
@@ -104,6 +104,7 @@ function ProductCard({ product, index, onOpen }) {
   // hay que tocar. Si todas cuestan lo mismo (sabores), sobra el "Desde".
   const samePrice = variants.every((variant) => Number(variant.price) === Number(variants[0].price));
   const many = variants.length > 1;
+  const serving = wineServing(product, variants[0]);
 
   return (
     <li>
@@ -130,6 +131,7 @@ function ProductCard({ product, index, onOpen }) {
             <span className="nv-card__price">
               {many && !samePrice && <small>Desde </small>}
               {formatPrice(variants[0].price)}
+              {serving && <small> {serving}</small>}
             </span>
           )}
           {many && (
@@ -273,7 +275,7 @@ function ProductSheet({ product, onClose }) {
           <ul className="nv-sheet__prices">
             {variants.map((variant, i) => (
               <li key={variantKey(variant, i)}>
-                <span>{variants.length > 1 ? label(variant.name) || "Opción" : "Precio"}</span>
+                <span>{variants.length > 1 || wineServing(product, variant) ? label(variant.name) || "Opción" : "Precio"}</span>
                 <b>{formatPrice(variant.price)}</b>
               </li>
             ))}

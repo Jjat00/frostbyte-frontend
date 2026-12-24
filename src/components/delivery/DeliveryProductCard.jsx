@@ -1,7 +1,7 @@
 import React from "react";
 import { Plus } from "lucide-react";
 import { getProductStyles } from "@/lib/productStyles";
-import { activeVariants } from "@/lib/variants";
+import { activeVariants, wineServing } from "@/lib/variants";
 
 const formatCOP = (v) =>
   new Intl.NumberFormat("es-CO", {
@@ -22,6 +22,7 @@ const DeliveryProductCard = ({ product, canOrder, onAdd }) => {
   const prices = variants.map((v) => Number(v.price) || 0);
   const minPrice = prices.length ? Math.min(...prices) : 0;
   const multi = variants.length > 1;
+  const serving = wineServing(product, variants.find((v) => (Number(v.price) || 0) === minPrice));
   const comingSoon = !!product.is_coming_soon;
   const showAdd = canOrder && !comingSoon && variants.length > 0;
 
@@ -66,6 +67,9 @@ const DeliveryProductCard = ({ product, canOrder, onAdd }) => {
               </span>
             )}
             {formatCOP(minPrice)}
+            {serving && (
+              <span className="ml-1 text-[0.6rem] font-normal text-light/55">{serving}</span>
+            )}
           </p>
           {showAdd && (
             <button

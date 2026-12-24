@@ -13,3 +13,16 @@
  */
 export const activeVariants = (product) =>
   (product?.variants || []).filter((v) => v.is_active !== false);
+
+/**
+ * "la copa" o "la botella" junto al precio de un vino, o null si no aplica.
+ * Sin esto, un vino con un solo precio parece anunciar la botella entera
+ * cuando es la copa.
+ */
+export const wineServing = (product, variant) => {
+  if (product?.category_slug !== "vinos") return null;
+  const name = String(variant?.name || "").trim().toLowerCase();
+  if (name.startsWith("copa")) return "la copa";
+  if (name.startsWith("botella")) return "la botella";
+  return null;
+};
