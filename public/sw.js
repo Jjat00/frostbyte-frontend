@@ -24,10 +24,15 @@ self.addEventListener("push", (event) => {
       icon: "/icons/avisos-192.png",
       lang: "es-CO",
       tag: notification.tag || undefined,
-      // Con la misma etiqueta reemplaza al aviso anterior, pero vuelve a sonar.
-      renotify: Boolean(notification.tag),
-      requireInteraction: true,
-      vibrate: [300, 150, 300, 150, 300],
+      // Con la misma etiqueta reemplaza al aviso anterior.
+      // Los silenciosos ("Ya va Laura") solo cambian el texto del que ya estaba.
+      ...(notification.silent
+        ? { silent: true }
+        : {
+            renotify: Boolean(notification.tag),
+            requireInteraction: true,
+            vibrate: [300, 150, 300, 150, 300],
+          }),
       data: { url: notification.navigate || "/" },
     }),
   );
