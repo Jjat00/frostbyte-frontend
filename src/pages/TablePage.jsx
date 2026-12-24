@@ -26,6 +26,7 @@ import DomiciliosBanner from "@/components/DomiciliosBanner";
 import DrinkRecommender from "@/components/DrinkRecommender";
 import CustomerTabBar, { tabBarSpacing } from "@/components/CustomerTabBar";
 import AccessCodeBanner from "@/components/order-tracker/AccessCodeBanner";
+import PedirAtencion from "@/components/atencion/PedirAtencion";
 import OrderMiniBar from "@/components/order-tracker/OrderMiniBar";
 import OrderTracker from "@/components/order-tracker/OrderTracker";
 import OrderReadyAlert from "@/components/order-tracker/OrderReadyAlert";
@@ -175,6 +176,14 @@ function TablePage() {
         </main>
         <Footer />
         <ScrollToCarta />
+        {Number.isInteger(tableNum) && (
+          <PedirAtencion
+            key={`${floor}-${tableNum}`}
+            tableNumber={tableNum}
+            floor={floor}
+            tableLabel={tableNum === 0 ? "la barra" : `la mesa ${tableNum}`}
+          />
+        )}
         {/* La pestaña Carta se queda en esta misma mesa (no manda a /) */}
         <CustomerTabBar />
         {/* Aparece pasado un rato, nunca al entrar */}
