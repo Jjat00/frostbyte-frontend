@@ -338,20 +338,20 @@ const HomePage = () => {
     },
     {
       id: 'avisos',
-      title: 'Avisos al celular',
-      description: 'Activa las notificaciones en este celular y pruébalas',
+      title: 'Atención en mesas',
+      description: 'Tu turno, las mesas que llaman y los avisos al celular',
       icon: Bell,
       path: '/avisos',
       features: [
-        { icon: Bell, text: 'Activar' },
-        { icon: Smartphone, text: 'Probar' },
+        { icon: Bell, text: 'Llamados' },
+        { icon: Smartphone, text: 'Avisos' },
       ],
     },
   ];
 
   const modules = isAdmin()
     ? allModules
-    : allModules.filter(m => ['orders', 'whatsapp-chats', 'products', 'music', 'feedback', 'recetarios', 'sanidad', 'games'].includes(m.id));
+    : allModules.filter(m => ['avisos', 'orders', 'whatsapp-chats', 'products', 'music', 'feedback', 'recetarios', 'sanidad', 'games'].includes(m.id));
 
   // Quick stats data
   const currentHour = new Date().getHours();

@@ -1,7 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft, Bell, BellOff, Loader2, Send, Share, Timer } from 'lucide-react';
+import { ArrowLeft, Bell, BellOff, Download, Loader2, Play, Send, Share, Timer } from 'lucide-react';
+import LlamadoMesa from '@/components/atencion/LlamadoMesa';
+import { useSetOnDuty, useTeamCalls } from '@/hooks/useTableCalls';
+import { playFrostbyteSound, SOUND_URL } from '@/lib/frostbyteSound';
 import { pushService } from '@/services/push.service';
 import {
   addManifest,
@@ -13,10 +16,8 @@ import {
 } from '@/lib/push';
 
 /**
- * Avisos al celular del equipo, en fase de prueba (solo admin).
- *
- * Activa los avisos en este celular y le manda pruebas, con espera para
- * comprobar si llegan con la pantalla bloqueada.
+ * Atención en mesas, para el equipo: empezar turno, ver y tomar los llamados,
+ * y activar en este celular los avisos que suenan con la pantalla bloqueada.
  */
 
 const TESTS = [
@@ -43,12 +44,111 @@ const InstallSteps = () => (
       </li>
       <li>Elige «Añadir a pantalla de inicio» y deja activo «Abrir como app web» si aparece.</li>
       <li>Abre Frostbyte desde el ícono nuevo e inicia sesión otra vez.</li>
-      <li>Vuelve a «Avisos al celular» desde el inicio.</li>
+      <li>Entra a «Atención en mesas» desde el inicio y activa los avisos.</li>
     </ol>
   </section>
 );
 
+const Turno = ({ data }) => {
+  const setOnDuty = useSetOnDuty();
+  const onDuty = data.on_duty;
+  return (
+    <section className="fb-card p-5">
+      <h2 className="flex items-center gap-2 text-[0.95rem] font-medium text-light">
+        <span
+          aria-hidden="true"
+          className={`h-2 w-2 rounded-full ${onDuty ? 'bg-green-500' : 'bg-light/30'}`}
+        />
+        {onDuty ? 'Estás en turno' : 'No estás en turno'}
+      </h2>
+      <p className="mb-4 mt-1 text-[0.85rem] leading-relaxed text-light/60">
+        {onDuty
+          ? 'Te avisamos cuando una mesa llame. El turno termina solo al cerrar el local.'
+          : 'Empieza tu turno para recibir los llamados de las mesas.'}
+      </p>
+      <button
+        type="button"
+        onClick={() => setOnDuty.mutate(!onDuty)}
+        disabled={setOnDuty.isPending}
+        className={`fb-btn fb-btn--lg w-full disabled:opacity-50 ${onDuty ? '' : 'fb-btn--solid'}`}
+      >
+        {setOnDuty.isPending && <Loader2 className="h-5 w-5 animate-spin" />}
+        {onDuty ? 'Terminar turno' : 'Empezar turno'}
+      </button>
+      {setOnDuty.isError && (
+        <p role="alert" className="mt-3 text-[0.85rem] text-red-400">
+          No se pudo cambiar el turno. Intenta otra vez.
+        </p>
+      )}
+      {data.team.length > 0 && (
+        <p className="mt-4 text-[0.8rem] text-light/60">En turno: {data.team.join(', ')}</p>
+      )}
+    </section>
+  );
+};
+
+const Llamados = ({ data }) => (
+  <section className="fb-card p-5" aria-live="polite">
+    <h2 className="mb-4 text-[0.95rem] font-medium text-light">Mesas que llaman</h2>
+    {data.waiting.length ? (
+      <div className="space-y-5">
+        {data.waiting.map((call) => (
+          <LlamadoMesa key={call.id} call={call} />
+        ))}
+      </div>
+    ) : (
+      <p className="text-[0.85rem] text-light/60">Ninguna mesa está esperando.</p>
+    )}
+    {data.taken.length > 0 && (
+      <ul className="mt-5 space-y-2 text-[0.8rem] text-light/60">
+        {data.taken.map((call) => (
+          <li key={call.id} className="flex justify-between gap-3">
+            <span>
+              {call.table}, piso {call.floor}
+            </span>
+            <span>
+              {call.mine ? 'Vas tú' : `Va ${call.taken_by}`} · {formatTime(call.taken_at)}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+);
+
+const Sonido = () => (
+  <section className="fb-card p-5">
+    <h2 className="mb-1 text-[0.95rem] font-medium text-light">Sonido de Frostbyte</h2>
+    <p className="mb-4 text-[0.85rem] leading-relaxed text-light/60">
+      {isIOS()
+        ? 'Suena así cuando tienes Frostbyte abierto. Con el iPhone bloqueado suena el tono normal, porque Apple no deja cambiarlo.'
+        : 'Suena así cuando tienes Frostbyte abierto. Para que también suene con el celular bloqueado, ponlo una vez en los ajustes:'}
+    </p>
+    {!isIOS() && (
+      <ol className="mb-4 list-decimal space-y-2 pl-5 text-[0.85rem] leading-relaxed text-light/80">
+        <li>Descarga el sonido.</li>
+        <li>Envíate un aviso de prueba y mantenlo presionado.</li>
+        <li>Entra a la configuración de ese aviso y toca «Sonido».</li>
+        <li>Elige el archivo «frostbyte» de tus descargas.</li>
+      </ol>
+    )}
+    <div className="flex flex-wrap gap-3">
+      <button type="button" onClick={playFrostbyteSound} className="fb-btn min-h-11 flex-1">
+        <Play className="h-4 w-4" />
+        Escuchar
+      </button>
+      {!isIOS() && (
+        <a href={SOUND_URL} download="frostbyte.mp3" className="fb-btn min-h-11 flex-1">
+          <Download className="h-4 w-4" />
+          Descargar
+        </a>
+      )}
+    </div>
+  </section>
+);
+
 const AvisosPage = () => {
+  const { data: team, isError: teamFailed } = useTeamCalls();
   const [endpoint, setEndpoint] = useState(null);
   const [checking, setChecking] = useState(true);
   const [busy, setBusy] = useState(null);
@@ -195,7 +295,7 @@ const AvisosPage = () => {
     }
     return (
       <section className="fb-card p-5">
-        <h2 className="mb-1 text-[0.95rem] font-medium text-light">Avisos activos</h2>
+        <h2 className="mb-1 text-[0.95rem] font-medium text-light">Avisos activos en este celular</h2>
         <p className="mb-4 text-[0.85rem] leading-relaxed text-light/60">
           Las pruebas llegan solo a este celular y dicen a qué hora salieron.
         </p>
@@ -245,8 +345,19 @@ const AvisosPage = () => {
           <ArrowLeft className="h-4 w-4" />
           Inicio
         </Link>
-        <h1 className="mb-5 text-[1.4rem] font-semibold text-light">Avisos al celular</h1>
-        {renderBody()}
+        <h1 className="mb-5 text-[1.4rem] font-semibold text-light">Atención en mesas</h1>
+        <div className="space-y-4">
+          {teamFailed && !team && (
+            <p role="alert" className="fb-card p-5 text-[0.85rem] text-light/70">
+              No se pudieron cargar los llamados. Revisa la conexión.
+            </p>
+          )}
+          {team && team.waiting.length > 0 && <Llamados data={team} />}
+          {team && <Turno data={team} />}
+          {renderBody()}
+          {endpoint && <Sonido />}
+          {team && team.waiting.length === 0 && <Llamados data={team} />}
+        </div>
         <p
           role="status"
           className={`mt-4 min-h-6 text-[0.85rem] leading-relaxed ${

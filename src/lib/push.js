@@ -68,3 +68,14 @@ export async function subscribe(publicKey) {
     applicationServerKey: key,
   });
 }
+
+/** Quita de la pantalla del celular el aviso que ya se atendió. */
+export async function closeNotification(tag) {
+  try {
+    const registration = await navigator.serviceWorker?.getRegistration();
+    const shown = (await registration?.getNotifications({ tag })) || [];
+    shown.forEach((notification) => notification.close());
+  } catch {
+    // Solo es limpieza: si no se puede, el aviso se queda hasta que lo cierren.
+  }
+}

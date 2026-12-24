@@ -74,6 +74,7 @@ const RecetarioFormPage = lazyLoad(() => import("./pages/recetarios/RecetarioFor
 
 // Sanidad (registros para la visita del IDSN; staff, lo de configurar solo admin)
 const SanidadLayout = lazyLoad(() => import("./pages/sanidad/SanidadLayout"));
+const AlertaLlamados = lazyLoad(() => import("./components/atencion/AlertaLlamados"));
 const AvisosPage = lazyLoad(() => import("./pages/avisos/AvisosPage"));
 const SanidadHoyPage = lazyLoad(() => import("./pages/sanidad/HoyPage"));
 const SanidadTemperaturasPage = lazyLoad(() => import("./pages/sanidad/TemperaturasPage"));
@@ -161,7 +162,15 @@ const ProtectedRoute = ({ children }) => {
     return <Navigate to="/login" replace />;
   }
 
-  return children;
+  return (
+    <>
+      {children}
+      {/* Sin fallback: mientras carga no debe tapar la pantalla */}
+      <Suspense fallback={null}>
+        <AlertaLlamados />
+      </Suspense>
+    </>
+  );
 };
 
 // Componente para rutas públicas (login)
@@ -241,15 +250,13 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
   },
-  // Avisos push al celular del equipo (en prueba, solo admin)
+  // Atención en mesas: turno, llamados y avisos al celular (todo el equipo)
   {
     path: "/avisos",
     element: (
       <ProtectedRoute>
         <Lazy>
-          <AdminRoute>
-            <AvisosPage />
-          </AdminRoute>
+          <AvisosPage />
         </Lazy>
       </ProtectedRoute>
     ),
