@@ -231,7 +231,7 @@ const QrPrintDialog = ({ tables, onClose }) => {
             necesita fondo opaco de verdad — el vidrio de `fb-sheet` solo no
             basta para que el texto se lea encima de lo que haya debajo. */}
         <div
-          className="fb-card max-h-[90vh] space-y-4 overflow-y-auto p-5"
+          className="fb-card max-h-[calc(100dvh-2rem)] space-y-4 overflow-y-auto p-5"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">

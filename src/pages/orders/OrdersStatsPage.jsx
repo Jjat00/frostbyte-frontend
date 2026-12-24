@@ -623,7 +623,7 @@ const OrdersStatsPage = () => {
               <button
                 key={option.key}
                 onClick={() => setProductView(option.key)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all border ${
+                className={`px-3 py-2.5 sm:py-1.5 rounded-lg text-xs font-medium transition-all border ${
                   productView === option.key
                     ? 'bg-secondary/20 text-secondary border-secondary/30'
                     : 'bg-white/[0.09] text-gray hover:text-light hover:bg-white/[0.08] border-transparent'
@@ -982,7 +982,7 @@ const OrdersStatsPage = () => {
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 100 }}
-              className="fb-sheet rounded-t-2xl md:rounded-xl w-full md:max-w-lg max-h-[90vh] overflow-y-auto"
+              className="fb-sheet rounded-t-2xl md:rounded-xl w-full md:max-w-lg max-h-[90dvh] overflow-y-auto"
             >
               {/* Header */}
               <div className="p-4 md:p-6 border-b border-white/[0.1] flex items-center justify-between">

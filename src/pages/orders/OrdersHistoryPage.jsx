@@ -61,7 +61,7 @@ const OrderHistoryCard = ({ order, getStatusBadge, formatDateTime }) => {
       <Link to={`/pedidos/${order.id}`} className="block group">
         <div className="flex items-center justify-between">
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-3 mb-2">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mb-2">
               <span className="font-bold text-light">
                 #{order.order_number?.slice(-6)}
               </span>
@@ -77,7 +77,7 @@ const OrderHistoryCard = ({ order, getStatusBadge, formatDateTime }) => {
               )}
             </div>
 
-            <div className="flex items-center gap-4 text-sm text-gray">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray">
               <span className="flex items-center gap-1">
                 <User className="w-4 h-4" />
                 {order.customer_name || 'Cliente'}
@@ -88,7 +88,7 @@ const OrderHistoryCard = ({ order, getStatusBadge, formatDateTime }) => {
               </span>
             </div>
 
-            <div className="flex items-center gap-3 mt-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-1.5">
               {order.table_number != null && order.table_number !== undefined && (
                 <div className="flex items-center gap-1.5">
                   <span className="text-xs text-gray">{order.table_number === 0 ? 'Barra' : 'Mesa'}:</span>
@@ -116,10 +116,10 @@ const OrderHistoryCard = ({ order, getStatusBadge, formatDateTime }) => {
       </Link>
 
       {/* Expandable items */}
-      <div className="mt-3 pt-3 border-t border-white/[0.06]">
+      <div className="mt-3 pt-1 sm:pt-3 border-t border-white/[0.06]">
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex items-center justify-between w-full text-xs text-gray hover:text-light transition-colors"
+          className="flex items-center justify-between w-full py-2 sm:py-0 text-xs text-gray hover:text-light transition-colors"
         >
           <span>{itemCount} producto{itemCount !== 1 ? 's' : ''}</span>
           <span className="flex items-center gap-1">
@@ -262,11 +262,11 @@ const OrdersHistoryPage = () => {
         </div>
 
         {/* Filtro por fecha */}
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <select
             value={dateFilter}
             onChange={(e) => setDateFilter(e.target.value)}
-            className="px-4 py-3 bg-[#1a1a2e] border border-white/[0.1] rounded-xl text-light focus:border-white/30 focus:outline-none [&>option]:bg-[#1a1a2e] [&>option]:text-light"
+            className="min-w-0 flex-1 px-3 sm:flex-none sm:px-4 py-3 bg-[#1a1a2e] border border-white/[0.1] rounded-xl text-light focus:border-white/30 focus:outline-none [&>option]:bg-[#1a1a2e] [&>option]:text-light"
           >
             <option value="today">Hoy</option>
             <option value="yesterday">Ayer</option>
@@ -282,7 +282,7 @@ const OrdersHistoryPage = () => {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-4 py-3 bg-[#1a1a2e] border border-white/[0.1] rounded-xl text-light focus:border-white/30 focus:outline-none [&>option]:bg-[#1a1a2e] [&>option]:text-light"
+            className="min-w-0 flex-1 px-3 sm:flex-none sm:px-4 py-3 bg-[#1a1a2e] border border-white/[0.1] rounded-xl text-light focus:border-white/30 focus:outline-none [&>option]:bg-[#1a1a2e] [&>option]:text-light"
           >
             <option value="">Todos</option>
             <option value="pending">Pendiente</option>
@@ -297,7 +297,7 @@ const OrdersHistoryPage = () => {
       {/* Resumen */}
       {!isLoading && filteredOrders.length > 0 && (
         <div className="fb-card p-4">
-          <div className="flex items-center justify-between text-sm">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 text-sm">
             <span className="text-gray">
               {filteredOrders.length} pedido{filteredOrders.length !== 1 ? 's' : ''} encontrado
               {filteredOrders.length !== 1 ? 's' : ''}

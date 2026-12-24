@@ -17,6 +17,7 @@ import {
 import { ordersService } from '@/services/orders.service';
 import QrCodeModal from '@/components/orders/QrCodeModal';
 import QrPrintDialog from '@/components/orders/QrPrintDialog';
+import { useTeclado } from '@/hooks/useTeclado';
 
 const emptyForm = { id: null, floor: 2, table_number: '', table_name: '', is_active: true };
 
@@ -26,6 +27,7 @@ const autoName = (number) => {
 };
 
 const TablesManagementPage = () => {
+  const teclado = useTeclado(true);
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState(emptyForm);
@@ -155,7 +157,7 @@ const TablesManagementPage = () => {
   return (
     <div className="max-w-3xl mx-auto">
       {/* Header */}
-      <div className="flex items-center justify-between mb-5">
+      <div className="flex items-center justify-between gap-3 mb-5">
         <div className="flex items-center gap-2">
           <LayoutGrid className="w-6 h-6 text-secondary" />
           <div>
@@ -175,6 +177,7 @@ const TablesManagementPage = () => {
           </button>
           <button
             onClick={openCreate}
+            aria-label="Nueva mesa"
             className="flex items-center gap-2 px-4 py-2.5 border border-secondary/35 bg-secondary/[0.1] text-light rounded-lg hover:opacity-90 transition-opacity active:scale-95"
           >
             <Plus className="w-4 h-4" />
@@ -226,14 +229,14 @@ const TablesManagementPage = () => {
                     <div className="flex items-center gap-1 flex-shrink-0">
                       <button
                         onClick={() => setQrTable(table)}
-                        className="p-2 text-gray hover:text-secondary hover:bg-white/[0.06] rounded-lg transition-colors"
+                        className="p-3 sm:p-2 text-gray hover:text-secondary hover:bg-white/[0.06] rounded-lg transition-colors"
                         title="Ver / descargar QR"
                       >
                         <QrCode className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => openEdit(table)}
-                        className="p-2 text-gray hover:text-secondary hover:bg-white/[0.06] rounded-lg transition-colors"
+                        className="p-3 sm:p-2 text-gray hover:text-secondary hover:bg-white/[0.06] rounded-lg transition-colors"
                         title="Editar"
                       >
                         <Edit2 className="w-4 h-4" />
@@ -241,7 +244,7 @@ const TablesManagementPage = () => {
                       {table.is_active ? (
                         <button
                           onClick={() => toggleMutation.mutate({ id: table.id, is_active: false })}
-                          className="p-2 text-gray hover:text-red-400 hover:bg-white/[0.06] rounded-lg transition-colors"
+                          className="p-3 sm:p-2 text-gray hover:text-red-400 hover:bg-white/[0.06] rounded-lg transition-colors"
                           title="Desactivar"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -249,7 +252,7 @@ const TablesManagementPage = () => {
                       ) : (
                         <button
                           onClick={() => toggleMutation.mutate({ id: table.id, is_active: true })}
-                          className="p-2 text-gray hover:text-green-400 hover:bg-white/[0.06] rounded-lg transition-colors"
+                          className="p-3 sm:p-2 text-gray hover:text-green-400 hover:bg-white/[0.06] rounded-lg transition-colors"
                           title="Reactivar"
                         >
                           <RotateCcw className="w-4 h-4" />
@@ -279,7 +282,8 @@ const TablesManagementPage = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 40 }}
-              className="fixed inset-x-0 bottom-0 sm:inset-0 sm:m-auto sm:h-fit sm:max-w-md z-50 p-4"
+              className="fixed inset-x-0 bottom-0 sm:inset-0 sm:m-auto sm:h-fit sm:max-w-md z-50 max-h-dvh overflow-y-auto p-4"
+              style={teclado ? { bottom: teclado.tapado, maxHeight: teclado.libre } : undefined}
             >
               <form
                 onSubmit={handleSubmit}
@@ -292,7 +296,7 @@ const TablesManagementPage = () => {
                   <button
                     type="button"
                     onClick={closeForm}
-                    className="p-2 text-gray hover:text-light rounded-lg"
+                    className="p-3 sm:p-2 text-gray hover:text-light rounded-lg"
                   >
                     <X className="w-5 h-5" />
                   </button>

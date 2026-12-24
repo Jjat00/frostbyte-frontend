@@ -265,9 +265,9 @@ const OrderCard = ({ order, onUpdateStatus, relativeAge = false }) => {
 
       {/* Customer */}
       <div className="mb-3 pb-3 border-b border-white/[0.07]">
-        <div className="flex items-center gap-2 text-sm">
-          <User className="w-4 h-4 text-gray" />
-          <span className="text-light font-medium">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+          <User className="w-4 h-4 shrink-0 text-gray" />
+          <span className="min-w-0 text-light font-medium">
             {order.customer_name || "Cliente"}
           </span>
           {order.customer_phone && (
@@ -304,7 +304,7 @@ const OrderCard = ({ order, onUpdateStatus, relativeAge = false }) => {
       <div className="mb-4">
         <button
           onClick={() => setExpanded(!expanded)}
-          className="flex items-center justify-between w-full text-xs text-gray hover:text-light transition-colors mb-2"
+          className="flex items-center justify-between w-full py-2.5 sm:py-1 text-xs text-gray hover:text-light transition-colors"
         >
           <span>
             {totalItems > 0
@@ -403,7 +403,7 @@ const OrderCard = ({ order, onUpdateStatus, relativeAge = false }) => {
                 ? "bg-blue-500 hover:bg-blue-600 text-white"
                 : order.status === "preparing"
                 ? "bg-green-500 hover:bg-green-600 text-white"
-                : "border border-white/[0.12] bg-white/[0.04] text-dark hover:shadow-lg"
+                : "border border-white/[0.12] bg-white/[0.04] text-light hover:shadow-lg"
             }`}
           >
             {nextStatusLabel[order.status]}
@@ -590,7 +590,7 @@ const ActiveOrdersPage = () => {
     <div className="space-y-4 md:space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h1 className="text-xl md:text-2xl font-bold text-light">
             Pedidos Activos
           </h1>
@@ -598,10 +598,11 @@ const ActiveOrdersPage = () => {
             {counts.all} pedidos en curso · <span className="text-light/80">{contextName}</span>
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <button
             onClick={() => refetch()}
-            className="p-2 text-gray hover:text-light hover:bg-white/[0.06] rounded-lg transition-colors"
+            className="p-2.5 text-gray hover:text-light hover:bg-white/[0.06] rounded-lg transition-colors"
+            aria-label="Actualizar pedidos"
           >
             <RefreshCw
               className={`w-5 h-5 ${isLoading ? "animate-spin" : ""}`}
@@ -609,7 +610,8 @@ const ActiveOrdersPage = () => {
           </button>
           <Link
             to="/pedidos/nuevo"
-            className="flex items-center gap-2 px-3 md:px-4 py-2 border border-secondary/35 bg-secondary/[0.1] text-light rounded-lg hover:shadow-lg hover:shadow-secondary/30 transition-all text-sm"
+            aria-label="Nuevo pedido"
+            className="flex shrink-0 items-center gap-2 px-3 md:px-4 py-2 border border-secondary/35 bg-secondary/[0.1] text-light rounded-lg hover:shadow-lg hover:shadow-secondary/30 transition-all text-sm"
           >
             <PlusCircle className="w-5 h-5" />
             <span className="hidden sm:inline">Nuevo Pedido</span>
@@ -662,7 +664,7 @@ const ActiveOrdersPage = () => {
       {/* Pestañas para pedidos entregados */}
       {filter === "delivered" && (
         <>
-          <div className="flex gap-2 border-b border-white/[0.1] pb-2">
+          <div className="flex flex-wrap gap-2 border-b border-white/[0.1] pb-2">
             <button
               onClick={() => setDeliveredTab("paid")}
               className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
@@ -818,7 +820,7 @@ const ActiveOrdersPage = () => {
           )}
         </motion.div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
           <AnimatePresence mode="popLayout">
             {allOrders.map((order) => (
               <OrderCard

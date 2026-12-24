@@ -165,7 +165,7 @@ const KitchenOrderCard = ({ order, onSetPrep, onAllReady, pendingItemId, busyOrd
                     disabled={busy}
                     onClick={() => onSetPrep(item.id, cfg.next)}
                     className={cn(
-                      "flex-1 py-1.5 rounded-lg text-xs font-bold transition-all disabled:opacity-50",
+                      "flex-1 py-2.5 md:py-1.5 rounded-lg text-xs font-bold transition-all disabled:opacity-50",
                       cfg.nextBtn
                     )}
                   >
@@ -175,7 +175,7 @@ const KitchenOrderCard = ({ order, onSetPrep, onAllReady, pendingItemId, busyOrd
                   <button
                     disabled={busy}
                     onClick={() => onSetPrep(item.id, "preparing")}
-                    className="flex-1 py-1.5 rounded-lg text-xs font-medium text-gray hover:text-light bg-white/[0.06] hover:bg-white/[0.1] transition-colors flex items-center justify-center gap-1 disabled:opacity-50"
+                    className="flex-1 py-2.5 md:py-1.5 rounded-lg text-xs font-medium text-gray hover:text-light bg-white/[0.06] hover:bg-white/[0.1] transition-colors flex items-center justify-center gap-1 disabled:opacity-50"
                   >
                     <Undo2 className="w-3 h-3" /> Reabrir
                   </button>
@@ -191,7 +191,7 @@ const KitchenOrderCard = ({ order, onSetPrep, onAllReady, pendingItemId, busyOrd
         <button
           disabled={busyOrderId === order.id}
           onClick={() => onAllReady(order)}
-          className="mt-3 w-full py-2 rounded-lg text-sm font-bold bg-green-500/90 hover:bg-green-500 text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+          className="mt-3 w-full py-3 md:py-2 rounded-lg text-sm font-bold bg-green-500/90 hover:bg-green-500 text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
         >
           <CheckCircle className="w-4 h-4" />
           {busyOrderId === order.id ? "Marcando..." : "Todo listo"}
@@ -298,10 +298,10 @@ const KitchenPage = () => {
   return (
     <div className="space-y-4 md:space-y-5">
       {/* Header */}
-      <div className="flex items-center justify-between gap-3 flex-wrap">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <div className="rounded-[12px] border border-white/[0.1] bg-white/[0.03] p-2.5">
-            <Utensils className="w-5 h-5 text-dark" />
+            <Utensils className="w-5 h-5 text-light" />
           </div>
           <div>
             <h1 className="text-xl md:text-2xl font-bold text-light">
@@ -356,7 +356,7 @@ const KitchenPage = () => {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
           <AnimatePresence mode="popLayout">
             {orders.map((order) => (
               <KitchenOrderCard
