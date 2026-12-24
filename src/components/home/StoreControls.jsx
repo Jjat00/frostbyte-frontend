@@ -8,6 +8,7 @@ import {
   Loader2,
   MapPinned,
   Coins,
+  ConciergeBell,
 } from "lucide-react";
 import { useStoreSettings, useUpdateStoreSettings } from "@/hooks";
 import { useAuthStore } from "@/stores/useAuthStore";
@@ -95,7 +96,7 @@ const StoreControls = () => {
   const isAdminUser = isAdmin();
   const { toast } = useToast();
 
-  // Qué confirmación está abierta: null | "store" | "delivery" | "area" | "minOrder"
+  // Qué confirmación está abierta: null | "store" | "delivery" | "calls" | "area" | "minOrder"
   const [confirm, setConfirm] = useState(null);
   // Cómo se define la zona en el diálogo: "polygon" (dibujada) | "circle" (radio)
   const [mode, setMode] = useState("polygon");
@@ -123,6 +124,7 @@ const StoreControls = () => {
 
   const isOpen = !!settings.is_open;
   const deliveryOn = !!settings.customer_ordering_enabled;
+  const callsOn = !!settings.table_calls_enabled;
   const openingTime = settings.opening_time || DEFAULT_OPENING_TIME;
 
   // Zona vigente (la que ya ve el cliente)
@@ -350,6 +352,31 @@ const StoreControls = () => {
         </span>
       </button>
 
+      {/* Chip: botón "Pedir atención" en la carta de las mesas (solo admin) */}
+      <AreaTag
+        {...(isAdminUser
+          ? {
+              onClick: () => setConfirm("calls"),
+              title: "Mostrar u ocultar el botón Pedir atención a los clientes",
+            }
+          : { title: "Solo un administrador puede cambiar el botón de atención" })}
+        className={cn(
+          "flex items-center gap-2 rounded-lg border px-3 py-2 transition-colors",
+          callsOn
+            ? "bg-secondary/10 border-secondary/30"
+            : "bg-white/[0.04] border-white/[0.08]",
+          isAdminUser && "cursor-pointer hover:bg-white/[0.08]"
+        )}
+      >
+        <ConciergeBell className={cn("w-4 h-4", callsOn ? "text-secondary" : "text-gray")} />
+        <span className="text-xs text-gray">Pedir atención</span>
+        <span
+          className={cn("text-xs font-semibold", callsOn ? "text-secondary" : "text-gray")}
+        >
+          {callsOn ? "Activo" : "Inactivo"}
+        </span>
+      </AreaTag>
+
       {/* Chip: zona de cobertura de domicilios (la cambia solo el admin) */}
       <AreaTag
         {...(isAdminUser
@@ -461,6 +488,28 @@ const StoreControls = () => {
           apply(
             { customer_ordering_enabled: !deliveryOn },
             deliveryOn ? "Domicilios desactivados" : "Domicilios activados"
+          )
+        }
+      />
+
+      {/* Confirmación: mostrar/ocultar el botón de atención en las mesas */}
+      <ConfirmDialog
+        open={confirm === "calls"}
+        tone={callsOn ? "danger" : "success"}
+        icon={ConciergeBell}
+        title={callsOn ? "¿Ocultar «Pedir atención»?" : "¿Activar «Pedir atención»?"}
+        message={
+          callsOn
+            ? "Los clientes dejarán de ver el botón en la carta de su mesa. El equipo lo seguirá viendo para practicar."
+            : "Los clientes verán el botón en la carta de su mesa cuando el local esté abierto y haya alguien en turno con avisos activos."
+        }
+        confirmLabel={callsOn ? "Sí, ocultar" : "Sí, activar"}
+        loading={updateMutation.isPending}
+        onCancel={() => setConfirm(null)}
+        onConfirm={() =>
+          apply(
+            { table_calls_enabled: !callsOn },
+            callsOn ? "Botón oculto para los clientes" : "Botón activo para los clientes"
           )
         }
       />
