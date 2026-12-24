@@ -44,7 +44,7 @@ export const NAVIDAD_CUPS = {
   lulo: cup("g-lulo", "Lulo", ["#4a462d", "#beb782", "#e7e3c9"]),
   maracuya: cup("g-maracuya", "Maracuyá", ["#5c4200", "#e8aa0d", "#fadc90"]),
   "granizado-pink-roos-whisky": cup("g-granizado-pink-roos-whisky", "Pink", ["#59012d", "#e12181", "#f799c8"]),
-  "granizado-navidad": cup("g-granizado-navidad", "Navidad", ["#5d2a08", "#ea7c31", "#fbc7a3"]),
+  "granizado-navidad": cup("g-granizado-navidad", "Navidad", ["#0c3d14", "#1f9a35", "#9be0a5"]),
   "granizado-exploscion-con-whisky-vodka-y-ron": cup("g-granizado-exploscion-con-whisky-vodka-y-ron", "Explosión", ["#510d18", "#ce3a53", "#eea2af"]),
   "pecera-granizada": cup("pecera", "Pecera", ["#8e0f4a", "#e8366e", "#ffb347"]),
   "pecera-granizado-con-alcohol": cup("pecera-alcohol", "Pecera", ["#6e1230", "#d9481f", "#ffc56b"]),
