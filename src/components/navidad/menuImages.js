@@ -3,6 +3,7 @@
  * Lo escribe D:\\contenido\\frostbyte\\navidad-2026\\menu\\export.py: no editar a mano.
  */
 export const NAVIDAD_MENU_IMAGES = new Set([
+  "adicion-de-queso",
   "agua",
   "aguardiente-amarillo",
   "aguardiente-narino",
@@ -38,6 +39,8 @@ export const NAVIDAD_MENU_IMAGES = new Set([
   "granizado-de-bon-bon-bum",
   "granizado-de-chicle",
   "granizado-de-mandarina",
+  "granizado-exploscion-con-whisky-vodka-y-ron",
+  "granizado-navidad",
   "granizado-pink-roos-whisky",
   "granizado-sabor-lujuria",
   "iced-latte",
@@ -57,6 +60,7 @@ export const NAVIDAD_MENU_IMAGES = new Set([
   "margarita",
   "margarita-de-fresa",
   "margarota",
+  "martini",
   "michelada-budweiser",
   "michelada-club-colombia",
   "michelada-corona",
@@ -78,6 +82,7 @@ export const NAVIDAD_MENU_IMAGES = new Set([
   "poker",
   "poker-750-ml",
   "poker-litron",
+  "pony-en-lata",
   "postobon",
   "ron-bacardi",
   "salchipapa-clasica",
@@ -87,6 +92,7 @@ export const NAVIDAD_MENU_IMAGES = new Set([
   "salchipapa-dos-carnes",
   "salchipapa-en-vaso",
   "salchipapa-especial-frostbyte",
+  "shot-de-jagermeister",
   "shots",
   "shots-de-sabores",
   "soda-bretana",
