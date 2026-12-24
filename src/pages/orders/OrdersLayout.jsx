@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useSongRequestsNotification } from '@/hooks';
+import { useTeclado } from '@/hooks/useTeclado';
 
 const OrdersLayout = () => {
   const navigate = useNavigate();
@@ -103,6 +104,8 @@ const OrdersLayout = () => {
   // Filtrar items según el rol
   const navItems = allNavItems.filter(item => !item.adminOnly || isAdmin());
 
+  const teclado = useTeclado(true);
+
   const isActive = (path, end) => {
     if (end) {
       return location.pathname === path;
@@ -111,9 +114,17 @@ const OrdersLayout = () => {
   };
 
   return (
-    <div className="fb-screen fb-screen--plain flex min-h-screen flex-col md:flex-row">
+    <div
+      className="fb-screen fb-screen--plain flex h-dvh flex-col overflow-hidden md:flex-row"
+      style={teclado ? { paddingBottom: teclado.tapado } : undefined}
+    >
       {/* Mobile Header */}
-      <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-white/[0.07] bg-dark/95 px-4 md:hidden">
+      <header
+        className={`relative z-30 h-14 shrink-0 items-center justify-between border-b border-white/[0.07] bg-dark/95 px-4 md:hidden ${
+          // Celular acostado con teclado: queda tan poco alto que manda el contenido
+          teclado && teclado.libre < 260 ? 'hidden' : 'flex'
+        }`}
+      >
         <NavLink 
           to="/home" 
           className="flex items-center gap-2 hover:opacity-80 transition-opacity active:scale-95"
@@ -325,16 +336,21 @@ const OrdersLayout = () => {
       </aside>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col h-screen md:ml-64 min-w-0 overflow-x-hidden">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col md:ml-64">
         {/* Page content */}
-        <main className="flex-1 p-4 md:p-6 pb-20 md:pb-6 overflow-auto">
+        <main className="min-h-0 flex-1 overflow-auto p-4 md:p-6">
           <Outlet />
         </main>
       </div>
 
       {/* Mobile Bottom Navigation — desplazable en horizontal para que quepan
-          todos los ítems (incluida Mesas) sin que se corten en pantallas angostas. */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white/[0.03] border-t border-white/[0.1] z-30 safe-area-pb overflow-x-auto no-scrollbar">
+          todos los ítems (incluida Mesas) sin que se corten en pantallas angostas.
+          Ocupa su propio espacio (no flota): así nunca tapa el contenido. */}
+      <nav
+        className={`relative z-30 shrink-0 overflow-x-auto border-t border-white/[0.1] bg-dark pb-[env(safe-area-inset-bottom)] no-scrollbar md:hidden ${
+          teclado ? 'hidden' : ''
+        }`}
+      >
         <div className="flex items-center justify-around py-2 w-max min-w-full">
           {navItems
             .filter(item => item.path !== '/home' && item.path !== '/')

@@ -37,7 +37,7 @@ const DeliveryFields = ({
   idPrefix = 'entrega',
   padY = 'py-2.5',
 }) => {
-  const inputClass = `w-full pl-10 pr-4 ${padY} rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none`;
+  const inputClass = `w-full pl-10 pr-4 ${padY} rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none`;
   const deliveryId = `${idPrefix}-domicilio`;
 
   return (
@@ -124,7 +124,7 @@ const DeliveryFields = ({
             tables={tables}
             value={selectedTable}
             onChange={onTableChange}
-            className={`w-full px-4 ${padY} rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light focus:border-white/30 focus:outline-none`}
+            className={`w-full px-4 ${padY} rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light focus:border-white/30 focus:outline-none`}
           />
           {!selectedTable && (
             <p className="text-xs text-red-400">

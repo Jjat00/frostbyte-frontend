@@ -23,6 +23,7 @@ import { ordersService } from '@/services/orders.service';
 import { businessService } from '@/services/business.service';
 import DeliveryFields from '@/components/orders/DeliveryFields';
 import { storeSettingsService } from '@/services/storeSettings.service';
+import { useTeclado } from "@/hooks/useTeclado";
 import { matchesSearch } from "@/lib/search";
 
 // Punto de color por negocio (alineado con BusinessSelector)
@@ -33,6 +34,7 @@ const businessDot = (color) => {
 
 const NewOrderPage = () => {
   const navigate = useNavigate();
+  const teclado = useTeclado(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [cart, setCart] = useState([]);
@@ -246,13 +248,15 @@ const NewOrderPage = () => {
   })();
 
   return (
-    <div className="flex flex-col h-[calc(100vh-8rem)] md:h-[calc(100vh-4.5rem)] overflow-hidden">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-2 lg:mb-3">
+    <div className={`flex h-full flex-col ${teclado ? '' : 'min-h-[20rem]'}`}>
+      {/* Header. Con el teclado abierto se esconde, igual que "Ver pedido",
+          para que quepan más resultados de la búsqueda. */}
+      <div className={`items-center justify-between mb-2 lg:mb-3 ${teclado ? 'hidden' : 'flex'}`}>
         <div className="flex items-center gap-3">
           <button
             onClick={() => navigate('/pedidos')}
             className="p-2 text-gray hover:text-light hover:bg-white/[0.06] rounded-lg transition-colors lg:hidden"
+            aria-label="Volver a pedidos"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
@@ -273,9 +277,9 @@ const NewOrderPage = () => {
         )}
       </div>
 
-      <div className="flex-1 flex flex-col lg:flex-row gap-4 overflow-hidden min-w-0">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-4 lg:flex-row">
         {/* Panel de Productos */}
-        <div className={`flex-1 min-w-0 flex flex-col overflow-hidden ${showCheckout ? 'hidden lg:flex' : ''}`}>
+        <div className={`flex min-h-0 min-w-0 flex-1 flex-col ${showCheckout ? 'hidden lg:flex' : ''}`}>
           {/* Búsqueda */}
           <div className="relative mb-2 lg:mb-3">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray" />
@@ -289,7 +293,7 @@ const NewOrderPage = () => {
           </div>
 
           {/* Categorías */}
-          <div className="flex gap-2 overflow-x-auto pb-2 mb-2 lg:mb-3 -mx-4 px-4 md:mx-0 md:px-0 scrollbar-hide">
+          <div className="flex gap-2 overflow-x-auto pb-2 mb-2 lg:mb-3 -mx-4 px-4 shrink-0 md:mx-0 md:px-0 no-scrollbar">
             <button
               onClick={() => setSelectedCategory(null)}
               className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
@@ -316,7 +320,7 @@ const NewOrderPage = () => {
           </div>
 
           {/* Lista de productos */}
-          <div className="flex-1 overflow-y-auto space-y-3 pr-1">
+          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain pr-1">
             {productsLoading ? (
               <div className="flex items-center justify-center h-32">
                 <Loader2 className="w-8 h-8 animate-spin text-secondary" />
@@ -333,8 +337,8 @@ const NewOrderPage = () => {
                   animate={{ opacity: 1, y: 0 }}
                   className="fb-card p-4"
                 >
-                  <div className="flex items-start justify-between mb-3">
-                    <div>
+                  <div className="flex items-start justify-between gap-2 mb-3">
+                    <div className="min-w-0">
                       <h3 className="font-bold text-light">{product.name}</h3>
                       <p className="text-xs text-gray">{product.category?.name}</p>
                     </div>
@@ -361,7 +365,7 @@ const NewOrderPage = () => {
                         <button
                           key={variant.id}
                           onClick={() => addToCart(product, variant)}
-                          className={`group relative flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-all ${
+                          className={`group relative flex items-center gap-2 px-3 py-2.5 lg:py-2 rounded-lg text-left text-sm transition-all ${
                             inCart
                               ? 'bg-secondary/20 border border-secondary/50 text-secondary'
                               : 'bg-white/[0.09] border border-white/[0.1] text-gray hover:text-light hover:border-white/[0.2]'
@@ -388,7 +392,7 @@ const NewOrderPage = () => {
         </div>
 
         {/* Panel del Carrito (Desktop) */}
-        <div className="hidden lg:flex lg:w-96 flex-shrink-0 flex-col fb-card">
+        <div className="hidden min-h-0 lg:flex lg:w-80 xl:w-96 flex-shrink-0 flex-col fb-card">
           {/* Header del carrito */}
           <div className="p-4 border-b border-white/[0.1] flex items-center justify-between flex-shrink-0">
             <div className="flex items-center gap-2">
@@ -410,8 +414,11 @@ const NewOrderPage = () => {
             )}
           </div>
 
+          {/* Productos, entrega y cliente se desplazan juntos: en pantallas
+              bajas el total y el botón de confirmar siguen a la vista. */}
+          <div className="min-h-0 flex-1 overflow-y-auto">
           {/* Items del carrito */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3">
+          <div className="p-4 space-y-3">
             {cart.length === 0 ? (
               <div className="text-center py-8">
                 <ShoppingCart className="w-12 h-12 text-gray/30 mx-auto mb-3" />
@@ -472,7 +479,7 @@ const NewOrderPage = () => {
                       placeholder="Notas (ej: sin azúcar)"
                       value={itemNotes[item.variantId] || ''}
                       onChange={(e) => updateItemNotes(item.variantId, e.target.value)}
-                      className="mt-2 w-full px-2 py-1.5 bg-white/[0.09] border border-white/[0.12] rounded text-xs text-light placeholder:text-light/25/50 focus:border-white/30 focus:outline-none"
+                      className="mt-2 w-full px-2 py-1.5 bg-white/[0.09] border border-white/[0.12] rounded text-base md:text-sm text-light placeholder:text-light/25/50 focus:border-white/30 focus:outline-none"
                     />
                   </motion.div>
                 ))}
@@ -513,7 +520,7 @@ const NewOrderPage = () => {
                   placeholder="Nombre del cliente"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none"
                 />
               </div>
               {/* En domicilio el celular se pide arriba, con la dirección */}
@@ -525,7 +532,7 @@ const NewOrderPage = () => {
                     placeholder="Teléfono (opcional)"
                     value={customerPhone}
                     onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none"
+                    className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none"
                   />
                 </div>
               )}
@@ -536,11 +543,12 @@ const NewOrderPage = () => {
                   value={customerNotes}
                   onChange={(e) => setCustomerNotes(e.target.value)}
                   rows={2}
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none resize-none"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none resize-none"
                 />
               </div>
             </div>
           )}
+          </div>
 
           {/* Total y botón de confirmar */}
           <div className="p-4 border-t border-gray/20 flex-shrink-0">
@@ -595,6 +603,7 @@ const NewOrderPage = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               className="lg:hidden fixed inset-0 z-50 bg-dark"
+              style={teclado ? { paddingBottom: teclado.tapado } : undefined}
             >
               <div className="flex flex-col h-full">
                 {/* Header del carrito mobile */}
@@ -602,7 +611,8 @@ const NewOrderPage = () => {
                   <div className="flex items-center gap-2">
                     <button
                       onClick={() => setShowCheckout(false)}
-                      className="p-1.5 text-gray hover:text-light rounded-lg"
+                      className="p-2.5 text-gray hover:text-light rounded-lg"
+                      aria-label="Seguir agregando productos"
                     >
                       <ArrowLeft className="w-5 h-5" />
                     </button>
@@ -625,7 +635,7 @@ const NewOrderPage = () => {
                 </div>
 
                 {/* Contenido scrolleable */}
-                <div className="flex-1 overflow-y-auto">
+                <div className="min-h-0 flex-1 overflow-y-auto">
                   {/* Items del carrito */}
                   <div className="p-4 space-y-3">
                     {cart.length === 0 ? (
@@ -645,14 +655,15 @@ const NewOrderPage = () => {
                           >
                             <div className="flex items-start justify-between mb-2">
                               <div className="flex-1 min-w-0">
-                                <p className="font-medium text-light text-sm truncate">
+                                <p className="font-medium text-light text-sm break-words">
                                   {item.productName}
                                 </p>
                                 <p className="text-xs text-gray">{item.variantName}</p>
                               </div>
                               <button
                                 onClick={() => removeFromCart(item.variantId)}
-                                className="p-1 text-red-400 hover:bg-red-400/10 rounded"
+                                className="p-2.5 -m-1 text-red-400 hover:bg-red-400/10 rounded"
+                                aria-label={`Quitar ${item.productName}`}
                               >
                                 <Trash2 className="w-4 h-4" />
                               </button>
@@ -662,7 +673,7 @@ const NewOrderPage = () => {
                               <div className="flex items-center gap-2">
                                 <button
                                   onClick={() => updateQuantity(item.variantId, -1)}
-                                  className="w-8 h-8 flex items-center justify-center bg-white/[0.08] rounded-lg text-gray hover:text-light hover:bg-white/[0.12]"
+                                  className="w-10 h-10 flex items-center justify-center bg-white/[0.08] rounded-lg text-gray hover:text-light hover:bg-white/[0.12]"
                                 >
                                   <Minus className="w-4 h-4" />
                                 </button>
@@ -671,7 +682,7 @@ const NewOrderPage = () => {
                                 </span>
                                 <button
                                   onClick={() => updateQuantity(item.variantId, 1)}
-                                  className="w-8 h-8 flex items-center justify-center bg-white/[0.08] rounded-lg text-gray hover:text-light hover:bg-white/[0.12]"
+                                  className="w-10 h-10 flex items-center justify-center bg-white/[0.08] rounded-lg text-gray hover:text-light hover:bg-white/[0.12]"
                                 >
                                   <Plus className="w-4 h-4" />
                                 </button>
@@ -687,7 +698,7 @@ const NewOrderPage = () => {
                               placeholder="Notas (ej: sin azúcar)"
                               value={itemNotes[item.variantId] || ''}
                               onChange={(e) => updateItemNotes(item.variantId, e.target.value)}
-                              className="mt-2 w-full px-3 py-2 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light placeholder:text-light/25/50 focus:border-white/30 focus:outline-none"
+                              className="mt-2 w-full px-3 py-2 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light placeholder:text-light/25/50 focus:border-white/30 focus:outline-none"
                             />
                           </motion.div>
                         ))}
@@ -729,7 +740,7 @@ const NewOrderPage = () => {
                           placeholder="Nombre del cliente"
                           value={customerName}
                           onChange={(e) => setCustomerName(e.target.value)}
-                          className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none"
+                          className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none"
                         />
                       </div>
                       {/* En domicilio el celular se pide arriba, con la dirección */}
@@ -741,7 +752,7 @@ const NewOrderPage = () => {
                             placeholder="Teléfono (opcional)"
                             value={customerPhone}
                             onChange={(e) => setCustomerPhone(e.target.value)}
-                            className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none"
+                            className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none"
                           />
                         </div>
                       )}
@@ -752,7 +763,7 @@ const NewOrderPage = () => {
                           value={customerNotes}
                           onChange={(e) => setCustomerNotes(e.target.value)}
                           rows={2}
-                          className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none resize-none"
+                          className="w-full pl-10 pr-4 py-3 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light placeholder:text-light/25 focus:border-white/30 focus:outline-none resize-none"
                         />
                       </div>
                     </div>
@@ -761,8 +772,8 @@ const NewOrderPage = () => {
 
                 {/* Footer fijo con Total y botón - Mobile */}
                 {cart.length > 0 && (
-                  <div className="p-4 border-t border-white/[0.1] bg-white/[0.08] flex-shrink-0 safe-area-pb">
-                    {isDelivery && (
+                  <div className="px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] border-t border-white/[0.1] bg-white/[0.08] flex-shrink-0">
+                    {isDelivery && !teclado && (
                       <div className="space-y-1 mb-2 text-sm">
                         <div className="flex items-center justify-between text-gray">
                           <span>Productos</span>
@@ -811,16 +822,17 @@ const NewOrderPage = () => {
 
       </div>
 
-      {/* Botón flotante del carrito - SIEMPRE visible cuando hay items y NO está en checkout */}
-      {/* Se oculta solo en lg+ donde el panel lateral es visible */}
+      {/* Botón del carrito - SIEMPRE visible cuando hay items y NO está en checkout.
+          Va debajo de la lista y no flotando: así no tapa los últimos productos.
+          Se oculta en lg+, donde el panel lateral es visible. */}
       <AnimatePresence>
-        {cart.length > 0 && !showCheckout && (
+        {cart.length > 0 && !showCheckout && !teclado && (
           <motion.button
-            initial={{ y: 100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: 100, opacity: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             onClick={() => setShowCheckout(true)}
-            className="lg:hidden fixed bottom-20 md:bottom-6 left-4 right-4 md:left-auto md:right-6 md:w-80 py-4 border border-secondary/35 bg-secondary/[0.1] text-light rounded-xl shadow-2xl shadow-secondary/40 flex items-center justify-between px-6 z-40"
+            className="mt-3 flex w-full shrink-0 items-center justify-between rounded-xl border border-secondary/35 bg-secondary/[0.1] px-6 py-3.5 text-light lg:hidden"
           >
             <div className="flex items-center gap-3">
               <div className="relative">
@@ -843,13 +855,13 @@ const NewOrderPage = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4"
+            className="fixed inset-0 z-50 flex overflow-y-auto bg-black/60 p-4"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-dark-secondary border border-secondary/30 rounded-2xl p-6 w-full max-w-sm text-center"
+              className="bg-dark-secondary border border-secondary/30 rounded-2xl m-auto p-6 w-full max-w-sm text-center"
             >
               <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-secondary/20 flex items-center justify-center">
                 <Check className="w-8 h-8 text-secondary" />
