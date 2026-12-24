@@ -34,6 +34,7 @@ import {
   ACTIVE_PAYMENT_METHODS,
   getPaymentMethodLabel,
 } from "@/lib/paymentMethods";
+import Overlay from '@/components/orders/Overlay';
 import TableSelect from "@/components/orders/TableSelect";
 import { DeliveryBadge, DeliveryInfo, PaymentPendingBadge, SourceBadge } from "@/components/orders/DeliveryInfo";
 import { matchesSearch } from "@/lib/search";
@@ -354,6 +355,8 @@ const OrderDetailPage = () => {
   };
 
   const handleSelectVariant = (variant) => {
+    // Cierra el teclado del buscador: abajo aparece la cantidad y el botón.
+    document.activeElement?.blur();
     setSelectedVariant(variant);
     setQuantity(1);
   };
@@ -429,7 +432,7 @@ const OrderDetailPage = () => {
           {!isEditingCustomer ? (
             <button
               onClick={() => setIsEditingCustomer(true)}
-              className="p-2 text-gray hover:text-secondary hover:bg-white/[0.06] rounded-lg transition-colors"
+              className="p-3 sm:p-2 text-gray hover:text-secondary hover:bg-white/[0.06] rounded-lg transition-colors"
               title="Editar cliente y mesa"
             >
               <Edit2 className="w-4 h-4" />
@@ -442,7 +445,7 @@ const OrderDetailPage = () => {
                   setEditedCustomerName(order.customer_name || "");
                   setEditedTableId(order.table?.toString() || "");
                 }}
-                className="p-2 text-gray hover:text-red-400 hover:bg-white/[0.06] rounded-lg transition-colors"
+                className="p-3 sm:p-2 text-gray hover:text-red-400 hover:bg-white/[0.06] rounded-lg transition-colors"
                 title="Cancelar"
               >
                 <X className="w-4 h-4" />
@@ -455,7 +458,7 @@ const OrderDetailPage = () => {
                   });
                 }}
                 disabled={updateOrderMutation.isPending || !editedCustomerName.trim() || !editedTableId}
-                className="p-2 text-gray hover:text-secondary hover:bg-gray/10 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="p-3 sm:p-2 text-gray hover:text-secondary hover:bg-gray/10 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 title="Guardar cambios"
               >
                 {updateOrderMutation.isPending ? (
@@ -476,7 +479,7 @@ const OrderDetailPage = () => {
                   type="text"
                   value={editedCustomerName}
                   onChange={(e) => setEditedCustomerName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light focus:border-white/30 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light focus:border-white/30 focus:outline-none"
                   placeholder="Nombre del cliente"
                 />
               </div>
@@ -486,7 +489,7 @@ const OrderDetailPage = () => {
                   tables={tablesData}
                   value={editedTableId}
                   onChange={(e) => setEditedTableId(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light focus:border-white/30 focus:outline-none"
+                  className="w-full px-3 py-2 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light focus:border-white/30 focus:outline-none"
                 />
               </div>
             </>
@@ -599,7 +602,7 @@ const OrderDetailPage = () => {
           {canAddItems && (
             <button
               onClick={() => setShowAddProductModal(true)}
-              className="flex items-center gap-1 px-3 py-1.5 bg-secondary/20 text-secondary rounded-lg hover:bg-secondary/30 transition-colors text-sm font-medium"
+              className="flex items-center gap-1 px-3 py-2.5 sm:py-1.5 bg-secondary/20 text-secondary rounded-lg hover:bg-secondary/30 transition-colors text-sm font-medium"
             >
               <Plus className="w-4 h-4" />
               Añadir
@@ -621,9 +624,9 @@ const OrderDetailPage = () => {
                   : "bg-white/[0.02] border-white/[0.06]"
               }`}
             >
-              <div className="flex items-start gap-3">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
                 {/* Info del producto */}
-                <div className="flex-1 min-w-0">
+                <div className="min-w-0 sm:flex-1">
                   <div className="flex items-start gap-2">
                     <span className="w-6 h-6 flex-shrink-0 flex items-center justify-center bg-secondary/20 text-secondary rounded-lg text-sm font-bold mt-0.5">
                       {item.quantity}
@@ -657,18 +660,18 @@ const OrderDetailPage = () => {
                 </div>
 
                 {/* Precio y acciones */}
-                <div className="flex flex-col items-end gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 sm:flex-col sm:items-end">
                   <span className="text-light font-medium">
                     {formatCurrency(item.subtotal)}
                   </span>
 
-                  <div className="flex flex-wrap gap-1 justify-end">
+                  <div className="flex flex-wrap gap-2 justify-end sm:gap-1">
                     {/* Botón de entrega */}
                     {!item.is_delivered ? (
                       <button
                         onClick={() => deliverItem(item)}
                         disabled={markItemDeliveredMutation.isPending}
-                        className="px-2 py-1 text-xs bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition-colors flex items-center gap-1"
+                        className="px-3 py-2.5 sm:px-2 sm:py-1 text-xs bg-blue-500/20 text-blue-400 rounded-lg hover:bg-blue-500/30 transition-colors flex items-center gap-1"
                       >
                         <Package className="w-3 h-3" />
                         Entregar
@@ -679,7 +682,7 @@ const OrderDetailPage = () => {
                           unmarkItemDeliveredMutation.mutate(item.id)
                         }
                         disabled={unmarkItemDeliveredMutation.isPending}
-                        className="px-2 py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors flex items-center gap-1"
+                        className="px-3 py-2.5 sm:px-2 sm:py-1 text-xs bg-emerald-500/20 text-emerald-400 rounded-lg hover:bg-emerald-500/30 transition-colors flex items-center gap-1"
                         title="Click para desmarcar entrega"
                       >
                         <PackageCheck className="w-3 h-3" />
@@ -690,7 +693,7 @@ const OrderDetailPage = () => {
                     {!item.is_paid ? (
                       <button
                         onClick={() => setSelectedItemForPayment(item)}
-                        className="px-2 py-1 text-xs bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500/30 transition-colors flex items-center gap-1"
+                        className="px-3 py-2.5 sm:px-2 sm:py-1 text-xs bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500/30 transition-colors flex items-center gap-1"
                       >
                         <DollarSign className="w-3 h-3" />
                         Pagar
@@ -698,7 +701,7 @@ const OrderDetailPage = () => {
                     ) : (
                       <button
                         onClick={() => setSelectedItemForPayment(item)}
-                        className="px-2 py-1 text-xs bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500/30 transition-colors flex items-center gap-1"
+                        className="px-3 py-2.5 sm:px-2 sm:py-1 text-xs bg-green-500/20 text-green-400 rounded-lg hover:bg-green-500/30 transition-colors flex items-center gap-1"
                         title="Click para cambiar método de pago"
                       >
                         <CheckCircle className="w-3 h-3" />
@@ -709,7 +712,8 @@ const OrderDetailPage = () => {
                       <button
                         onClick={() => deleteItemMutation.mutate(item.id)}
                         disabled={deleteItemMutation.isPending}
-                        className="p-1 text-red-400/50 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                        className="p-2.5 sm:p-1 text-red-400/50 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors"
+                        aria-label="Quitar producto"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -774,7 +778,7 @@ const OrderDetailPage = () => {
                         setDiscountPercent(val);
                       }
                     }}
-                    className="w-full pl-2.5 pr-7 py-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] text-sm text-light text-right focus:border-white/30 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="w-full pl-2.5 pr-7 py-1.5 rounded-xl border border-white/[0.1] bg-white/[0.03] text-base md:text-sm text-light text-right focus:border-white/30 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                   />
                   <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray text-sm">%</span>
                 </div>
@@ -789,7 +793,7 @@ const OrderDetailPage = () => {
                         applyDiscountMutation.mutate(amount);
                       }}
                       disabled={applyDiscountMutation.isPending}
-                      className="p-1.5 bg-primary/20 text-primary rounded-lg hover:bg-primary/30 transition-colors shrink-0"
+                      className="p-2.5 sm:p-1.5 bg-primary/20 text-primary rounded-lg hover:bg-primary/30 transition-colors shrink-0"
                     >
                       {applyDiscountMutation.isPending ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -826,7 +830,7 @@ const OrderDetailPage = () => {
                   ? "bg-blue-500 hover:bg-blue-600 text-white"
                   : order.status === "preparing"
                   ? "bg-green-500 hover:bg-green-600 text-white"
-                  : "border border-white/[0.12] bg-white/[0.04] text-dark"
+                  : "border border-white/[0.12] bg-white/[0.04] text-light"
               }`}
             >
               {updateStatusMutation.isPending ? (
@@ -939,7 +943,7 @@ const OrderDetailPage = () => {
       {/* Modal de pago para item individual */}
       <AnimatePresence>
         {selectedItemForPayment && (
-          <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+          <Overlay>
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -1153,13 +1157,13 @@ const OrderDetailPage = () => {
                 Cancelar
               </button>
             </motion.div>
-          </div>
+          </Overlay>
         )}
       </AnimatePresence>
 
       {/* Modal de pago completo */}
       {showPaymentModal && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+        <Overlay>
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -1288,21 +1292,21 @@ const OrderDetailPage = () => {
               Cancelar
             </button>
           </motion.div>
-        </div>
+        </Overlay>
       )}
 
       {/* Modal para añadir productos */}
       <AnimatePresence>
         {showAddProductModal && (
-          <div className="fixed inset-0 bg-black/60 flex items-end md:items-center justify-center z-50">
+          <Overlay sheet>
             <motion.div
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: 100 }}
-              className="fb-sheet rounded-t-2xl md:rounded-xl w-full md:max-w-lg max-h-[85vh] flex flex-col"
+              className="fb-sheet rounded-t-2xl md:rounded-xl w-full md:max-w-lg max-h-[min(85dvh,100%)] [@media(max-height:480px)]:max-h-full flex flex-col"
             >
               {/* Header */}
-              <div className="p-4 border-b border-white/[0.07]">
+              <div className="shrink-0 p-4 border-b border-white/[0.07]">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-display text-[0.95rem] font-semibold uppercase tracking-[0.12em] text-light">
                     Añadir Producto
@@ -1334,7 +1338,7 @@ const OrderDetailPage = () => {
               </div>
 
               {/* Lista de productos */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-2">
+              <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 space-y-2">
                 {filteredProducts.length === 0 ? (
                   <p className="text-center text-gray py-8">
                     No se encontraron productos
@@ -1359,7 +1363,7 @@ const OrderDetailPage = () => {
                               key={variant.id}
                               onClick={() => handleSelectVariant(variant)}
                               disabled={addItemMutation.isPending}
-                              className={`flex items-center gap-2 px-3 py-2 border rounded-lg transition-all text-sm ${
+                              className={`flex items-center gap-2 px-3 py-2.5 border rounded-lg transition-all text-left text-sm ${
                                 isSelected
                                   ? "bg-secondary/20 text-secondary border-secondary/40"
                                   : "bg-secondary/10 text-secondary border-secondary/20 hover:bg-secondary/20"
@@ -1378,11 +1382,8 @@ const OrderDetailPage = () => {
 
               {/* Selector de cantidad y confirmar */}
               {selectedVariant && (
-                <div className="p-4 border-t border-gray/20 bg-dark/50">
+                <div className="shrink-0 px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] border-t border-gray/20 bg-dark/50">
                   <div className="mb-3">
-                    <p className="text-sm text-gray mb-2">
-                      Cantidad a agregar:
-                    </p>
                     <div className="flex items-center gap-3">
                       <button
                         onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -1399,7 +1400,7 @@ const OrderDetailPage = () => {
                             Math.max(1, parseInt(e.target.value) || 1)
                           )
                         }
-                        className="flex-1 text-center text-lg font-bold text-light bg-dark border border-gray/20 rounded-lg px-4 py-2 focus:border-white/30 focus:outline-none"
+                        className="min-w-0 flex-1 text-center text-lg font-bold text-light bg-dark border border-gray/20 rounded-lg px-4 py-2 focus:border-white/30 focus:outline-none"
                       />
                       <button
                         onClick={() => setQuantity(quantity + 1)}
@@ -1409,14 +1410,11 @@ const OrderDetailPage = () => {
                       </button>
                     </div>
                   </div>
-                  <div className="mb-3 p-3 bg-secondary/10 border border-secondary/20 rounded-lg">
-                    <p className="fb-eyebrow mb-1.5 block">
-                      Producto seleccionado:
-                    </p>
+                  <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 px-3 py-2 bg-secondary/10 border border-secondary/20 rounded-lg">
                     <p className="text-light font-medium">
                       {selectedVariant.name}
                     </p>
-                    <p className="text-sm text-secondary font-bold mt-1">
+                    <p className="text-sm text-secondary font-bold">
                       {formatCurrency(selectedVariant.price)} × {quantity} ={" "}
                       {formatCurrency(selectedVariant.price * quantity)}
                     </p>
@@ -1449,13 +1447,13 @@ const OrderDetailPage = () => {
                 </div>
               )}
             </motion.div>
-          </div>
+          </Overlay>
         )}
       </AnimatePresence>
 
       {/* Confirmación de la entrega que cierra el pedido y avisa al cliente */}
       {itemToDeliver && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+        <Overlay>
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -1501,12 +1499,12 @@ const OrderDetailPage = () => {
               </button>
             </div>
           </motion.div>
-        </div>
+        </Overlay>
       )}
 
       {/* Modal de confirmación de cancelación */}
       {showCancelConfirm && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+        <Overlay>
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -1548,12 +1546,12 @@ const OrderDetailPage = () => {
               </button>
             </div>
           </motion.div>
-        </div>
+        </Overlay>
       )}
 
       {/* Modal de confirmación de eliminación */}
       {showDeleteConfirm && (
-        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 p-4">
+        <Overlay>
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -1602,7 +1600,7 @@ const OrderDetailPage = () => {
               </button>
             </div>
           </motion.div>
-        </div>
+        </Overlay>
       )}
     </div>
   );
