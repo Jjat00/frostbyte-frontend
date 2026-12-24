@@ -1,4 +1,4 @@
-import { releaseSubscription } from "./push.service";
+import { allowSubscriptions, releaseSubscription } from "./push.service";
 import { apiClient } from "./api/client";
 
 const TOKEN_KEY = "frostbyte_access_token";
@@ -20,6 +20,7 @@ export const authService = {
     localStorage.setItem(TOKEN_KEY, tokens.access);
     localStorage.setItem(REFRESH_KEY, tokens.refresh);
     localStorage.setItem(USER_KEY, JSON.stringify(user));
+    allowSubscriptions();
 
     return { user, tokens };
   },
