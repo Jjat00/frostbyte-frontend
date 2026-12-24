@@ -43,11 +43,13 @@ const ScrollToCarta = () => {
           whileHover={{ scale: 1.06 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToCarta}
+          // Fondo opaco y borde claro: flota sobre fotos y secciones claras u
+          // oscuras, y con vidrio (fb-card) desaparecía sobre las blancas.
           // En móvil se apoya sobre la barra de pestañas, que ocupa el fondo
-          className="fb-card fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full md:bottom-6"
+          className="fb-sheet fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-5 z-50 flex h-11 w-11 items-center justify-center rounded-full border-white/35 md:bottom-6"
           aria-label="Ir a la carta"
         >
-          <ArrowUp className="text-light/70" size={19} />
+          <ArrowUp className="text-light" size={20} style={{ strokeWidth: 2.25 }} />
         </motion.button>
       )}
     </AnimatePresence>
