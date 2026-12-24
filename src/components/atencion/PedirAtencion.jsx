@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ConciergeBell, Loader2, X } from 'lucide-react';
 import ConfirmDialog from '@/components/ui/ConfirmDialog';
@@ -30,7 +30,10 @@ const statusText = (call) => {
 const PedirAtencion = ({ tableNumber, floor, tableLabel }) => {
   const queryClient = useQueryClient();
   const storageKey = `frostbyte_call_${floor}_${tableNumber}`;
-  const [callId, setCallId] = useState(() => sessionStorage.getItem(storageKey));
+  // "id|llave": la llave para cancelar solo la tiene quien lo pidió.
+  const [stored, setStored] = useState(() => sessionStorage.getItem(storageKey) || '');
+  const [callId, cancelKey] = stored.split('|');
+  const restored = useRef(Boolean(stored));
   const [confirming, setConfirming] = useState(false);
 
   const { data: available } = useQuery({
@@ -52,21 +55,23 @@ const PedirAtencion = ({ tableNumber, floor, tableLabel }) => {
 
   const forget = () => {
     sessionStorage.removeItem(storageKey);
-    setCallId(null);
+    setStored('');
   };
 
   const create = useMutation({
     mutationFn: () => tableCallsService.create(tableNumber, floor),
     onSuccess: (created) => {
       queryClient.setQueryData(['table-calls', created.id], created);
-      sessionStorage.setItem(storageKey, created.id);
-      setCallId(created.id);
+      const value = `${created.id}|${created.cancel_key || ''}`;
+      sessionStorage.setItem(storageKey, value);
+      restored.current = false;
+      setStored(value);
       setConfirming(false);
     },
   });
 
   const cancel = useMutation({
-    mutationFn: () => tableCallsService.cancel(callId),
+    mutationFn: () => tableCallsService.cancel(callId, cancelKey),
     // Si alguien ya iba en camino, se muestra eso en vez de esconderlo.
     onSuccess: (updated) => {
       if (updated.status === 'taken') {
@@ -79,8 +84,11 @@ const PedirAtencion = ({ tableNumber, floor, tableLabel }) => {
 
   const status = call?.status;
   useEffect(() => {
+    // Un llamado viejo que ya se cerró no le dice nada a quien vuelve a la carta.
+    if (status === 'closed' && restored.current) forget();
     if (status !== 'taken') return undefined;
-    const timeout = setTimeout(forget, TAKEN_VISIBLE_MS);
+    const elapsed = (call.taken_seconds_ago || 0) * 1000;
+    const timeout = setTimeout(forget, Math.max(0, TAKEN_VISIBLE_MS - elapsed));
     return () => clearTimeout(timeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, callId]);
@@ -99,7 +107,7 @@ const PedirAtencion = ({ tableNumber, floor, tableLabel }) => {
           <div className="min-w-0 flex-1" role="status">
             <p className="text-[0.95rem] font-semibold text-light">{title}</p>
             <p className="mt-0.5 text-[0.8rem] leading-relaxed text-light/65">{detail}</p>
-            {waiting && (
+            {waiting && cancelKey && (
               <button
                 type="button"
                 onClick={() => cancel.mutate()}

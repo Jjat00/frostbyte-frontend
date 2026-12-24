@@ -52,7 +52,12 @@ export const tableCallsService = {
   create: (tableNumber, floor) =>
     staffOrPublic('/', { table_number: tableNumber, floor }),
   get: (id) => publicRequest(`/${id}/`),
-  cancel: (id) => publicRequest(`/${id}/`, { method: 'DELETE' }),
+  cancel: (id, cancelKey) =>
+    publicRequest(`/${id}/`, {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ cancel_key: cancelKey }),
+    }),
 
   // Equipo
   getTeam: async () => (await apiClient.get(`${BASE_URL}/team/`)).data,
