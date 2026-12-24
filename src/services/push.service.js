@@ -3,12 +3,22 @@ import { getSubscription, isPushSupported } from '@/lib/push';
 
 const BASE_URL = '/push';
 
+// Altas y bajas van en fila: un alta que se demoró no puede llegar después de la
+// baja de cerrar sesión y dejar el celular a nombre de quien ya salió.
+let queue = Promise.resolve();
+const inOrder = (request) => {
+  const result = queue.then(request);
+  queue = result.catch(() => {});
+  return result;
+};
+
 /** Avisos push al celular del equipo. */
 export const pushService = {
   getConfig: async () => (await apiClient.get(`${BASE_URL}/config/`)).data,
-  subscribe: (subscription) => apiClient.post(`${BASE_URL}/subscription/`, subscription),
+  subscribe: (subscription) =>
+    inOrder(() => apiClient.post(`${BASE_URL}/subscription/`, subscription)),
   unsubscribe: (endpoint) =>
-    apiClient.delete(`${BASE_URL}/subscription/`, { data: { endpoint } }),
+    inOrder(() => apiClient.delete(`${BASE_URL}/subscription/`, { data: { endpoint } })),
   sendTest: async (endpoint, delayMinutes = 0) =>
     (await apiClient.post(`${BASE_URL}/test/`, { endpoint, delay_minutes: delayMinutes })).data,
 };

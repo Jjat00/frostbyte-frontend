@@ -37,11 +37,12 @@ const AlertaLlamados = () => {
   useEffect(() => {
     if (!ids) return undefined;
     const current = ids.split(',');
-    if (current.some((id) => !heard.current.has(id))) playFrostbyteSound();
-    heard.current = new Set(current);
-    const interval = setInterval(() => {
+    const ring = () => {
       if (Date.now() - updatedAt.current < FRESH_MS) playFrostbyteSound();
-    }, REPEAT_MS);
+    };
+    if (current.some((id) => !heard.current.has(id))) ring();
+    heard.current = new Set(current);
+    const interval = setInterval(ring, REPEAT_MS);
     return () => clearInterval(interval);
   }, [ids]);
 
