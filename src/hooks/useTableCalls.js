@@ -13,6 +13,8 @@ export function useTeamCalls() {
     queryKey: [...TEAM_KEY, authService.getStoredUser()?.id ?? null],
     enabled: signedIn,
     queryFn: tableCallsService.getTeam,
+    // Sin conexión debe fallar, no quedarse en pausa con datos viejos.
+    networkMode: 'always',
     staleTime: 0,
     refetchOnWindowFocus: true,
     refetchInterval: (query) => {

@@ -29,7 +29,14 @@ export async function syncSubscription() {
 /** Al cerrar sesión, este celular deja de recibir los avisos de esa persona. */
 export async function releaseSubscription() {
   const subscription = await currentSubscription();
-  if (subscription) await pushService.unsubscribe(subscription.endpoint);
+  if (!subscription) return;
+  try {
+    await pushService.unsubscribe(subscription.endpoint);
+  } catch {
+    // Sin conexión o con la sesión vencida el servidor no se entera: se corta
+    // desde el navegador, y al próximo envío el servidor lo borra solo.
+    await subscription.unsubscribe();
+  }
 }
 
 export default pushService;

@@ -91,7 +91,7 @@ const PedirAtencion = ({ tableNumber, floor, tableLabel }) => {
     const timeout = setTimeout(forget, Math.max(0, TAKEN_VISIBLE_MS - elapsed));
     return () => clearTimeout(timeout);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [status, callId]);
+  }, [status, callId, call?.taken_seconds_ago]);
 
   useEffect(() => {
     if (error?.status === 404) forget();

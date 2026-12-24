@@ -7,6 +7,8 @@ import { playFrostbyteSound, unlockSoundOnTouch } from '@/lib/frostbyteSound';
 import LlamadoMesa from './LlamadoMesa';
 
 const REPEAT_MS = 30000;
+// Con datos más viejos que esto, la mesa ya pudo ser atendida: no suena.
+const FRESH_MS = 20000;
 
 /**
  * Respaldo de las notificaciones: con Frostbyte abierto en cualquier pantalla
@@ -16,8 +18,10 @@ const REPEAT_MS = 30000;
 const AlertaLlamados = () => {
   const { pathname } = useLocation();
   const userId = useAuthStore((state) => state.user?.id);
-  const { data, isError } = useTeamCalls();
+  const { data, isError, dataUpdatedAt } = useTeamCalls();
   const heard = useRef(new Set());
+  const updatedAt = useRef(0);
+  updatedAt.current = dataUpdatedAt;
   // Con error no se insiste: los datos guardados pueden ser de un llamado ya
   // atendido o de una sesión vencida.
   const waiting = data?.on_duty && !isError ? data.waiting : [];
@@ -35,7 +39,9 @@ const AlertaLlamados = () => {
     const current = ids.split(',');
     if (current.some((id) => !heard.current.has(id))) playFrostbyteSound();
     heard.current = new Set(current);
-    const interval = setInterval(playFrostbyteSound, REPEAT_MS);
+    const interval = setInterval(() => {
+      if (Date.now() - updatedAt.current < FRESH_MS) playFrostbyteSound();
+    }, REPEAT_MS);
     return () => clearInterval(interval);
   }, [ids]);
 
