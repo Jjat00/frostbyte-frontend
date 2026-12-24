@@ -7,7 +7,6 @@ import { useSetOnDuty, useTeamCalls } from '@/hooks/useTableCalls';
 import { playFrostbyteSound, SOUND_URL } from '@/lib/frostbyteSound';
 import { pushService, syncSubscription } from '@/services/push.service';
 import {
-  addManifest,
   getSubscription,
   isInstalled,
   isIOS,
@@ -169,8 +168,6 @@ const AvisosPage = () => {
     queryKey: ['push-config'],
     queryFn: pushService.getConfig,
   });
-
-  useEffect(() => addManifest(), []);
 
   // Si el celular ya estaba suscrito se registra de nuevo: así el servidor se
   // entera aunque haya perdido la suscripción o haya entrado otra persona.

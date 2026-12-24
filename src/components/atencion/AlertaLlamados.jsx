@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useAuthStore } from '@/stores/useAuthStore';
 import { useTeamCalls } from '@/hooks/useTableCalls';
 import { syncSubscription } from '@/services/push.service';
+import { addManifest } from '@/lib/push';
 import { playFrostbyteSound, unlockSoundOnTouch } from '@/lib/frostbyteSound';
 import LlamadoMesa from './LlamadoMesa';
 
@@ -28,6 +29,9 @@ const AlertaLlamados = () => {
   const ids = waiting.map((call) => call.id).join(',');
 
   useEffect(() => unlockSoundOnTouch(), []);
+
+  // Se puede instalar desde cualquier pantalla del equipo, nunca desde la carta.
+  useEffect(() => addManifest(), []);
 
   // Si en este celular entró otra persona, los avisos pasan a ser suyos.
   useEffect(() => {
