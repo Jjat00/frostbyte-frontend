@@ -83,6 +83,14 @@ const Turno = ({ data }) => {
       {data.team.length > 0 && (
         <p className="mt-4 text-[0.8rem] text-light/60">En turno: {data.team.join(', ')}</p>
       )}
+      {onDuty && (
+        <Link
+          to="/mesa/2/1"
+          className="mt-2 inline-flex min-h-11 items-center text-[0.8rem] text-light/60 underline underline-offset-4 hover:text-light"
+        >
+          Practicar desde la mesa 1, piso 2
+        </Link>
+      )}
     </section>
   );
 };

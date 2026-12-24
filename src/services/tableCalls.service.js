@@ -1,5 +1,6 @@
 import { env } from '@/config/env';
 import { apiClient } from './api/client';
+import { authService } from './auth.service';
 
 const BASE_URL = '/table-calls';
 
@@ -15,16 +16,41 @@ const publicRequest = async (path, options) => {
   return data;
 };
 
+/**
+ * Con el botón apagado, el equipo lo sigue viendo para practicar: si hay sesión
+ * del equipo se manda. Si venció, se sigue como un cliente más.
+ */
+const staffOrPublic = async (path, body) => {
+  if (authService.isAuthenticated()) {
+    try {
+      const response = body
+        ? await apiClient.post(`${BASE_URL}${path}`, body)
+        : await apiClient.get(`${BASE_URL}${path}`);
+      return response.data;
+    } catch (error) {
+      if (authService.isAuthenticated()) {
+        const failure = new Error(error.response?.data?.detail || 'No se pudo avisar al equipo.');
+        failure.status = error.response?.status;
+        throw failure;
+      }
+    }
+  }
+  return publicRequest(
+    path,
+    body && {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    },
+  );
+};
+
 /** "Pedir atención" desde la mesa. */
 export const tableCallsService = {
   // Cliente
-  isAvailable: async () => (await publicRequest('/availability/')).available,
+  isAvailable: async () => (await staffOrPublic('/availability/')).available,
   create: (tableNumber, floor) =>
-    publicRequest('/', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ table_number: tableNumber, floor }),
-    }),
+    staffOrPublic('/', { table_number: tableNumber, floor }),
   get: (id) => publicRequest(`/${id}/`),
   cancel: (id) => publicRequest(`/${id}/`, { method: 'DELETE' }),
 

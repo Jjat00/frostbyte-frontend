@@ -23,8 +23,9 @@ const statusText = (call) => {
 };
 
 /**
- * Botón "Pedir atención" de la mesa. Solo aparece si el local está abierto y
- * hay alguien en turno a quien le suene: así nunca promete algo que no pasa.
+ * Botón "Pedir atención" de la mesa. Solo aparece si está activado en el panel,
+ * el local está abierto y hay alguien en turno a quien le suene: así nunca
+ * promete algo que no pasa. Apagado, lo sigue viendo el equipo para practicar.
  */
 const PedirAtencion = ({ tableNumber, floor, tableLabel }) => {
   const queryClient = useQueryClient();
