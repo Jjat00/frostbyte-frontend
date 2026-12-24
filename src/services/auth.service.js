@@ -1,3 +1,4 @@
+import { releaseSubscription } from "./push.service";
 import { apiClient } from "./api/client";
 
 const TOKEN_KEY = "frostbyte_access_token";
@@ -27,6 +28,8 @@ export const authService = {
    * Cerrar sesión
    */
   async logout() {
+    // Antes de perder la sesión, y sin que un fallo impida salir.
+    await releaseSubscription().catch(() => {});
     try {
       const refreshToken = localStorage.getItem(REFRESH_KEY);
       if (refreshToken) {

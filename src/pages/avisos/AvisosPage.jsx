@@ -5,7 +5,7 @@ import { ArrowLeft, Bell, BellOff, Download, Loader2, Play, Send, Share, Timer }
 import LlamadoMesa from '@/components/atencion/LlamadoMesa';
 import { useSetOnDuty, useTeamCalls } from '@/hooks/useTableCalls';
 import { playFrostbyteSound, SOUND_URL } from '@/lib/frostbyteSound';
-import { pushService } from '@/services/push.service';
+import { pushService, syncSubscription } from '@/services/push.service';
 import {
   addManifest,
   getSubscription,
@@ -182,11 +182,8 @@ const AvisosPage = () => {
     let active = true;
     (async () => {
       try {
-        const current = await getSubscription();
-        if (current && Notification.permission === 'granted') {
-          await pushService.subscribe(current.toJSON());
-          if (active) setEndpoint(current.endpoint);
-        }
+        const current = await syncSubscription();
+        if (current && active) setEndpoint(current.endpoint);
       } catch {
         if (active) setMessage({ error: true, text: 'No se pudo revisar el estado de los avisos.' });
       } finally {
@@ -355,16 +352,16 @@ const AvisosPage = () => {
         </Link>
         <h1 className="mb-5 text-[1.4rem] font-semibold text-light">Atención en mesas</h1>
         <div className="space-y-4">
-          {teamFailed && !team && (
+          {teamFailed && (
             <p role="alert" className="fb-card p-5 text-[0.85rem] text-light/70">
-              No se pudieron cargar los llamados. Revisa la conexión.
+              No se pudieron actualizar los llamados. Revisa la conexión o vuelve a iniciar sesión.
             </p>
           )}
-          {team && team.waiting.length > 0 && <Llamados data={team} />}
-          {team && <Turno data={team} />}
+          {team && !teamFailed && team.waiting.length > 0 && <Llamados data={team} />}
+          {team && !teamFailed && <Turno data={team} />}
           {renderBody()}
           {endpoint && <Sonido />}
-          {team && team.waiting.length === 0 && <Llamados data={team} />}
+          {team && !teamFailed && team.waiting.length === 0 && <Llamados data={team} />}
         </div>
         <p
           role="status"

@@ -1,4 +1,5 @@
 import { apiClient } from './api/client';
+import { getSubscription, isPushSupported } from '@/lib/push';
 
 const BASE_URL = '/push';
 
@@ -11,5 +12,24 @@ export const pushService = {
   sendTest: async (endpoint, delayMinutes = 0) =>
     (await apiClient.post(`${BASE_URL}/test/`, { endpoint, delay_minutes: delayMinutes })).data,
 };
+
+const currentSubscription = async () => {
+  if (!isPushSupported() || Notification.permission !== 'granted') return null;
+  return getSubscription();
+};
+
+/** Registra este celular a nombre de quien tiene la sesión, si ya aceptó avisos. */
+export async function syncSubscription() {
+  const subscription = await currentSubscription();
+  if (!subscription) return null;
+  await pushService.subscribe(subscription.toJSON());
+  return subscription;
+}
+
+/** Al cerrar sesión, este celular deja de recibir los avisos de esa persona. */
+export async function releaseSubscription() {
+  const subscription = await currentSubscription();
+  if (subscription) await pushService.unsubscribe(subscription.endpoint);
+}
 
 export default pushService;

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useAuthStore } from '@/stores/useAuthStore';
 import { useTeamCalls } from '@/hooks/useTableCalls';
+import { syncSubscription } from '@/services/push.service';
 import { playFrostbyteSound, unlockSoundOnTouch } from '@/lib/frostbyteSound';
 import LlamadoMesa from './LlamadoMesa';
 
@@ -13,12 +15,20 @@ const REPEAT_MS = 30000;
  */
 const AlertaLlamados = () => {
   const { pathname } = useLocation();
-  const { data } = useTeamCalls();
+  const userId = useAuthStore((state) => state.user?.id);
+  const { data, isError } = useTeamCalls();
   const heard = useRef(new Set());
-  const waiting = data?.on_duty ? data.waiting : [];
+  // Con error no se insiste: los datos guardados pueden ser de un llamado ya
+  // atendido o de una sesión vencida.
+  const waiting = data?.on_duty && !isError ? data.waiting : [];
   const ids = waiting.map((call) => call.id).join(',');
 
   useEffect(() => unlockSoundOnTouch(), []);
+
+  // Si en este celular entró otra persona, los avisos pasan a ser suyos.
+  useEffect(() => {
+    if (userId) syncSubscription().catch(() => {});
+  }, [userId]);
 
   useEffect(() => {
     if (!ids) return undefined;

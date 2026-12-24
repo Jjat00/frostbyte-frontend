@@ -1,17 +1,24 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { tableCallsService } from '@/services/tableCalls.service';
+import { authService } from '@/services/auth.service';
 import { closeNotification } from '@/lib/push';
 
 const TEAM_KEY = ['table-calls', 'team'];
 
 /** Turno propio, quién está en turno y los llamados de las mesas. */
 export function useTeamCalls() {
+  const signedIn = authService.isAuthenticated();
   return useQuery({
-    queryKey: TEAM_KEY,
+    // Por persona: en un celular compartido no se ve el turno de quien salió.
+    queryKey: [...TEAM_KEY, authService.getStoredUser()?.id ?? null],
+    enabled: signedIn,
     queryFn: tableCallsService.getTeam,
     staleTime: 0,
     refetchOnWindowFocus: true,
-    refetchInterval: (query) => (query.state.data?.on_duty ? 5000 : 60000),
+    refetchInterval: (query) => {
+      if (!authService.isAuthenticated()) return false; // Venció la sesión.
+      return query.state.data?.on_duty ? 5000 : 60000;
+    },
   });
 }
 
