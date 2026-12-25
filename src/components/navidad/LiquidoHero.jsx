@@ -11,6 +11,8 @@ import { activeVariants } from "@/lib/variants";
 import { NAVIDAD_CUPS, NAVIDAD_BEST_SELLERS } from "@/components/navidad/cups";
 import { mountCup, preloadCup } from "@/components/navidad/cupStage";
 import { mountLiquid } from "@/components/navidad/liquid";
+import { WrappedPildora } from "@/components/wrapped/WrappedAviso";
+import { WRAPPED_ON } from "@/config/wrapped";
 import { isLowEnd, isTouch } from "@/components/navidad/device";
 import "./liquido.css";
 
@@ -349,11 +351,13 @@ const LiquidoHero = () => {
 
       <div className="nv-liq__content container relative z-10 mx-auto px-5 md:px-8">
         <div className="mx-auto flex max-w-6xl flex-col gap-7 md:gap-10">
-          <div className="nv-liq__top">
+          <div className={`nv-liq__top${WRAPPED_ON ? " nv-liq__top--aviso" : ""}`}>
             <div className="hero-reveal nv-liq__head">
               <h1 className="nv-liq__brand">FROSTBYTE</h1>
               <p className="nv-liq__loc">Feliz Navidad · Cumbal, Nariño</p>
             </div>
+
+            <WrappedPildora className="nv-liq__aviso hero-reveal" />
 
             <div ref={stageRef} className="nv-liq__stage">
               <p className="nv-liq__word" aria-hidden="true">

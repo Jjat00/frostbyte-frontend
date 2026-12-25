@@ -67,6 +67,15 @@
   gap: 1rem;
 }
 
+/* Con el aviso del Wrapped encendido hay una fila más, bajo la marca. */
+.nv-liq__top--aviso {
+  grid-template-areas: "head" "aviso" "stage" "info";
+}
+.nv-liq__aviso {
+  grid-area: aviso;
+  justify-self: center;
+}
+
 /* ── Marca ─────────────────────────────────────────────────────────── */
 .nv-liq__head {
   grid-area: head;
@@ -325,6 +334,18 @@
     column-gap: clamp(2rem, 5vw, 4.5rem);
     row-gap: 1.5rem;
     align-items: end;
+  }
+
+  .nv-liq__top--aviso {
+    grid-template-areas:
+      "stage head"
+      "stage aviso"
+      "stage info";
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .nv-liq__aviso {
+    justify-self: start;
   }
 
   .nv-liq__head {

@@ -1,4 +1,5 @@
 import React from "react";
+import { WrappedPildora } from "@/components/wrapped/WrappedAviso";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import {
@@ -115,6 +116,8 @@ const Hero = () => {
               Granizados, frappés, cócteles, micheladas y shots en Cumbal,
               Nariño.
             </p>
+
+            <WrappedPildora className="md:ml-auto" />
 
             <HeroSocial
               className="md:ml-auto md:w-[21rem]"

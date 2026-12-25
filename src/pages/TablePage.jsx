@@ -5,6 +5,7 @@ import { Helmet } from "react-helmet";
 import { Toaster } from "@/components/ui/toaster";
 import Header from "@/components/Header";
 import CampaignBanner from "@/components/CampaignBanner";
+import { WrappedSeccion } from "@/components/wrapped/WrappedAviso";
 import CampaignHero from "@/components/CampaignHero";
 import Features from "@/components/Features";
 // import HiringSection from "@/components/HiringSection";
@@ -144,6 +145,8 @@ function TablePage() {
 
           <QuickNav />
           <CampaignBanner />
+          {/* Resumen del año: se enciende en config/wrapped.js */}
+          <WrappedSeccion />
           {/* Anuncio de contratacion apagado el 2026-09-13. Se vuelve a
               encender descomentando esta linea y su import. */}
           {/* <HiringSection /> */}
