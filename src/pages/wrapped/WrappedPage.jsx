@@ -1,11 +1,13 @@
 import React from "react";
-import { ChevronLeft, ChevronRight, Share, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Music, Share, Volume2, VolumeX, X } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
 import { useToast } from "@/components/ui/use-toast";
 import { isLowEnd } from "@/components/navidad/device";
 import { HISTORIAS } from "./historias";
 import { montarRelieve } from "./relieve";
 import { compartir } from "./compartir";
+import { crearSonido } from "./sonido";
+import muestras from "./muestras-2026.json";
 import "./wrapped.css";
 
 /**
@@ -16,6 +18,9 @@ import "./wrapped.css";
  * Se maneja como las historias de Instagram: tocar a la derecha avanza, a la
  * izquierda devuelve, mantener presionado pausa. También con las flechas del
  * teclado. Con movimiento reducido no avanza sola ni se anima.
+ *
+ * Suena desde el primer toque: música de fondo propia y, en las historias de
+ * canciones, un fragmento de la canción. El parlante de arriba lo apaga.
  */
 
 const ESPERA_PAUSA = 220; // ms: menos que esto es un toque
@@ -30,11 +35,14 @@ const WrappedPage = () => {
   const [respuesta, setRespuesta] = React.useState(null);
   const [pausada, setPausada] = React.useState(false);
   const [compartiendo, setCompartiendo] = React.useState(false);
+  const [callado, setCallado] = React.useState(false);
+  const sonido = React.useRef(null);
   const [quieto] = React.useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const { toast } = useToast();
 
   const historia = HISTORIAS[index];
   const { Vista } = historia;
+  const muestra = muestras[historia.id];
   const avanzaSola = !quieto && historia.segundos > 0;
   const detenida = pausada || compartiendo;
 
@@ -81,6 +89,29 @@ const WrappedPage = () => {
       img.src = imagen;
     }
   }, [index]);
+
+  // ── Sonido. El navegador solo lo deja arrancar desde un toque o una tecla.
+  React.useEffect(() => {
+    const instancia = crearSonido();
+    sonido.current = instancia;
+    const GESTOS = ["pointerup", "click", "keydown"];
+    GESTOS.forEach((gesto) => window.addEventListener(gesto, instancia.despertar));
+    return () => {
+      GESTOS.forEach((gesto) => window.removeEventListener(gesto, instancia.despertar));
+      instancia.destruir();
+      sonido.current = null;
+    };
+  }, []);
+  React.useEffect(() => {
+    sonido.current?.poner(muestras[HISTORIAS[index].id]?.url, muestras[HISTORIAS[index + 1]?.id]?.url);
+  }, [index]);
+  React.useEffect(() => {
+    const ajustar = () => sonido.current?.detener(detenida || document.hidden);
+    ajustar();
+    document.addEventListener("visibilitychange", ajustar);
+    return () => document.removeEventListener("visibilitychange", ajustar);
+  }, [detenida]);
+  React.useEffect(() => sonido.current?.silenciar(callado), [callado]);
 
   // ── Teclado.
   React.useEffect(() => {
@@ -156,6 +187,9 @@ const WrappedPage = () => {
 
         <header className="wr-cabeza">
           <a href="/" aria-label="Salir del Wrapped"><X size={22} /></a>
+          <button type="button" onClick={() => setCallado((antes) => !antes)} aria-pressed={callado} aria-label="Silenciar">
+            {callado ? <VolumeX size={20} /> : <Volume2 size={20} />}
+          </button>
           <img src="/logo.png" alt="Frostbyte" draggable="false" />
           {historia.tarjeta ? (
             <button type="button" onClick={alCompartir} disabled={compartiendo} aria-label="Compartir esta historia"><Share size={20} /></button>
@@ -167,6 +201,14 @@ const WrappedPage = () => {
         <section key={historia.id} className="wr-historia" aria-live="polite">
           <Vista respuesta={respuesta} onResponder={responder} onCompartir={alCompartir} onRepetir={() => { setRespuesta(null); setIndex(0); }} compartiendo={compartiendo} />
         </section>
+
+        {muestra && (
+          <a className="wr-suena" href={muestra.enlace} target="_blank" rel="noreferrer">
+            <Music size={14} aria-hidden="true" />
+            <span>{muestra.titulo.replace(/^./, (c) => c.toUpperCase())}, {muestra.artista}</span>
+            <small>Apple Music</small>
+          </a>
+        )}
 
         {index === 0 && (
           <button type="button" className="wr-boton wr-empezar" onClick={() => ir(1)}>Empezar</button>

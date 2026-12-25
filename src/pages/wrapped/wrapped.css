@@ -60,9 +60,15 @@
 .wr[data-quieta] .wr-avance--corre { animation-play-state: paused; }
 @keyframes wr-corre { from { transform: scaleX(0); } }
 
-.wr-cabeza { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; margin-top: 8px; }
+.wr-cabeza { display: grid; grid-template-columns: 44px 44px 1fr 44px 44px; align-items: center; margin-top: 8px; }
+.wr-cabeza > :last-child { grid-column: 5; }
 .wr-cabeza img { height: 38px; justify-self: center; object-fit: contain; }
 .wr-cabeza a, .wr-cabeza button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(8 8 8 / 0.5); color: #fff; }
+
+/* Lo que está sonando */
+.wr-suena { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; max-width: 100%; margin: 0 auto; color: #fff; font-size: 13px; line-height: 1.2; }
+.wr-suena span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wr-suena small { flex: none; opacity: 0.72; font-size: 12px; text-decoration: underline; }
 
 /* ── Historia */
 .wr-historia { flex: 1; min-height: 0; display: flex; }

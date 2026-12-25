@@ -420,21 +420,21 @@ export const HISTORIAS = [
     id: "musica", relieve: "rayos", paleta: "hielo", tono: "hielo", segundos: 7, Vista: Musica,
     tarjeta: { ojo: "En Frostbyte pedimos", grande: num(musica.pedidas), detalle: `canciones: ${diasDeMusica} días de música sin parar` },
   },
-  { id: "primera", relieve: "eco", paleta: "hielo", tono: "hielo", segundos: 8, Vista: Primera },
+  { id: "primera", relieve: "eco", paleta: "hielo", tono: "hielo", segundos: 14, Vista: Primera },
   {
-    id: "cancion", relieve: "disco", paleta: "tusa", tono: "tusa", segundos: 8, Vista: Cancion,
+    id: "cancion", relieve: "disco", paleta: "tusa", tono: "tusa", segundos: 14, Vista: Cancion,
     tarjeta: { ojo: "La canción más pedida", grande: titulo(cancion.titulo), detalle: `${cancion.artista}, ${num(cancion.veces)} veces`, imagen: cancion.imagen },
   },
   {
-    id: "top-canciones", relieve: "bordes", paleta: "tusa", tono: "tusa", segundos: 9, Vista: TopCanciones,
+    id: "top-canciones", relieve: "bordes", paleta: "tusa", tono: "tusa", segundos: 14, Vista: TopCanciones,
     tarjeta: { ojo: "La rocola de Frostbyte", grande: "Top 5", lista: topCanciones.map((f) => f.texto) },
   },
   {
-    id: "artista", relieve: "eco", paleta: "aurora", tono: "rosa", segundos: 9, Vista: Artista,
+    id: "artista", relieve: "eco", paleta: "aurora", tono: "rosa", segundos: 14, Vista: Artista,
     tarjeta: { ojo: "Artista del año en Frostbyte", grande: musica.artista.nombre, detalle: `${num(musica.artista.veces)} canciones pedidas`, imagen: musica.artista.favoritas[musica.artista.favoritas.length - 1].imagen },
   },
   {
-    id: "genero", relieve: "bordes", paleta: "hielo", tono: "hielo", segundos: 9, Vista: Genero,
+    id: "genero", relieve: "bordes", paleta: "hielo", tono: "hielo", segundos: 14, Vista: Genero,
     tarjeta: { ojo: "El género que más sonó", grande: genero.nombre, lista: musica.generos.slice(1, 5).map((g) => g.nombre), desde: 2 },
   },
   { id: "calendario", relieve: "bordes", paleta: "aurora", tono: "rosa", segundos: 10, Vista: Calendario },
