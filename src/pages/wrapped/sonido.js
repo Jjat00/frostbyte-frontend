@@ -25,6 +25,7 @@ export function crearSonido() {
   let detenido = false;
   let vivo = true;
   const buffers = new Map();
+  const saliendo = new Set(); // canciones a medio desvanecer
 
   const cargar = (url) => {
     if (!buffers.has(url)) {
@@ -46,9 +47,12 @@ export function crearSonido() {
 
   const soltarCancion = () => {
     if (!actual) return;
-    llevar(actual.ganancia, 0);
-    actual.fuente.stop(ctx.currentTime + CRUCE + 0.05);
+    const vieja = actual;
     actual = null;
+    saliendo.add(vieja);
+    vieja.fuente.onended = () => saliendo.delete(vieja);
+    llevar(vieja.ganancia, 0);
+    vieja.fuente.stop(ctx.currentTime + CRUCE + 0.05);
   };
 
   const actualizar = async () => {
@@ -134,12 +138,17 @@ export function crearSonido() {
     },
     silenciar(si) {
       callado = si;
-      // Si cambió de historia en silencio, la canción vieja no debe asomarse.
-      if (!si && actual && actual.url !== deseada) {
-        const vieja = actual;
-        actual = null;
-        vieja.ganancia.disconnect();
-        vieja.fuente.stop();
+      // Al volver, que no se asome la canción de una historia anterior.
+      if (!si) {
+        if (actual && actual.url !== deseada) {
+          saliendo.add(actual);
+          actual = null;
+        }
+        saliendo.forEach(({ ganancia, fuente }) => {
+          ganancia.disconnect();
+          fuente.stop();
+        });
+        saliendo.clear();
       }
       reanudar();
       if (!si) actualizar();
