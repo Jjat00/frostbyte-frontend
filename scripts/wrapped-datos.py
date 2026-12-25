@@ -90,6 +90,7 @@ canciones = rows(
 genero_de = dict(rows("select artist_key, genre from music_artistgenre"))
 nombre_artista = {plain(n): g for n, g in rows("select artist_name, genre from music_artistgenre")}
 cancion, artista, genero, noche, mes_genero = Counter(), Counter(), Counter(), Counter(), defaultdict(Counter)
+genero_cancion = {}
 titulos, imagenes, artistas = defaultdict(Counter), defaultdict(Counter), defaultdict(Counter)
 dias_cancion, canciones_de = defaultdict(set), defaultdict(Counter)
 ms = 0
@@ -109,6 +110,7 @@ for song, art, image, dur, _at, night in canciones:
     ms += dur or 0
     slug_genero = nombre_artista.get(who) or genero_de.get(who) or "sin_clasificar"
     genero[slug_genero] += 1
+    genero_cancion[key] = slug_genero
     if slug_genero in GENEROS:
         mes_genero[night.month][slug_genero] += 1
 
@@ -164,7 +166,8 @@ data = {
         "topArtistas": [{"nombre": best(artistas[a]), "veces": n} for a, n in artista.most_common(8)],
         "artista": {"nombre": best(artistas[top_artist]), "veces": top_artist_n, "canciones": len(canciones_de[top_artist]),
                     "favoritas": [card(k) for k, _ in canciones_de[top_artist].most_common(3)]},
-        "generos": [{"slug": g, "nombre": GENEROS.get(g, g), "veces": n} for g, n in genero.most_common() if g not in ("otros", "sin_clasificar")],
+        "generos": [{"slug": g, "nombre": GENEROS.get(g, g), "veces": n,
+                     "cancion": card(next(k for k, _ in cancion.most_common() if genero_cancion[k] == g))} for g, n in genero.most_common() if g not in ("otros", "sin_clasificar")],
         "sinGenero": genero["otros"] + genero["sin_clasificar"],
         "generoDelMes": [{"mes": m, "slug": best(c), "nombre": GENEROS[best(c)]} for m, c in sorted(mes_genero.items())],
     },

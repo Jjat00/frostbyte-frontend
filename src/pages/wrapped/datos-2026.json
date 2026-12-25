@@ -241,72 +241,142 @@
       {
         "slug": "popular",
         "nombre": "Popular y despecho",
-        "veces": 2295
+        "veces": 2295,
+        "cancion": {
+          "titulo": "Mal Amor",
+          "artista": "Luis Alberto Posada",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b2733448dc54ca411409df132c87"
+        }
       },
       {
         "slug": "corridos",
         "nombre": "Corridos",
-        "veces": 1609
+        "veces": 1609,
+        "cancion": {
+          "titulo": "caperuza",
+          "artista": "Fuerza Regida",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b273a2e90fbdec84b25e46573469"
+        }
       },
       {
         "slug": "reggaeton",
         "nombre": "Reggaetón",
-        "veces": 1527
+        "veces": 1527,
+        "cancion": {
+          "titulo": "50 MIL PIEX",
+          "artista": "Feid",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b2735c72961c9ad2bfe912fb56c3"
+        }
       },
       {
         "slug": "vallenato",
         "nombre": "Vallenato",
-        "veces": 1042
+        "veces": 1042,
+        "cancion": {
+          "titulo": "Ayer Y Hoy",
+          "artista": "La Combinación Vallenata",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b2738a0bf1086613bb382df5a212"
+        }
       },
       {
         "slug": "rock",
         "nombre": "Rock y metal",
-        "veces": 729
+        "veces": 729,
+        "cancion": {
+          "titulo": "Mujer Amante",
+          "artista": "Rata Blanca",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b273b80d4eba7c68ee5f6bd5d907"
+        }
       },
       {
         "slug": "cumbia",
         "nombre": "Cumbia",
-        "veces": 578
+        "veces": 578,
+        "cancion": {
+          "titulo": "Tormentos",
+          "artista": "Rodolfo Aicardi",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b273be95caa70c21f87af59a559d"
+        }
       },
       {
         "slug": "salsa",
         "nombre": "Salsa",
-        "veces": 556
+        "veces": 556,
+        "cancion": {
+          "titulo": "Asia",
+          "artista": "Willie Colón",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b27343592161a15d2c47d51e8996"
+        }
       },
       {
         "slug": "balada",
         "nombre": "Balada",
-        "veces": 540
+        "veces": 540,
+        "cancion": {
+          "titulo": "Reminiscencias",
+          "artista": "Julio Jaramillo",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b2738dd64e5ad3bf26acd348cc4e"
+        }
       },
       {
         "slug": "pop",
         "nombre": "Pop",
-        "veces": 468
+        "veces": 468,
+        "cancion": {
+          "titulo": "Doma",
+          "artista": "Jósean Log",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b273a8659bf75fee7dc8c01afc67"
+        }
       },
       {
         "slug": "rap",
         "nombre": "Rap",
-        "veces": 345
+        "veces": 345,
+        "cancion": {
+          "titulo": "Las Muñequitas",
+          "artista": "Mr Plata",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b273c00ce62eeefe679fee27764c"
+        }
       },
       {
         "slug": "bachata",
         "nombre": "Bachata y merengue",
-        "veces": 206
+        "veces": 206,
+        "cancion": {
+          "titulo": "Que Se Mueran",
+          "artista": "Romeo Santos",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b2731d6d3d544ca5b46453fafbb6"
+        }
       },
       {
         "slug": "ranchera",
         "nombre": "Ranchera",
-        "veces": 130
+        "veces": 130,
+        "cancion": {
+          "titulo": "Voy A Conquistarte",
+          "artista": "Joan Sebastian",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b2731f1d73acdb4f330fcf129d54"
+        }
       },
       {
         "slug": "reggae",
         "nombre": "Reggae",
-        "veces": 58
+        "veces": 58,
+        "cancion": {
+          "titulo": "Coincidir",
+          "artista": "Macaco",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b2735d190f7e2f39922cf72934c3"
+        }
       },
       {
         "slug": "electronica",
         "nombre": "Electrónica",
-        "veces": 46
+        "veces": 46,
+        "cancion": {
+          "titulo": "The Improv",
+          "artista": "DJ Quads",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b27377a19902b87e4460f91eb4b8"
+        }
       }
     ],
     "sinGenero": 213,

@@ -1,0 +1,32 @@
+{
+  "primera": {
+    "titulo": "En El Muelle de San Blas",
+    "artista": "Maná",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0d/09/91/0d099178-b36f-a40a-d463-10b3d7d765ac/mzaf_10007740171693326730.plus.aac.p.m4a",
+    "enlace": "https://music.apple.com/co/album/en-el-muelle-de-san-bl%C3%A1s/306124292?i=306124419&uo=4"
+  },
+  "cancion": {
+    "titulo": "caperuza",
+    "artista": "Fuerza Regida",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c5/c5/56/c5c5565a-6302-e497-cc17-765e778fc659/mzaf_4221091691288477857.plus.aac.p.m4a",
+    "enlace": "https://music.apple.com/us/album/caperuza/1804142476?i=1804142893&uo=4"
+  },
+  "top-canciones": {
+    "titulo": "El Beneficio De La Duda",
+    "artista": "Grupo Firme",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/5f/97/17/5f971774-80f5-4118-0ba3-490776ecc7cf/mzaf_9579492726821268269.plus.aac.p.m4a",
+    "enlace": "https://music.apple.com/co/album/el-beneficio-de-la-duda/1747762611?i=1747762614&uo=4"
+  },
+  "artista": {
+    "titulo": "ANSIEDAD",
+    "artista": "Fuerza Regida",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/88/44/f9/8844f9c2-778d-7755-869e-271a28a0a5a9/mzaf_10738123349559660324.plus.aac.p.m4a",
+    "enlace": "https://music.apple.com/us/album/ansiedad/1804142476?i=1804142884&uo=4"
+  },
+  "genero": {
+    "titulo": "Mal Amor",
+    "artista": "Luis Alberto Posada",
+    "url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/bc/d2/70/bcd270f6-0d36-5130-0367-91d06ed3ebd8/mzaf_8717622555257441413.plus.aac.p.m4a",
+    "enlace": "https://music.apple.com/co/album/mal-amor/1807403155?i=1807403156&uo=4"
+  }
+}
