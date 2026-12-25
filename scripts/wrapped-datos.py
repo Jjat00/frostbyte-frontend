@@ -127,6 +127,8 @@ def song(key, n):
     return {**card(key), "veces": n, "noches": len(dias_cancion[key])}
 
 
+if not canciones or not {"salchipapas", "granizados"} <= set(categoria_de.values()):
+    raise SystemExit(f"Faltan pedidos o canciones de {YEAR}: no hay con qué armar el Wrapped.")
 first = canciones[0]
 top_artist, top_artist_n = artista.most_common(1)[0]
 
@@ -142,6 +144,8 @@ def top_of(cat, n=1):
 # Con qué granizado se pide más la salchipapa del año.
 salchipapa = top_of("salchipapas")[0]
 pareja = Counter(s for order in en_pedido.values() if salchipapa["slug"] in order for s in order if categoria_de[s] == "granizados")
+if not pareja:
+    raise SystemExit(f"Nadie pidió {salchipapa['nombre']} con granizado en {YEAR}: falta la pareja.")
 
 
 CATEGORIAS = ["micheladas", "cervezas", "frappes", "mocktails", "shots", "sodas-italianas", "luladas", "vinos", "cuates"]

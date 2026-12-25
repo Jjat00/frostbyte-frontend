@@ -46,8 +46,8 @@ def muestra(cancion):
 
 
 top = musica["top"]
-favoritas = [c for c in musica["artista"]["favoritas"] if c["titulo"] != top[0]["titulo"]]
-elegidas = {"primera": musica["primera"], "cancion": top[0], "top-canciones": top[1], "artista": favoritas[0], "genero": musica["generos"][0]["cancion"]}
+favoritas = [c for c in musica["artista"]["favoritas"] if c["titulo"] != top[0]["titulo"]] or musica["artista"]["favoritas"]
+elegidas = {"primera": musica["primera"], "cancion": top[0], "top-canciones": top[min(1, len(top) - 1)], "artista": favoritas[0], "genero": musica["generos"][0]["cancion"]}
 salida = {historia: m for historia, c in elegidas.items() if (m := muestra(c))}
 (DIR / f"muestras-{YEAR}.json").write_text(json.dumps(salida, ensure_ascii=False, indent=2) + "\n")
 for historia, m in salida.items():
