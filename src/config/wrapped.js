@@ -2,12 +2,12 @@
  * Interruptor de los avisos del Frostbyte Wrapped en la carta (la píldora del
  * hero y la sección). La página `/wrapped` funciona igual con esto apagado.
  *
- * Antes de encender: recalcular los datos con el año cerrado
+ * Al cerrar el año: recalcular los datos con el año cerrado
  * (`scripts/wrapped-datos.py` y luego `scripts/wrapped-muestras.py`).
- * Para verlos sin encender: `/?wrapped=1`, también en `/mesa/...`. Se recuerda
+ * Con esto apagado se ven en: `/?wrapped=1`, también en `/mesa/...`. Se recuerda
  * en esa pestaña; `?wrapped=0` lo quita.
  */
-const WRAPPED_LIVE = false;
+const WRAPPED_LIVE = true;
 const PREVIEW_KEY = "frostbyte_wrapped_preview";
 
 function preview() {
