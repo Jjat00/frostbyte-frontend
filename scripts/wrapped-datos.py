@@ -160,8 +160,8 @@ data = {
         "top": [item(s) for s, _ in producto.most_common(3)],
         "salchipapa": {**salchipapa, "pareja": item(best(pareja))},
         "campeones": [{"categoria": c, **top_of(c)[0]} for c in CATEGORIAS if top_of(c)],
-        "horaPico": sorted(({"categoria": c, "hora": best(hora_cat[c]), **top_of(c)[0]} for c in PICOS), key=lambda x: x["hora"]),
-        "diaPico": {c: best(dia_cat[c]) for c in PICOS},
+        "horaPico": sorted(({"categoria": c, "hora": best(hora_cat[c]), **top_of(c)[0]} for c in PICOS if top_of(c)), key=lambda x: x["hora"]),
+        "diaPico": {c: best(dia_cat[c]) for c in PICOS if top_of(c)},
     },
     "musica": {
         "pedidas": len(canciones), "distintas": len(cancion), "artistas": len(artista), "minutos": round(ms / 60000),
