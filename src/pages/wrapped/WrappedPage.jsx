@@ -1,5 +1,5 @@
 import React from "react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Music, Share, Volume2, VolumeX, X } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
 import { useToast } from "@/components/ui/use-toast";
@@ -42,7 +42,15 @@ const WrappedPage = () => {
   const [quieto] = React.useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const { toast } = useToast();
   // Quien entró desde su mesa vuelve a su mesa.
-  const salida = useLocation().state?.desde || "/";
+  const { search, state } = useLocation();
+  const navigate = useNavigate();
+  const pedida = new URLSearchParams(search).get("desde");
+  const mesa = [state?.desde, pedida].find((ruta) => /^\/mesa\/[\w/-]+$/.test(ruta || ""));
+  const salida = mesa || "/";
+  React.useEffect(() => {
+    // Fuera de la dirección: quien la copie no comparte su mesa.
+    if (pedida) navigate("/wrapped", { replace: true, state: { desde: mesa } });
+  }, [pedida, mesa, navigate]);
 
   const historia = HISTORIAS[index];
   const { Vista } = historia;

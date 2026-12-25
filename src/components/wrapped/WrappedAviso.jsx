@@ -10,10 +10,11 @@ import "./wrapped-aviso.css";
  * el hero ya tiene su propio WebGL y dos a la vez pesan en el celular.
  */
 
-/** Enlace que recuerda de dónde se entró, para volver a la misma mesa. */
+/** En una mesa, el enlace la lleva para poder volver a ella (WrappedPage la quita de la dirección). */
 const AlWrapped = ({ children, ...props }) => {
   const { pathname } = useLocation();
-  return <Link to="/wrapped" state={{ desde: pathname }} {...props}>{children}</Link>;
+  const destino = pathname.startsWith("/mesa/") ? `/wrapped?desde=${encodeURIComponent(pathname)}` : "/wrapped";
+  return <Link to={destino} {...props}>{children}</Link>;
 };
 
 export const WrappedPildora = ({ className = "" }) =>
