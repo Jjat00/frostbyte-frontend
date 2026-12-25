@@ -1,4 +1,5 @@
 import React from "react";
+import { useLocation } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Music, Share, Volume2, VolumeX, X } from "lucide-react";
 import { Toaster } from "@/components/ui/toaster";
 import { useToast } from "@/components/ui/use-toast";
@@ -40,6 +41,8 @@ const WrappedPage = () => {
   const sonido = React.useRef(null);
   const [quieto] = React.useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const { toast } = useToast();
+  // Quien entró desde su mesa vuelve a su mesa.
+  const salida = useLocation().state?.desde || "/";
 
   const historia = HISTORIAS[index];
   const { Vista } = historia;
@@ -187,7 +190,7 @@ const WrappedPage = () => {
         </div>
 
         <header className="wr-cabeza">
-          <a href="/" aria-label="Salir del Wrapped"><X size={22} /></a>
+          <a href={salida} aria-label="Salir del Wrapped"><X size={22} /></a>
           <button type="button" onClick={() => setCallado((antes) => !antes)} aria-pressed={callado} aria-label="Silenciar">
             {callado ? <VolumeX size={20} /> : <Volume2 size={20} />}
           </button>
@@ -200,7 +203,7 @@ const WrappedPage = () => {
         </header>
 
         <section key={historia.id} className="wr-historia" aria-live="polite">
-          <Vista respuesta={respuesta} onResponder={responder} onCompartir={alCompartir} onRepetir={() => { setRespuesta(null); setIndex(0); }} compartiendo={compartiendo} />
+          <Vista salida={salida} respuesta={respuesta} onResponder={responder} onCompartir={alCompartir} onRepetir={() => { setRespuesta(null); setIndex(0); }} compartiendo={compartiendo} />
         </section>
 
         {muestra && (

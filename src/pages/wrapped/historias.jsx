@@ -358,7 +358,7 @@ const Estado = () => (
   </div>
 );
 
-const Resumen = ({ onCompartir, onRepetir, compartiendo }) => (
+const Resumen = ({ salida = "/", onCompartir, onRepetir, compartiendo }) => (
   <div className="wr-centro">
     <div className="wr-resumen wr-entra">
       <img src={recorte(primero.slug, true)} alt="" draggable="false" />
@@ -375,7 +375,7 @@ const Resumen = ({ onCompartir, onRepetir, compartiendo }) => (
     <div className="wr-acciones">
       <button type="button" className="wr-boton" onClick={onCompartir} disabled={compartiendo}>Compartir</button>
       <button type="button" className="wr-boton wr-boton--hueco" onClick={onRepetir}>Ver otra vez</button>
-      <a className="wr-boton wr-boton--hueco" href="/">Ver la carta</a>
+      <a className="wr-boton wr-boton--hueco" href={salida}>Ver la carta</a>
     </div>
   </div>
 );
