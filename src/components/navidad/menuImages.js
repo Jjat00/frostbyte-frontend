@@ -40,6 +40,7 @@ export const NAVIDAD_MENU_IMAGES = new Set([
   "granizado-de-chicle",
   "granizado-de-mandarina",
   "granizado-exploscion-con-whisky-vodka-y-ron",
+  "granizado-kriptonita-tequila",
   "granizado-navidad",
   "granizado-pink-roos-whisky",
   "granizado-sabor-lujuria",

@@ -46,6 +46,7 @@ export const NAVIDAD_CUPS = {
   "granizado-pink-roos-whisky": cup("g-granizado-pink-roos-whisky", "Pink", ["#59012d", "#e12181", "#f799c8"]),
   "granizado-navidad": cup("g-granizado-navidad", "Navidad", ["#0c3d14", "#1f9a35", "#9be0a5"]),
   "granizado-exploscion-con-whisky-vodka-y-ron": cup("g-granizado-exploscion-con-whisky-vodka-y-ron", "Explosión", ["#510d18", "#ce3a53", "#eea2af"]),
+  "granizado-kriptonita-tequila": cup("g-granizado-kriptonita-tequila", "Kriptonita", ["#404d12", "#aac545", "#dbeaa7"]),
   "pecera-granizada": cup("pecera", "Pecera", ["#8e0f4a", "#e8366e", "#ffb347"]),
   "pecera-granizado-con-alcohol": cup("pecera-alcohol", "Pecera", ["#6e1230", "#d9481f", "#ffc56b"]),
   // Fuera de la carta a 2026-11-13; si vuelve a activarse, sale solo.
