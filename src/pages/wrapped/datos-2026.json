@@ -1,0 +1,395 @@
+{
+  "anio": 2026,
+  "corte": "2026-12-24",
+  "productos": {
+    "distintos": 158,
+    "top": [
+      {
+        "slug": "mango-biche",
+        "nombre": "Granizado de Mango Biche"
+      },
+      {
+        "slug": "bluebuerry",
+        "nombre": "Granizado de Blue Berry"
+      },
+      {
+        "slug": "cereza",
+        "nombre": "Granizado de Cereza"
+      }
+    ],
+    "salchipapa": {
+      "slug": "salchipapa-clasica",
+      "nombre": "Salchipapa Clásica",
+      "pareja": {
+        "slug": "bluebuerry",
+        "nombre": "Granizado de Blue Berry"
+      }
+    },
+    "campeones": [
+      {
+        "categoria": "micheladas",
+        "slug": "michelada-budweiser",
+        "nombre": "Michelada Budweiser"
+      },
+      {
+        "categoria": "cervezas",
+        "slug": "budweiser",
+        "nombre": "Budweiser"
+      },
+      {
+        "categoria": "frappes",
+        "slug": "oreo",
+        "nombre": "Frappé de Oreo"
+      },
+      {
+        "categoria": "mocktails",
+        "slug": "gintonic",
+        "nombre": "Gintonic"
+      },
+      {
+        "categoria": "shots",
+        "slug": "tequila-jose-cuervo",
+        "nombre": "Tequila Jose Cuervo"
+      },
+      {
+        "categoria": "sodas-italianas",
+        "slug": "soda-italiana-frutos-rojos",
+        "nombre": "Soda italiana frutos rojos"
+      },
+      {
+        "categoria": "luladas",
+        "slug": "lulada",
+        "nombre": "Lulada"
+      },
+      {
+        "categoria": "vinos",
+        "slug": "limonada-de-vino-tinto",
+        "nombre": "Limonada de vino tinto"
+      },
+      {
+        "categoria": "cuates",
+        "slug": "cuates-fresa",
+        "nombre": "Cuates Fresa"
+      }
+    ],
+    "horaPico": [
+      {
+        "categoria": "granizados",
+        "hora": 15,
+        "slug": "mango-biche",
+        "nombre": "Granizado de Mango Biche"
+      },
+      {
+        "categoria": "frappes",
+        "hora": 16,
+        "slug": "oreo",
+        "nombre": "Frappé de Oreo"
+      },
+      {
+        "categoria": "salchipapas",
+        "hora": 18,
+        "slug": "salchipapa-clasica",
+        "nombre": "Salchipapa Clásica"
+      },
+      {
+        "categoria": "micheladas",
+        "hora": 20,
+        "slug": "michelada-budweiser",
+        "nombre": "Michelada Budweiser"
+      },
+      {
+        "categoria": "cervezas",
+        "hora": 21,
+        "slug": "budweiser",
+        "nombre": "Budweiser"
+      }
+    ],
+    "diaPico": {
+      "granizados": 7,
+      "frappes": 7,
+      "salchipapas": 6,
+      "micheladas": 6,
+      "cervezas": 5
+    }
+  },
+  "musica": {
+    "pedidas": 10342,
+    "distintas": 3939,
+    "artistas": 1493,
+    "minutos": 36455,
+    "primera": {
+      "titulo": "En El Muelle de San Blas",
+      "artista": "Maná",
+      "imagen": "https://i.scdn.co/image/ab67616d0000b2732f770148868be769ff9f7a90",
+      "fecha": "2026-01-01T15:15:17.436297-05:00"
+    },
+    "top": [
+      {
+        "titulo": "caperuza",
+        "artista": "Fuerza Regida",
+        "imagen": "https://i.scdn.co/image/ab67616d0000b273a2e90fbdec84b25e46573469",
+        "veces": 121,
+        "noches": 83
+      },
+      {
+        "titulo": "El Beneficio De La Duda",
+        "artista": "Grupo Firme",
+        "imagen": "https://i.scdn.co/image/ab67616d0000b2738632e4c5f46220a7ad2ff6bb",
+        "veces": 90,
+        "noches": 68
+      },
+      {
+        "titulo": "Mal Amor",
+        "artista": "Luis Alberto Posada",
+        "imagen": "https://i.scdn.co/image/ab67616d0000b2733448dc54ca411409df132c87",
+        "veces": 87,
+        "noches": 67
+      },
+      {
+        "titulo": "Ayer Y Hoy",
+        "artista": "La Combinación Vallenata",
+        "imagen": "https://i.scdn.co/image/ab67616d0000b2738a0bf1086613bb382df5a212",
+        "veces": 74,
+        "noches": 53
+      },
+      {
+        "titulo": "Todo Lo Fue",
+        "artista": "Lenin Ramírez",
+        "imagen": "https://i.scdn.co/image/ab67616d0000b27334fc9cf3365e3e9d5f86ffe3",
+        "veces": 67,
+        "noches": 58
+      },
+      {
+        "titulo": "He Cometido Errores",
+        "artista": "Luis Alberto Posada",
+        "imagen": "https://i.scdn.co/image/ab67616d0000b273bbd89f291fb775f0284e1eba",
+        "veces": 66,
+        "noches": 50
+      },
+      {
+        "titulo": "ANSIEDAD",
+        "artista": "Fuerza Regida",
+        "imagen": "https://i.scdn.co/image/ab67616d0000b273a2e90fbdec84b25e46573469",
+        "veces": 57,
+        "noches": 48
+      },
+      {
+        "titulo": "EXCESOS",
+        "artista": "Fuerza Regida",
+        "imagen": "https://i.scdn.co/image/ab67616d0000b273ad57982065339f7dc2058efe",
+        "veces": 54,
+        "noches": 48
+      }
+    ],
+    "topArtistas": [
+      {
+        "nombre": "Fuerza Regida",
+        "veces": 510
+      },
+      {
+        "nombre": "Luis Alberto Posada",
+        "veces": 382
+      },
+      {
+        "nombre": "Yeison Jimenez",
+        "veces": 362
+      },
+      {
+        "nombre": "Feid",
+        "veces": 207
+      },
+      {
+        "nombre": "Binomio de Oro de América",
+        "veces": 193
+      },
+      {
+        "nombre": "Blessd",
+        "veces": 178
+      },
+      {
+        "nombre": "Grupo Firme",
+        "veces": 160
+      },
+      {
+        "nombre": "Jhonny Rivera",
+        "veces": 134
+      }
+    ],
+    "artista": {
+      "nombre": "Fuerza Regida",
+      "veces": 510,
+      "canciones": 50,
+      "favoritas": [
+        {
+          "titulo": "caperuza",
+          "artista": "Fuerza Regida",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b273a2e90fbdec84b25e46573469"
+        },
+        {
+          "titulo": "ANSIEDAD",
+          "artista": "Fuerza Regida",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b273a2e90fbdec84b25e46573469"
+        },
+        {
+          "titulo": "EXCESOS",
+          "artista": "Fuerza Regida",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b273ad57982065339f7dc2058efe"
+        }
+      ]
+    },
+    "generos": [
+      {
+        "slug": "popular",
+        "nombre": "Popular y despecho",
+        "veces": 2295
+      },
+      {
+        "slug": "corridos",
+        "nombre": "Corridos",
+        "veces": 1609
+      },
+      {
+        "slug": "reggaeton",
+        "nombre": "Reggaetón",
+        "veces": 1527
+      },
+      {
+        "slug": "vallenato",
+        "nombre": "Vallenato",
+        "veces": 1042
+      },
+      {
+        "slug": "rock",
+        "nombre": "Rock y metal",
+        "veces": 729
+      },
+      {
+        "slug": "cumbia",
+        "nombre": "Cumbia",
+        "veces": 578
+      },
+      {
+        "slug": "salsa",
+        "nombre": "Salsa",
+        "veces": 556
+      },
+      {
+        "slug": "balada",
+        "nombre": "Balada",
+        "veces": 540
+      },
+      {
+        "slug": "pop",
+        "nombre": "Pop",
+        "veces": 468
+      },
+      {
+        "slug": "rap",
+        "nombre": "Rap",
+        "veces": 345
+      },
+      {
+        "slug": "bachata",
+        "nombre": "Bachata y merengue",
+        "veces": 206
+      },
+      {
+        "slug": "ranchera",
+        "nombre": "Ranchera",
+        "veces": 130
+      },
+      {
+        "slug": "reggae",
+        "nombre": "Reggae",
+        "veces": 58
+      },
+      {
+        "slug": "electronica",
+        "nombre": "Electrónica",
+        "veces": 46
+      }
+    ],
+    "sinGenero": 213,
+    "generoDelMes": [
+      {
+        "mes": 1,
+        "slug": "popular",
+        "nombre": "Popular y despecho"
+      },
+      {
+        "mes": 2,
+        "slug": "popular",
+        "nombre": "Popular y despecho"
+      },
+      {
+        "mes": 3,
+        "slug": "popular",
+        "nombre": "Popular y despecho"
+      },
+      {
+        "mes": 4,
+        "slug": "popular",
+        "nombre": "Popular y despecho"
+      },
+      {
+        "mes": 5,
+        "slug": "popular",
+        "nombre": "Popular y despecho"
+      },
+      {
+        "mes": 6,
+        "slug": "corridos",
+        "nombre": "Corridos"
+      },
+      {
+        "mes": 7,
+        "slug": "reggaeton",
+        "nombre": "Reggaetón"
+      },
+      {
+        "mes": 8,
+        "slug": "corridos",
+        "nombre": "Corridos"
+      },
+      {
+        "mes": 9,
+        "slug": "popular",
+        "nombre": "Popular y despecho"
+      },
+      {
+        "mes": 10,
+        "slug": "popular",
+        "nombre": "Popular y despecho"
+      },
+      {
+        "mes": 11,
+        "slug": "popular",
+        "nombre": "Popular y despecho"
+      },
+      {
+        "mes": 12,
+        "slug": "popular",
+        "nombre": "Popular y despecho"
+      }
+    ]
+  },
+  "momentos": {
+    "diaSemana": [
+      0.33,
+      0.35,
+      0.31,
+      0.41,
+      0.78,
+      0.94,
+      1.0
+    ],
+    "horaPico": 16,
+    "mejorDia": "2026-10-31",
+    "diasAbiertos": 353,
+    "diasDelAnio": 358,
+    "mejorNoche": {
+      "fecha": "2026-09-18",
+      "canciones": 182
+    }
+  }
+}
