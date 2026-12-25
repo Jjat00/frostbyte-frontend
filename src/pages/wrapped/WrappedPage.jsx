@@ -36,6 +36,7 @@ const WrappedPage = () => {
   const [pausada, setPausada] = React.useState(false);
   const [compartiendo, setCompartiendo] = React.useState(false);
   const [callado, setCallado] = React.useState(false);
+  const [oculta, setOculta] = React.useState(() => document.hidden);
   const sonido = React.useRef(null);
   const [quieto] = React.useState(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const { toast } = useToast();
@@ -44,7 +45,7 @@ const WrappedPage = () => {
   const { Vista } = historia;
   const muestra = muestras[historia.id];
   const avanzaSola = !quieto && historia.segundos > 0;
-  const detenida = pausada || compartiendo;
+  const detenida = pausada || compartiendo || oculta;
 
   const ir = React.useCallback((paso) => {
     setIndex((actual) => Math.min(HISTORIAS.length - 1, Math.max(0, actual + paso)));
@@ -106,11 +107,11 @@ const WrappedPage = () => {
     sonido.current?.poner(muestras[HISTORIAS[index].id]?.url, muestras[HISTORIAS[index + 1]?.id]?.url);
   }, [index]);
   React.useEffect(() => {
-    const ajustar = () => sonido.current?.detener(detenida || document.hidden);
-    ajustar();
-    document.addEventListener("visibilitychange", ajustar);
-    return () => document.removeEventListener("visibilitychange", ajustar);
-  }, [detenida]);
+    const alCambiar = () => setOculta(document.hidden);
+    document.addEventListener("visibilitychange", alCambiar);
+    return () => document.removeEventListener("visibilitychange", alCambiar);
+  }, []);
+  React.useEffect(() => sonido.current?.detener(detenida), [detenida]);
   React.useEffect(() => sonido.current?.silenciar(callado), [callado]);
 
   // ── Teclado.

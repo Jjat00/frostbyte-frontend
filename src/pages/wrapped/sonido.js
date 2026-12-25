@@ -134,6 +134,13 @@ export function crearSonido() {
     },
     silenciar(si) {
       callado = si;
+      // Si cambió de historia en silencio, la canción vieja no debe asomarse.
+      if (!si && actual && actual.url !== deseada) {
+        const vieja = actual;
+        actual = null;
+        vieja.ganancia.disconnect();
+        vieja.fuente.stop();
+      }
       reanudar();
       if (!si) actualizar();
     },
