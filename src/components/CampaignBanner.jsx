@@ -4,7 +4,7 @@ import CelebrationCardBanner from "@/components/CelebrationCardBanner";
 import SaludoNavidad from "@/components/navidad/SaludoNavidad";
 
 /**
- * Banner que la campaña de turno inserta bajo el QuickNav. Sin campaña no
+ * Banner que la campaña de turno inserta tras el QuickNav y la sección del Wrapped. Sin campaña no
  * renderiza nada, así que la carta queda igual que antes de la temporada.
  */
 export default function CampaignBanner() {

@@ -3,8 +3,8 @@ import { NAVIDAD_CUPS } from "@/components/navidad/cups";
 import "./saludo.css";
 
 /**
- * Saludo de fin de año de Frostbyte, justo debajo del hero (lo pone
- * CampaignBanner): se va solo al apagar la campaña de Navidad.
+ * Saludo de fin de año de Frostbyte, justo después de la sección del
+ * Wrapped (lo pone CampaignBanner): se va solo al apagar la campaña de Navidad.
  *
  * Es un <aside> y no un <section> a propósito: los fondos de `.nv-body
  * .fb-section` alternan con :nth-of-type, y una <section> más les correría

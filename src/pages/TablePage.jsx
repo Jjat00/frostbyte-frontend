@@ -144,9 +144,9 @@ function TablePage() {
           )}
 
           <QuickNav />
-          <CampaignBanner />
           {/* Resumen del año: se enciende en config/wrapped.js */}
           <WrappedSeccion />
+          <CampaignBanner />
           {/* Anuncio de contratacion apagado el 2026-09-13. Se vuelve a
               encender descomentando esta linea y su import. */}
           {/* <HiringSection /> */}
