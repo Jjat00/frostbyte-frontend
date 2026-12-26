@@ -18,7 +18,7 @@ import { themeColorRaw } from '@/lib/themeColors';
 /**
  * Total histórico y acumulado: pedidos, productos vendidos e ingresos desde la
  * primera venta registrada. No sigue el mes elegido arriba; sí el negocio.
- * Tocar una cifra cambia lo que muestra la gráfica.
+ * Cada cifra lleva su propia gráfica, siempre a la vista.
  */
 
 const integer = (value) => Math.round(value || 0).toLocaleString('es-CO');
@@ -67,8 +67,46 @@ const TotalsTooltip = ({ active, payload, metric }) => {
   );
 };
 
+const MetricCard = ({ metric, rows, total, year, view, color }) => {
+  const { key, label, icon: Icon, format, axis } = metric;
+  const thisYear = rows.filter((row) => row.month.startsWith(year)).reduce((sum, row) => sum + row[key], 0);
+
+  const chartProps = { data: rows, margin: { top: 5, right: 8, left: 0, bottom: 0 } };
+  const axes = [
+    <CartesianGrid key="grid" strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />,
+    <XAxis key="x" dataKey="label" tick={{ fill: '#9CA3AF', fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={12} />,
+    <YAxis key="y" tickFormatter={axis} tick={{ fill: '#9CA3AF', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} width={58} />,
+    <Tooltip key="tip" content={<TotalsTooltip metric={metric} />} cursor={{ fill: 'rgba(255,255,255,0.04)', stroke: 'rgba(255,255,255,0.12)' }} />,
+  ];
+
+  return (
+    <article className="min-w-0 rounded-2xl border border-white/[0.085] bg-white/[0.02] p-4">
+      <h3 className="flex items-center justify-between gap-2 text-sm font-medium text-light">
+        {label}
+        <Icon className="h-4 w-4 text-secondary" aria-hidden="true" />
+      </h3>
+      <p className="mt-2 text-3xl font-bold tabular-nums text-light xl:text-2xl 2xl:text-3xl">{format(total)}</p>
+      <p className="mt-1 text-xs text-gray">En {year}: {format(thisYear)}</p>
+      <div className="mt-4 h-52">
+        <ResponsiveContainer width="100%" height="100%">
+          {view === 'accumulated' ? (
+            <AreaChart {...chartProps}>
+              {axes}
+              <Area dataKey={`accumulated_${key}`} type="monotone" stroke={color} strokeWidth={2} fill={color} fillOpacity={0.14} activeDot={{ r: 5 }} />
+            </AreaChart>
+          ) : (
+            <BarChart {...chartProps}>
+              {axes}
+              <Bar dataKey={key} fill={color} radius={[4, 4, 0, 0]} maxBarSize={36} />
+            </BarChart>
+          )}
+        </ResponsiveContainer>
+      </div>
+    </article>
+  );
+};
+
 const HistoricTotals = ({ business }) => {
-  const [selected, setSelected] = useState('orders');
   const [view, setView] = useState('accumulated');
   const color = useMemo(() => themeColorRaw('--color-secondary') || '#06B6D4', []);
 
@@ -78,20 +116,9 @@ const HistoricTotals = ({ business }) => {
   });
 
   const rows = useMemo(() => (data?.data || []).map((row) => ({ ...row, label: monthLabel(row.month) })), [data]);
-  const metric = METRICS.find((item) => item.key === selected);
-
   // Lo de este año, para leer el total con contexto. El año sale del último
   // mes que manda el servidor (hora de Colombia), no del reloj del aparato.
   const year = rows.length ? rows[rows.length - 1].month.slice(0, 4) : '';
-  const thisYear = (key) => rows.filter((row) => row.month.startsWith(year)).reduce((sum, row) => sum + row[key], 0);
-
-  const chartProps = { data: rows, margin: { top: 5, right: 8, left: 0, bottom: 0 } };
-  const axes = [
-    <CartesianGrid key="grid" strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />,
-    <XAxis key="x" dataKey="label" tick={{ fill: '#9CA3AF', fontSize: 11 }} axisLine={false} tickLine={false} minTickGap={12} />,
-    <YAxis key="y" tickFormatter={metric.axis} tick={{ fill: '#9CA3AF', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} width={58} />,
-    <Tooltip key="tip" content={<TotalsTooltip metric={metric} />} cursor={{ fill: 'rgba(255,255,255,0.04)', stroke: 'rgba(255,255,255,0.12)' }} />,
-  ];
 
   return (
     <section className="fb-card p-4 md:p-6" aria-labelledby="historic-totals-title">
@@ -115,60 +142,23 @@ const HistoricTotals = ({ business }) => {
         <p className="fb-inset p-6 text-center text-sm text-gray">Todavía no hay ventas registradas.</p>
       ) : (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
-            {METRICS.map(({ key, label, icon: Icon, format }) => (
+          <div className="mb-4 flex gap-2">
+            {VIEWS.map(({ key, label }) => (
               <button
                 key={key}
                 type="button"
-                aria-pressed={selected === key}
-                onClick={() => setSelected(key)}
-                className={`rounded-2xl border p-4 text-left transition-colors ${
-                  selected === key ? 'border-secondary/50 bg-secondary/[0.08]' : 'border-white/[0.085] bg-white/[0.02] hover:border-white/20'
-                }`}
+                aria-pressed={view === key}
+                onClick={() => setView(key)}
+                className={`fb-pill ${view === key ? '!border-primary/50 !text-light' : ''}`}
               >
-                <span className="flex items-center justify-between gap-2 text-sm text-gray">
-                  {label}
-                  <Icon className={`h-4 w-4 ${selected === key ? 'text-secondary' : 'text-gray'}`} aria-hidden="true" />
-                </span>
-                <span className="mt-2 block text-2xl font-bold tabular-nums text-light lg:text-3xl">{format(data.totals[key])}</span>
-                <span className="mt-1 block text-xs text-gray">En {year}: {format(thisYear(key))}</span>
+                {label}
               </button>
             ))}
           </div>
-
-          <div className="mb-3 mt-6 flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-sm font-bold text-light">
-              {metric.label}, {view === 'accumulated' ? 'acumulado mes a mes' : 'cada mes'}
-            </h3>
-            <div className="flex gap-2">
-              {VIEWS.map(({ key, label }) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-pressed={view === key}
-                  onClick={() => setView(key)}
-                  className={`fb-pill ${view === key ? '!border-primary/50 !text-light' : ''}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="h-64 md:h-72">
-            <ResponsiveContainer width="100%" height="100%">
-              {view === 'accumulated' ? (
-                <AreaChart {...chartProps}>
-                  {axes}
-                  <Area dataKey={`accumulated_${selected}`} type="monotone" stroke={color} strokeWidth={2} fill={color} fillOpacity={0.14} activeDot={{ r: 5 }} />
-                </AreaChart>
-              ) : (
-                <BarChart {...chartProps}>
-                  {axes}
-                  <Bar dataKey={selected} fill={color} radius={[4, 4, 0, 0]} maxBarSize={36} />
-                </BarChart>
-              )}
-            </ResponsiveContainer>
+          <div className="grid gap-3 xl:grid-cols-3">
+            {METRICS.map((metric) => (
+              <MetricCard key={metric.key} metric={metric} rows={rows} total={data.totals[metric.key]} year={year} view={view} color={color} />
+            ))}
           </div>
         </>
       )}
