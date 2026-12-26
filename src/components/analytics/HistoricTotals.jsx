@@ -80,8 +80,9 @@ const HistoricTotals = ({ business }) => {
   const rows = useMemo(() => (data?.data || []).map((row) => ({ ...row, label: monthLabel(row.month) })), [data]);
   const metric = METRICS.find((item) => item.key === selected);
 
-  // Lo de este año, para leer el total con contexto.
-  const year = String(new Date().getFullYear());
+  // Lo de este año, para leer el total con contexto. El año sale del último
+  // mes que manda el servidor (hora de Colombia), no del reloj del aparato.
+  const year = rows.length ? rows[rows.length - 1].month.slice(0, 4) : '';
   const thisYear = (key) => rows.filter((row) => row.month.startsWith(year)).reduce((sum, row) => sum + row[key], 0);
 
   const chartProps = { data: rows, margin: { top: 5, right: 8, left: 0, bottom: 0 } };
