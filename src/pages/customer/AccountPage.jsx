@@ -299,7 +299,7 @@ const AccountHero = ({ customer, hw }) => {
             <UserCircle2 className="h-7 w-7 text-light/70" />
           </span>
         )}
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="acc-hero__hello">
             {customer
               ? `${hw ? "¡Buuu" : "Hola"}${firstName ? `, ${firstName}` : ""}${hw ? "!" : ""}`
@@ -307,7 +307,7 @@ const AccountHero = ({ customer, hw }) => {
                 ? "¿Te atreves a entrar?"
                 : "Tu cuenta Frostbyte"}
           </p>
-          <p className="mt-1.5 truncate text-[0.8rem] text-light/65">
+          <p className={cn("mt-1.5 text-[0.8rem] text-light/65", customer && "truncate")}>
             {customer ? customer.email : "Entra con Google y maneja todo desde un solo lugar."}
           </p>
         </div>
@@ -419,14 +419,14 @@ const AccountPage = () => {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start lg:gap-8"
+            className="mt-6 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start lg:gap-8"
           >
-            <aside className="grid gap-4 lg:sticky lg:top-20">
+            <aside className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:sticky lg:top-20">
               <ProfileCard />
               <div className="hidden lg:block">{logoutBlock}</div>
             </aside>
 
-            <div className="grid gap-6">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
               {/* Pedidos en curso */}
               {activeOrders.length > 0 && (
                 <section>

@@ -10,7 +10,7 @@
     isolation: isolate;
     overflow: hidden;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     min-height: 9.5rem;
     padding: 1.25rem;
     border-radius: 20px;
@@ -26,7 +26,10 @@
     pointer-events: none;
   }
   .acc-hero__bg { z-index: -2; }
-  .acc-hero__content { position: relative; z-index: 1; }
+  /* min-width: 0 deja que el saludo se parta en vez de estirar la cabecera */
+  .acc-hero__content { position: relative; z-index: 1; min-width: 0; width: 100%; }
+  /* El bosque va arriba y el saludo abajo; sin él, el saludo va centrado */
+  .acc--hw .acc-hero { align-items: flex-end; }
   .acc-hero__bg {
     inset: 0;
     width: 100%;
@@ -51,6 +54,7 @@
   .acc-hero__hello {
     font-size: 1.6rem;
     line-height: 1.05;
+    overflow-wrap: anywhere;
     color: var(--color-light);
   }
   .acc--hw .acc-hero__hello {
