@@ -1,6 +1,7 @@
 import React from "react";
 import { isCampaign } from "@/config/campaign";
 import CelebrationCardBanner from "@/components/CelebrationCardBanner";
+import SaludoNavidad from "@/components/navidad/SaludoNavidad";
 
 /**
  * Banner que la campaña de turno inserta bajo el QuickNav. Sin campaña no
@@ -8,5 +9,6 @@ import CelebrationCardBanner from "@/components/CelebrationCardBanner";
  */
 export default function CampaignBanner() {
   if (isCampaign("amor-amistad")) return <CelebrationCardBanner />;
+  if (isCampaign("navidad")) return <SaludoNavidad />;
   return null;
 }

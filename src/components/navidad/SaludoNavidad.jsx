@@ -1,0 +1,33 @@
+import React from "react";
+import { NAVIDAD_CUPS } from "@/components/navidad/cups";
+import "./saludo.css";
+
+/**
+ * Saludo de fin de año de Frostbyte, justo debajo del hero (lo pone
+ * CampaignBanner): se va solo al apagar la campaña de Navidad.
+ *
+ * Es un <aside> y no un <section> a propósito: los fondos de `.nv-body
+ * .fb-section` alternan con :nth-of-type, y una <section> más les correría
+ * el color a todas las que siguen.
+ */
+const VASOS = [NAVIDAD_CUPS["limonada-de-cereza"], NAVIDAD_CUPS["granizado-navidad"], NAVIDAD_CUPS["granizado-de-mandarina"]];
+
+export default function SaludoNavidad() {
+  return (
+    <aside className="nv-saludo" aria-labelledby="nv-saludo-titulo">
+      <div className="nv-saludo__caja">
+        <div>
+          <h2 id="nv-saludo-titulo" className="nv-saludo__titulo">
+            Feliz Navidad <span>y próspero año nuevo <b>2027</b></span>
+          </h2>
+          <p className="nv-saludo__firma">Les desea Frostbyte</p>
+        </div>
+        <div className="nv-saludo__vasos" aria-hidden="true">
+          {VASOS.map((vaso) => (
+            <img key={vaso.key} src={vaso.small} alt="" width="444" height="600" loading="lazy" decoding="async" />
+          ))}
+        </div>
+      </div>
+    </aside>
+  );
+}
