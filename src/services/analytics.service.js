@@ -82,6 +82,19 @@ export const analyticsService = {
   },
 
   /**
+   * Total historico y acumulado mes a mes: pedidos, productos vendidos e
+   * ingresos desde la primera venta registrada.
+   * @param {string} [business] - Slug de negocio; vacio = consolidado
+   * @returns {Promise<Object>} { since, totals, data }
+   */
+  async getTotals(business) {
+    const response = await apiClient.get(`${BASE_URL}/totals/`, {
+      params: buildParams(business),
+    });
+    return response.data;
+  },
+
+  /**
    * Desglose por negocio (Frostbyte vs Frostbyte Food) + consolidado.
    * @param {{year:number, month:number}} [period] - Mes a consultar; vacio = mes actual
    * @returns {Promise<Object>}

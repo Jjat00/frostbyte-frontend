@@ -47,6 +47,7 @@ import { ordersService } from '@/services/orders.service';
 import { useBusinessStore } from '@/stores/useBusinessStore';
 import BusinessContextBadge from '@/components/BusinessContextBadge';
 import BusinessComparison from '@/components/analytics/BusinessComparison';
+import HistoricTotals from '@/components/analytics/HistoricTotals';
 import { themeColorRaw } from '@/lib/themeColors';
 
 // Cyberpunk color palette for charts (paleta data-viz; los 2 primeros son los colores de marca del tema)
@@ -778,6 +779,11 @@ const FinancialDashboard = () => {
           containerClass={chartContainerClass}
         />
       )}
+
+      {/* ══════════════════════════════════════════════════════════
+          Total histórico y acumulado (no depende del mes elegido)
+         ══════════════════════════════════════════════════════════ */}
+      <HistoricTotals business={biz} />
 
       {/* ══════════════════════════════════════════════════════════
           SECTION 2: Operational Patterns
