@@ -1,6 +1,6 @@
 {
   "anio": 2026,
-  "corte": "2026-12-24",
+  "corte": "2026-12-25",
   "productos": {
     "distintos": 158,
     "top": [
@@ -113,10 +113,10 @@
     }
   },
   "musica": {
-    "pedidas": 10342,
-    "distintas": 3939,
-    "artistas": 1493,
-    "minutos": 36455,
+    "pedidas": 10477,
+    "distintas": 3975,
+    "artistas": 1502,
+    "minutos": 36990,
     "primera": {
       "titulo": "En El Muelle de San Blas",
       "artista": "Maná",
@@ -135,8 +135,8 @@
         "titulo": "El Beneficio De La Duda",
         "artista": "Grupo Firme",
         "imagen": "https://i.scdn.co/image/ab67616d0000b2738632e4c5f46220a7ad2ff6bb",
-        "veces": 90,
-        "noches": 68
+        "veces": 91,
+        "noches": 69
       },
       {
         "titulo": "Mal Amor",
@@ -156,8 +156,8 @@
         "titulo": "Todo Lo Fue",
         "artista": "Lenin Ramírez",
         "imagen": "https://i.scdn.co/image/ab67616d0000b27334fc9cf3365e3e9d5f86ffe3",
-        "veces": 67,
-        "noches": 58
+        "veces": 68,
+        "noches": 59
       },
       {
         "titulo": "He Cometido Errores",
@@ -184,19 +184,19 @@
     "topArtistas": [
       {
         "nombre": "Fuerza Regida",
-        "veces": 510
+        "veces": 512
       },
       {
         "nombre": "Luis Alberto Posada",
-        "veces": 382
+        "veces": 385
       },
       {
         "nombre": "Yeison Jimenez",
-        "veces": 362
+        "veces": 366
       },
       {
         "nombre": "Feid",
-        "veces": 207
+        "veces": 209
       },
       {
         "nombre": "Binomio de Oro de América",
@@ -204,20 +204,20 @@
       },
       {
         "nombre": "Blessd",
-        "veces": 178
+        "veces": 180
       },
       {
         "nombre": "Grupo Firme",
-        "veces": 160
+        "veces": 161
       },
       {
         "nombre": "Jhonny Rivera",
-        "veces": 134
+        "veces": 135
       }
     ],
     "artista": {
       "nombre": "Fuerza Regida",
-      "veces": 510,
+      "veces": 512,
       "canciones": 50,
       "favoritas": [
         {
@@ -241,7 +241,7 @@
       {
         "slug": "popular",
         "nombre": "Popular y despecho",
-        "veces": 2295,
+        "veces": 2317,
         "cancion": {
           "titulo": "Mal Amor",
           "artista": "Luis Alberto Posada",
@@ -251,7 +251,7 @@
       {
         "slug": "corridos",
         "nombre": "Corridos",
-        "veces": 1609,
+        "veces": 1624,
         "cancion": {
           "titulo": "caperuza",
           "artista": "Fuerza Regida",
@@ -261,7 +261,7 @@
       {
         "slug": "reggaeton",
         "nombre": "Reggaetón",
-        "veces": 1527,
+        "veces": 1548,
         "cancion": {
           "titulo": "50 MIL PIEX",
           "artista": "Feid",
@@ -271,7 +271,7 @@
       {
         "slug": "vallenato",
         "nombre": "Vallenato",
-        "veces": 1042,
+        "veces": 1050,
         "cancion": {
           "titulo": "Ayer Y Hoy",
           "artista": "La Combinación Vallenata",
@@ -281,7 +281,7 @@
       {
         "slug": "rock",
         "nombre": "Rock y metal",
-        "veces": 729,
+        "veces": 759,
         "cancion": {
           "titulo": "Mujer Amante",
           "artista": "Rata Blanca",
@@ -291,7 +291,7 @@
       {
         "slug": "cumbia",
         "nombre": "Cumbia",
-        "veces": 578,
+        "veces": 586,
         "cancion": {
           "titulo": "Tormentos",
           "artista": "Rodolfo Aicardi",
@@ -301,7 +301,7 @@
       {
         "slug": "salsa",
         "nombre": "Salsa",
-        "veces": 556,
+        "veces": 559,
         "cancion": {
           "titulo": "Asia",
           "artista": "Willie Colón",
@@ -311,7 +311,7 @@
       {
         "slug": "balada",
         "nombre": "Balada",
-        "veces": 540,
+        "veces": 546,
         "cancion": {
           "titulo": "Reminiscencias",
           "artista": "Julio Jaramillo",
@@ -321,7 +321,7 @@
       {
         "slug": "pop",
         "nombre": "Pop",
-        "veces": 468,
+        "veces": 472,
         "cancion": {
           "titulo": "Doma",
           "artista": "Jósean Log",
@@ -331,7 +331,7 @@
       {
         "slug": "rap",
         "nombre": "Rap",
-        "veces": 345,
+        "veces": 347,
         "cancion": {
           "titulo": "Las Muñequitas",
           "artista": "Mr Plata",
@@ -341,7 +341,7 @@
       {
         "slug": "bachata",
         "nombre": "Bachata y merengue",
-        "veces": 206,
+        "veces": 207,
         "cancion": {
           "titulo": "Que Se Mueran",
           "artista": "Romeo Santos",
@@ -379,7 +379,7 @@
         }
       }
     ],
-    "sinGenero": 213,
+    "sinGenero": 228,
     "generoDelMes": [
       {
         "mes": 1,
@@ -449,14 +449,14 @@
       0.35,
       0.31,
       0.41,
-      0.78,
+      0.85,
       0.94,
       1.0
     ],
     "horaPico": 16,
-    "mejorDia": "2026-10-31",
-    "diasAbiertos": 353,
-    "diasDelAnio": 358,
+    "mejorDia": "2026-12-25",
+    "diasAbiertos": 354,
+    "diasDelAnio": 359,
     "mejorNoche": {
       "fecha": "2026-09-18",
       "canciones": 182
