@@ -6,18 +6,18 @@ Aplicación web del local Frostbyte (granizados y cocteles en Cumbal, Nariño), 
 
 | Tecnología | Versión | Descripción |
 |------------|---------|-------------|
-| React | 18.2.0 | Librería UI |
-| Vite | 6.0.0 | Build tool y dev server |
+| React | 18.3.1 | Librería UI |
+| Vite | 6.4.1 | Build tool y dev server |
 | React Router | 7.11.0 | Enrutamiento SPA |
 | Zustand | 5.0.9 | Estado global del cliente |
 | TanStack Query | 5.90.12 | Estado del servidor y caché |
 | Axios | 1.13.2 | Cliente HTTP |
-| Tailwind CSS | 4.0 | Framework CSS |
+| Tailwind CSS | 4.1.18 | Framework CSS |
 | Radix UI | - | Componentes accesibles |
 | Framer Motion + GSAP | 10 / 3.14 | Animaciones (GSAP en heros y landing) |
-| Mapbox (`react-map-gl`) | 3.25 | Mapa de domicilios, zona de cobertura y zona sin pedido mínimo |
+| Mapbox GL + `react-map-gl` | 3.25 / 7.1 | Mapa de domicilios, zona de cobertura y zona sin pedido mínimo |
 | `@react-oauth/google` | 0.13 | Cuenta de cliente con Google |
-| Recharts | - | Gráficos y visualizaciones |
+| Recharts | 3.6.0 | Gráficos y visualizaciones |
 
 ## Arquitectura
 
@@ -36,6 +36,8 @@ src/
 │   ├── reservations/   # Gestión de reservas (staff)
 │   ├── recetarios/     # Recetarios del equipo
 │   ├── sanidad/        # Registros sanitarios y planillas para la visita del IDSN
+│   ├── avisos/         # Turno, llamados de mesa y avisos al celular
+│   ├── wrapped/        # Frostbyte Wrapped, el resumen del año (/wrapped)
 │   ├── music/ · youtube/  # Paneles de música y pantalla TV
 │   ├── game/           # Duelo Frostbyte e Impostor
 │   ├── LandingPage.jsx # Landing comercial (/landing)
@@ -44,7 +46,7 @@ src/
 │   └── api/           # Endpoints centralizados
 ├── stores/            # Stores de Zustand (auth staff, auth cliente, negocio, carrito…)
 ├── hooks/             # Custom hooks de React
-├── config/            # Configuración de entorno
+├── config/            # Entorno e interruptores de campaña y del Wrapped
 └── lib/               # Utilidades (cn() para Tailwind)
 ```
 
@@ -80,6 +82,8 @@ Frostbyte incluye múltiples interfaces de IA en vistas públicas y privadas:
 - Tracking por mesa con piso (`/mesa/:floor/:tableNumber`)
 - **Cuenta de cliente con Google** (`/mi-cuenta`): domicilios y pedidos para recoger con carrito, mapa y seguimiento en vivo (`/domicilios`, `/mis-pedidos`; el checkout avisa cuánto falta para el pedido mínimo a la ubicación marcada, sin bloquear) y reservas de mesa, grupo o Sala VIP (`/reservas`, `/mis-reservas`)
 - Campañas de temporada detrás de un interruptor, `LIVE_CAMPAIGN` en `src/config/campaign.js` (heros, banners y tarjeta de celebración en `/amor-amistad/tarjeta`). Activa a 2026-12: Navidad (`src/components/navidad/`), con hero y fotos navideñas en la carta. `/?campana=halloween` muestra otra solo en esa pestaña
+- **Frostbyte Wrapped** (`/wrapped`): el resumen del año en historias verticales con sonido. El aviso en la carta se prende y se apaga con `WRAPPED_LIVE` en `src/config/wrapped.js`; la página funciona igual con el aviso apagado
+- **Pedir atención**: botón en la carta de la mesa que avisa al equipo en turno. Lo activa el admin desde el estado del local
 - **Solicitudes de música** - el admin elige la fuente (Spotify o YouTube, default YouTube) y los clientes ven la UI correspondiente:
   - **Spotify**: búsqueda, Now Playing con letras sincronizadas, cola en tiempo real
   - **YouTube**: búsqueda de videos, "Reproduciendo ahora" con thumbnail (se actualiza cuando cambia la pantalla del local, incluyendo videos del Mix automático), cola en tiempo real
@@ -91,6 +95,7 @@ Frostbyte incluye múltiples interfaces de IA en vistas públicas y privadas:
 - **Negocios**: un mismo equipo opera varios negocios (Frostbyte bebidas y Frostbyte Food); `/seleccionar-negocio` elige con cuál trabajar
 - **Pedidos**: Gestión del ciclo de vida de pedidos (Pendiente → Preparando → Listo → Entregado), pantalla de cocina, mesas por piso con sus QR, domicilios, deudas con su antigüedad, historial y estadísticas
 - **Estado del local** (`/home`): abrir y cerrar, domicilios en línea y, solo para el admin, la zona de cobertura y el **pedido mínimo a domicilio según la distancia**: el valor mínimo en productos (sin el envío) y la zona cercana sin mínimo, dibujada en el mapa o por radio en metros. Aplica en la app y en Frosty; para recoger no hay mínimo
+- **Atención en mesas** (`/avisos`): empezar y terminar turno, ver los llamados de las mesas, tomarlos con "Voy" y activar los avisos en el celular. En iPhone hay que instalar antes la app en la pantalla de inicio
 - **Reservas** (`/reservas-admin`): panel del staff
 - **Recetarios** (`/recetarios`): guías de preparación paso a paso
 - **Sanidad** (`/sanidad`): lo pendiente de hoy, temperaturas de neveras y congeladores, plan de limpieza, personal y capacitaciones, mantenimientos, recepción de materias primas (también desde las órdenes de compra) y planillas imprimibles para la visita del IDSN
@@ -102,7 +107,7 @@ Frostbyte incluye múltiples interfaces de IA en vistas públicas y privadas:
   - **YouTube**: búsqueda, recomendaciones basadas en historial/trending, cola, controles de TV, indicador de cuota (unidades usadas/restantes del día)
 - **Pantalla TV** (`/youtube-tv`): Vista pública para el televisor del local. Reproduce los videos de la cola en secuencia con YouTube IFrame API. Cuando la cola se vacía, inicia un **Mix automático** basado en la última canción para que siempre haya algo sonando
 - **Pantalla Frostbyte TV** (`/frostbyte-tv`): la carta en diapositivas para las pantallas del local
-- **Analytics** (`/analytics`, admin): finanzas, canales y clientes (`canales`) y horario real de apertura y cierre (`horario`)
+- **Analytics** (`/analytics`, admin): finanzas con total histórico y acumulado, canales y clientes (`canales`) y horario real de apertura y cierre (`horario`)
 
 ### Generador de Imágenes IA (Privado)
 - Generación de imágenes de productos con IA (Gemini / OpenAI)
@@ -153,11 +158,13 @@ El admin elige la fuente activa desde el selector del panel `/musica`. Los clien
 | `/landing` | Público | Landing comercial de la plataforma |
 | `/privacidad` · `/terminos` | Público | Legales |
 | `/amor-amistad/tarjeta` | Público | Tarjeta de celebración de temporada |
+| `/wrapped` | Público | Frostbyte Wrapped, el resumen del año |
 | `/login` | Público | Autenticación del staff |
 | `/seleccionar-negocio` | Protegido | Elegir negocio activo |
 | `/home` | Protegido | Dashboard principal |
 | `/agente-whatsapp` | Admin | Configuración de Frosty |
 | `/chats-whatsapp/:contactId?` | Protegido | Bandeja de chats de WhatsApp (solo lectura) |
+| `/avisos` | Protegido | Turno, llamados de mesa y avisos al celular |
 | `/reservas-admin` | Protegido | Reservas desde la barra |
 | `/recetarios/*` · `/feedback` | Protegido | Recetarios y feedback |
 | `/sanidad/*` | Protegido | Registros sanitarios: hoy, temperaturas, limpieza, personal, capacitaciones, mantenimientos, recepción y planillas (configurar, solo admin) |
@@ -199,7 +206,25 @@ Copiar `.env.example` a `.env` y configurar las variables:
 cp .env.example .env
 ```
 
-Ver [.env.example](.env.example) para las variables disponibles: `VITE_API_BASE_URL`, `VITE_WS_BASE_URL`, `VITE_GOOGLE_CLIENT_ID` (cuenta de cliente), `VITE_MAPBOX_TOKEN` (mapa de domicilios) y banderas `VITE_ENABLE_*`.
+| Variable | Para qué sirve |
+|----------|----------------|
+| `VITE_API_BASE_URL` | Dirección de la API. Por defecto `http://localhost:8000/api/v1` |
+| `VITE_WS_URL` | Dirección de los WebSocket. Opcional: sin ella se deduce de `VITE_API_BASE_URL` |
+| `VITE_GOOGLE_CLIENT_ID` | Cuenta de cliente con Google. Debe ser el mismo valor que `GOOGLE_CLIENT_ID` en el backend |
+| `VITE_MAPBOX_TOKEN` | Mapa de domicilios (token público `pk.*`). Sin él, el checkout usa solo la geolocalización |
+
+`.env.example` trae además `VITE_WS_BASE_URL` y las banderas `VITE_ENABLE_ANALYTICS`, `VITE_ENABLE_GAMES` y `VITE_ENABLE_AI_GENERATOR`, que el código no lee: ponerlas no cambia nada.
+
+El backend tiene que estar corriendo para que carguen la carta y el panel (ver el README de `frostbyte-backend`).
+
+### Datos del Wrapped
+
+Los números de `/wrapped` son un archivo fijo por año (`src/pages/wrapped/datos-<año>.json`), no se consultan en vivo. Para recalcularlos, con `DATABASE_URL` apuntando a la base (el script solo lee):
+
+```bash
+uv run --no-project --with psycopg2-binary python scripts/wrapped-datos.py 2026
+python scripts/wrapped-muestras.py 2026   # fragmentos de las canciones
+```
 
 ## Despliegue
 
@@ -247,3 +272,5 @@ npm run dev      # Desarrollo en puerto 5173
 npm run build    # Build de producción
 npm run preview  # Preview del build
 ```
+
+No hay scripts de lint ni de pruebas configurados.
