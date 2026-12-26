@@ -1,6 +1,6 @@
 /* Saludo de Navidad y año nuevo: un bloque plano rojo con la letra del hero
-   ("Navidad Display", declarada en liquido.css) y tres vasos con gorro
-   apoyados en el borde de abajo. Móvil primero. */
+   ("Navidad Display", declarada en liquido.css) y tres vasos con gorro,
+   completos: no recortarlos contra el borde. Móvil primero. */
 .nv-saludo {
   overflow: hidden;
   background: #9d0812;
@@ -12,7 +12,7 @@
   gap: 1.75rem;
   max-width: 72rem;
   margin: 0 auto;
-  padding: 3rem 1.25rem 0;
+  padding: 3rem 1.25rem 2.5rem;
 }
 
 .nv-saludo__titulo {
@@ -48,7 +48,6 @@
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  margin-bottom: -2.5rem;
 }
 
 .nv-saludo__vasos img {
@@ -71,11 +70,7 @@
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     align-items: center;
     gap: 2.5rem;
-    padding: 3.5rem 2rem 0;
-  }
-
-  .nv-saludo__caja > :first-child {
-    padding-bottom: 3.5rem;
+    padding: 3rem 2rem;
   }
 
   .nv-saludo__titulo {
@@ -84,9 +79,5 @@
 
   .nv-saludo__firma {
     font-size: 1.2rem;
-  }
-
-  .nv-saludo__vasos {
-    align-self: end;
   }
 }
