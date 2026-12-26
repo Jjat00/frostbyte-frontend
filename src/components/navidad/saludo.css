@@ -1,0 +1,83 @@
+/* Saludo de Navidad y año nuevo: un bloque plano rojo con la letra del hero
+   ("Navidad Display", declarada en liquido.css) y tres vasos con gorro,
+   completos: no recortarlos contra el borde. Móvil primero. */
+.nv-saludo {
+  overflow: hidden;
+  background: #9d0812;
+  color: #fff8ee;
+}
+
+.nv-saludo__caja {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 2.5rem;
+}
+
+.nv-saludo__titulo {
+  margin: 0;
+  font-family: "Navidad Display", var(--font-display);
+  font-size: clamp(3.4rem, 18.5vw, 6rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.nv-saludo__titulo span {
+  display: block;
+  margin-top: 0.3em;
+  font-size: 0.56em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.nv-saludo__titulo b {
+  font-weight: inherit;
+  color: var(--color-secondary);
+}
+
+.nv-saludo__firma {
+  margin: 1.1rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.nv-saludo__vasos {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.nv-saludo__vasos img {
+  width: 36%;
+  max-width: 11rem;
+  height: auto;
+}
+
+/* El del medio, más grande y por delante. */
+.nv-saludo__vasos img:nth-child(2) {
+  position: relative;
+  z-index: 1;
+  width: 44%;
+  max-width: 14rem;
+  margin: 0 -6%;
+}
+
+@media (min-width: 768px) {
+  .nv-saludo__caja {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 2.5rem;
+    padding: 3rem 2rem;
+  }
+
+  .nv-saludo__titulo {
+    font-size: clamp(3.6rem, 7.6vw, 6.4rem);
+  }
+
+  .nv-saludo__firma {
+    font-size: 1.2rem;
+  }
+}
