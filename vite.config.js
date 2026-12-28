@@ -1,12 +1,14 @@
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
+import cartaEstatica from './build/cartaEstatica.js';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     tailwindcss(),
     react(),
+    cartaEstatica({ apiBase: loadEnv(mode, __dirname, 'VITE_').VITE_API_BASE_URL }),
   ],
   server: {
     port: 5173,
@@ -30,4 +32,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

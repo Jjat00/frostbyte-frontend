@@ -76,134 +76,48 @@
       content="Frostbyte - Establecimiento de bebidas heladas en Cumbal"
     />
 
-    <!-- SEO: JSON-LD Schema - Restaurant/LocalBusiness -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Restaurant",
-        "@id": "https://frostbyte.com.co/",
-        "name": "Frostbyte",
-        "description": "Establecimiento de bebidas heladas con temática cyberpunk en Cumbal, Nariño. Granizados, frappés, cocteles, shots, micheladas, cervezas, vinos y el famoso Desguayabator.",
-        "url": "https://frostbyte.com.co/",
-        "image": "https://frostbyte.com.co/logo.png",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://frostbyte.com.co/logo.png"
-        },
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Cra. 8 #18-13",
-          "addressLocality": "Cumbal",
-          "addressRegion": "Nariño",
-          "postalCode": "523560",
-          "addressCountry": "CO"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": 0.9083229,
-          "longitude": -77.7905377
-        },
-        "telephone": "+573164277879",
-        "priceRange": "$$",
-        "openingHoursSpecification": [
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
-            "opens": "14:00",
-            "closes": "22:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Friday", "Saturday"],
-            "opens": "14:00",
-            "closes": "01:00"
-          },
-          {
-            "@type": "OpeningHoursSpecification",
-            "dayOfWeek": "Sunday",
-            "opens": "13:00",
-            "closes": "21:00"
-          }
-        ],
-        "servesCuisine": [
-          "Bebidas Heladas",
-          "Cocteles",
-          "Granizados",
-          "Frappés",
-          "Shots"
-        ],
-        "hasMenu": {
-          "@type": "Menu",
-          "name": "Carta Frostbyte",
-          "hasMenuSection": [
-            {
-              "@type": "MenuSection",
-              "name": "Granizados",
-              "description": "Hielo triturado con sabores frutales intensos"
-            },
-            {
-              "@type": "MenuSection",
-              "name": "Frappés",
-              "description": "Bebidas cremosas heladas de café y frutas"
-            },
-            {
-              "@type": "MenuSection",
-              "name": "Cocteles",
-              "description": "Mojitos, Margaritas, Moscow Mule y Cuates con tequila"
-            },
-            {
-              "@type": "MenuSection",
-              "name": "Shots",
-              "description": "Ginebra, Vodka, Whisky, Tequila, Ron y Aguardiente"
-            },
-            {
-              "@type": "MenuSection",
-              "name": "Micheladas",
-              "description": "Cervezas con mezcla especial"
-            },
-            {
-              "@type": "MenuSection",
-              "name": "Sodas Italianas",
-              "description": "Sodas refrescantes de Fresa y Maracuyá"
-            },
-            {
-              "@type": "MenuSection",
-              "name": "Cervezas",
-              "description": "Poker, Budweiser, Corona y Coronita"
-            },
-            {
-              "@type": "MenuSection",
-              "name": "Vinos",
-              "description": "Gato Negro, Casillero del Diablo, Quinta las Cabras y más, por copa o botella"
-            },
-            {
-              "@type": "MenuSection",
-              "name": "Desguayabator",
-              "description": "Bebida especial para curar la resaca con Electrolit y Bonfiest"
-            }
-          ]
-        },
-        "sameAs": [
-          "https://www.instagram.com/frostbyte.col/",
-          "https://www.tiktok.com/@frostbyte.col"
-        ],
-        "areaServed": {
-          "@type": "City",
-          "name": "Cumbal",
-          "containedInPlace": {
-            "@type": "AdministrativeArea",
-            "name": "Nariño"
-          }
-        },
-        "potentialAction": {
-          "@type": "OrderAction",
-          "target": {
-            "@type": "EntryPoint",
-            "urlTemplate": "https://wa.me/573164277879"
-          }
-        }
-      }
+    <!-- SEO: JSON-LD, preconexión a la API y carta legible sin JavaScript. Los
+         escribe build/cartaEstatica.js con src/config/negocio.js y la API. Los
+         títulos y descripciones de aquí salen de src/config/seo.js. -->
+    <!--jsonld-->
+    <!--preconnect-api-->
+
+    <!-- El contenido estático de #root es el de la portada: en las demás rutas,
+         que comparten este HTML, no debe asomarse mientras carga la app. -->
+    <script>
+      if (location.pathname !== "/") document.documentElement.classList.add("no-estatico");
     </script>
+    <style>
+      .no-estatico .estatico {
+        display: none;
+      }
+      .estatico {
+        max-width: 48rem;
+        margin: 0 auto;
+        padding: 5rem 1.25rem 3rem;
+        line-height: 1.6;
+      }
+      .estatico header {
+        min-height: calc(100vh - 5rem);
+      }
+      .estatico h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .estatico h2,
+      .estatico h3 {
+        margin: 2rem 0 0.5rem;
+        font-weight: 600;
+      }
+      .estatico h2 {
+        font-size: 1.35rem;
+      }
+      .estatico a {
+        text-decoration: underline;
+      }
+    </style>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -218,7 +132,7 @@
   <!-- Temática global alternativa: añadir aquí class="theme-<nombre>"
        (los temas se definen en src/theme.css; sin clase = tema Frostbyte) -->
   <body>
-    <div id="root"></div>
+    <div id="root"><!--carta--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

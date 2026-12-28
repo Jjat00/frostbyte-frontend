@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Play, ArrowLeft, Gamepad2, Users, Zap, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { usePageMeta } from '@/hooks/usePageMeta';
 
 const GAME_ICONS = {
   'duelo-frostbyte': Zap,
@@ -11,6 +12,7 @@ const GAME_ICONS = {
 
 const GamesListPage = () => {
   const navigate = useNavigate();
+  usePageMeta('game');
 
   const games = [
     {

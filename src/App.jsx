@@ -25,9 +25,12 @@ import DomiciliosBanner from "@/components/DomiciliosBanner";
 import DrinkRecommender from "@/components/DrinkRecommender";
 import CustomerTabBar, { tabBarSpacing } from "@/components/CustomerTabBar";
 import { env } from "@/config/env";
+import { usePageMeta } from "@/hooks/usePageMeta";
 import { campaignThemeClass, campaignBodyClass } from "@/config/campaign";
 
 function App() {
+  usePageMeta("home");
+
   useEffect(() => {
     // Registrar visita a la página principal
     fetch(`${env.API_BASE_URL}/pages/register-visit/`, {
