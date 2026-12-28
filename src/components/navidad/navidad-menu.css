@@ -17,6 +17,12 @@
   color: #231a1b;
 }
 
+/* Mientras llegan las categorías ocupa una pantalla: quien baja rápido no ve
+   cómo la carta aparece de golpe y empuja lo que estaba leyendo. */
+.nv-menu--wait {
+  min-height: 100svh;
+}
+
 .nv-menu__inner {
   width: 100%;
   max-width: 72rem;

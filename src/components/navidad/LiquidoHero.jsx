@@ -101,13 +101,14 @@ const LiquidoHero = () => {
   const { data: mocktails, isLoading: mocktailsLoading } = useProductsByCategory("mocktails");
   const { data: salchipapas, isLoading: salchipapasLoading } = useProductsByCategory("salchipapas");
 
-  // Hasta tener todas las categorías no sale ningún vaso: si llegaran de a una,
-  // la lista se reordenaría mientras alguien pasa los sabores.
+  // Hasta tener todas las categorías no se puede pasar de sabor: si llegaran de
+  // a una, la lista se reordenaría mientras alguien los pasa. El primer vaso sí
+  // sale antes: siempre es el primer granizado (ver mixFlavors), así que la foto
+  // grande de la portada no espera a las otras cuatro consultas.
   const loading = granizadosLoading || frappesLoading || micheladasLoading || mocktailsLoading || salchipapasLoading;
 
   // La carta manda: activo, no "próximamente", con versión navideña y precio.
   const flavors = React.useMemo(() => {
-    if (loading) return [];
     const available = (product) => product && product.is_active !== false && !product.is_coming_soon;
     const toFlavor = (cup, product) => ({
       ...cup,
@@ -125,12 +126,14 @@ const LiquidoHero = () => {
     const bySlug = new Map(
       [frappes, micheladas, mocktails, salchipapas].flatMap((data) => data?.results || []).map((product) => [product.slug, product])
     );
+    const priced = (flavor) => flavor.price;
     const best = NAVIDAD_BEST_SELLERS.filter((cup) => available(bySlug.get(cup.slug))).map((cup) => toFlavor(cup, bySlug.get(cup.slug)));
     const iced = (granizados?.results || [])
       .filter((product) => available(product) && NAVIDAD_CUPS[product.slug])
-      .map((product) => toFlavor(NAVIDAD_CUPS[product.slug], product));
-    const priced = (flavor) => flavor.price;
-    return mixFlavors(iced.filter(priced), best.filter(priced));
+      .map((product) => toFlavor(NAVIDAD_CUPS[product.slug], product))
+      .filter(priced);
+    if (loading) return iced.slice(0, 1);
+    return mixFlavors(iced, best.filter(priced));
   }, [loading, granizados, frappes, micheladas, mocktails, salchipapas]);
 
   const [index, setIndex] = React.useState(0);
@@ -233,9 +236,6 @@ const LiquidoHero = () => {
       gsap.fromTo(word.children, { yPercent: 70, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, stagger: 0.035, ease: "power3.out", overwrite: true });
     }
 
-    const next = flavors[(index + 1) % count];
-    if (next) preloadCup(next).catch(() => {});
-
     const stage = cupStage.current;
     const cup = cupRef.current;
     if (!stage || !cup || shown.current === flavor.key) return undefined;
@@ -257,9 +257,14 @@ const LiquidoHero = () => {
     return () => {
       alive = false;
     };
-    // `flavors`/`index` se leen solo para precargar el siguiente.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flavorKey]);
+
+  // El siguiente vaso se precarga; aparte, porque la lista completa llega
+  // después que el primer sabor.
+  React.useEffect(() => {
+    if (count > 1) preloadCup(flavors[(index + 1) % count]).catch(() => {});
+  }, [flavors, index, count]);
 
   // ── Detener todo fuera de pantalla y con la pestaña oculta.
   React.useEffect(() => {
@@ -301,7 +306,15 @@ const LiquidoHero = () => {
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(stage);
-    document.fonts?.ready.then(fit).catch(() => {});
+    // Es decorativa: mientras baja su fuente no se ve, en vez de salir con la
+    // de respaldo y cambiar de tamaño. `ready` se cumple aunque la fuente falle.
+    if (document.fonts?.status === "loading") word.style.visibility = "hidden";
+    document.fonts?.ready
+      .then(fit)
+      .catch(() => {})
+      .then(() => {
+        word.style.visibility = "";
+      });
     return () => ro.disconnect();
   }, [flavor?.word]);
 
@@ -361,7 +374,9 @@ const LiquidoHero = () => {
 
             <div ref={stageRef} className="nv-liq__stage">
               <p className="nv-liq__word" aria-hidden="true">
-                <span ref={wordRef}>
+                {/* Con key: cada palabra es un nodo nuevo. Reutilizarlo contaba
+                    como un salto de diseño en cada cambio de sabor. */}
+                <span key={word} ref={wordRef}>
                   {[...word].map((letter, i) => (
                     <i key={`${word}-${i}`}>{letter === " " ? "\u00A0" : letter}</i>
                   ))}
@@ -393,6 +408,9 @@ const LiquidoHero = () => {
             </div>
 
             <div className="hero-reveal nv-liq__info">
+              {/* Mientras llega la carta guarda su sitio: sin él, al aparecer
+                  empujaba hacia abajo todo lo que sigue. */}
+              {!flavor && loading && <div className="nv-liq__flavor nv-liq__flavor--wait" aria-hidden="true" />}
               {flavor && (
                 <div className="nv-liq__flavor">
                   <p className="nv-liq__now" aria-live="polite">

@@ -246,12 +246,21 @@
   text-align: center;
 }
 
+/* Hueco de la carta que aún no llega: lo que mide el bloque ya lleno. */
+.nv-liq__flavor--wait {
+  min-height: 5.45rem;
+}
+
 .nv-liq__now {
   margin: 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: center;
+  /* Alto fijo de dos renglones: el sabor cambia solo cada 6 segundos, y cuando
+     el precio no cabía junto al nombre toda la página bajaba un renglón. */
+  align-content: center;
+  min-height: 3.2rem;
   gap: 0.25rem 0.7rem;
 }
 
@@ -377,6 +386,11 @@
 
   .nv-liq__now {
     justify-content: flex-start;
+    min-height: 3.95rem;
+  }
+
+  .nv-liq__flavor--wait {
+    min-height: 6.2rem;
   }
 
   .nv-liq__name {

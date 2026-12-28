@@ -146,7 +146,9 @@ function ProductCard({ product, index, onOpen }) {
   );
 }
 
-function CategorySection({ category, onOpen, register, onEmpty }) {
+// Con memo: al bajar cambia la pastilla activa y al tocar un producto se abre
+// su ficha; ninguna de las dos cosas debe repintar las tarjetas de toda la carta.
+const CategorySection = React.memo(function CategorySection({ category, onOpen, register, onEmpty }) {
   const { data, isLoading } = useProductsByCategory(category.slug);
   const products = (data?.results || []).filter(
     (product) => product.is_active !== false && activeVariants(product).length
@@ -206,7 +208,7 @@ function CategorySection({ category, onOpen, register, onEmpty }) {
       )}
     </section>
   );
-}
+});
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -347,7 +349,7 @@ export default function NavidadMenu() {
 
   if (isLoading) {
     return (
-      <section id="carta" className="nv-menu" aria-busy="true">
+      <section id="carta" className="nv-menu nv-menu--wait" aria-busy="true">
         <div className="nv-menu__inner">
           <p className="nv-menu__eyebrow">Bebidas y comida</p>
           <h2 className="nv-menu__title">La carta</h2>
