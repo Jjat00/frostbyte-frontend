@@ -4,6 +4,7 @@ import { Clock, LogIn, MapPin, MessageCircle } from "lucide-react";
 import SocialLink, { SOCIAL_ICON } from "@/components/SocialLink";
 import { SOCIAL_SOURCE } from "@/lib/social";
 import { isCampaign } from "@/config/campaign";
+import { NEGOCIO, OPENING_HOURS } from "@/config/negocio";
 
 /**
  * Pie de la carta pública.
@@ -27,14 +28,6 @@ const quickLinks = [
   { label: "Por qué Frostbyte", href: "#features" },
   // En Navidad la navegación rápida (#menu) no se pinta: va dentro de la carta.
 ].filter((link) => !(link.href === "#menu" && isCampaign("navidad")));
-
-// Si cambia, actualizar también el JSON-LD de index.html, public/llms.txt y la
-// ficha de Google Maps.
-const openingHours = [
-  { days: "Lunes a jueves", hours: "2:00 p. m. a 10:00 p. m." },
-  { days: "Viernes y sábado", hours: "2:00 p. m. a 1:00 a. m." },
-  { days: "Domingo", hours: "1:00 p. m. a 9:00 p. m." },
-];
 
 const Footer = () => {
   return (
@@ -118,7 +111,7 @@ const Footer = () => {
               <MapPin className="mt-0.5 flex-shrink-0 text-light/45" size={15} />
               <div>
                 <p className="text-[0.78rem] leading-relaxed text-light/50">
-                  <span itemProp="streetAddress">Cra. 8 #18-13</span>
+                  <span itemProp="streetAddress">{NEGOCIO.streetAddress}</span>
                   <br />
                   <span itemProp="addressLocality">Cumbal</span>,{" "}
                   <span itemProp="addressRegion">Nariño</span>
@@ -140,7 +133,7 @@ const Footer = () => {
             <div className="flex items-start gap-2.5">
               <Clock className="mt-0.5 flex-shrink-0 text-light/45" size={15} />
               <dl className="space-y-2 text-[0.78rem] leading-relaxed">
-                {openingHours.map(({ days, hours }) => (
+                {OPENING_HOURS.map(({ days, hours }) => (
                   <div key={days}>
                     <dt className="text-light/70">{days}</dt>
                     <dd className="m-0 text-light/50">{hours}</dd>
