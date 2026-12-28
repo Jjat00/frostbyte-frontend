@@ -450,6 +450,8 @@ const SolicitarCancion = ({ floor: floorProp, active = true }) => {
                   {searchQuery && (
                     <button
                       onClick={() => { setSearchQuery(''); setDebouncedQuery(''); setShowResults(false); inputRef.current?.focus(); }}
+                      type="button"
+                      aria-label="Borrar búsqueda"
                       className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-white/30 hover:text-light rounded-full"
                     >
                       <X className="w-5 h-5" />

@@ -18,11 +18,13 @@ const StarRating = ({ rating, setRating, disabled }) => {
   const [hoverRating, setHoverRating] = useState(0);
 
   return (
-    <div className="flex items-center gap-1">
+    <div className="flex items-center gap-1" role="group" aria-label="Calificación">
       {[1, 2, 3, 4, 5].map((star) => (
         <button
           key={star}
           type="button"
+          aria-label={star === 1 ? '1 estrella' : `${star} estrellas`}
+          aria-pressed={rating === star}
           disabled={disabled}
           onClick={() => setRating(rating === star ? 0 : star)}
           onMouseEnter={() => setHoverRating(star)}
@@ -30,6 +32,7 @@ const StarRating = ({ rating, setRating, disabled }) => {
           className="p-1 transition-transform hover:scale-110 disabled:cursor-not-allowed"
         >
           <Star
+            aria-hidden="true"
             className={`w-8 h-8 transition-colors ${
               star <= (hoverRating || rating)
                 ? 'fill-yellow-400 text-yellow-400'
