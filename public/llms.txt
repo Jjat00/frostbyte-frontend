@@ -1,48 +1,30 @@
-# Frostbyte - Cold Beverages Shop
+# Frostbyte
 
-Frostbyte is a cold beverages shop (establecimiento de bebidas frías, granizadería) in Cumbal, Nariño, Colombia, specializing in frozen drinks, cocktails, and refreshing beverages. The establishment offers:
-- **Granizados** - Shaved ice drinks with various flavors
-- **Cocteles** - Cocktails
-- **Shots** - Shot drinks
-- **Frappes** - Blended frozen beverages
-- **Sodas Italianas** - Italian sodas with syrups
-- And more refreshing drinks
+> Establecimiento de bebidas heladas y comida en Cumbal, Nariño, Colombia. Granizados, frappés, luladas, sodas italianas, micheladas, cervezas, cócteles, shots, vinos y salchipapas.
 
-## Public Digital Menu
+Los productos, tamaños y precios vigentes están en la carta del sitio, que se actualiza desde el panel del local. Este archivo no los repite para no quedar desactualizado.
 
-The website features a public digital menu accessible at the root URL (`/`) where customers can browse all available products organized by category.
+## Carta y sitio
 
-### Menu Categories
+- [Carta de Frostbyte](https://frostbyte.com.co/): todos los productos activos por categoría, con descripción; los precios aparecen al cargar la página
+- [Frostbyte Play](https://frostbyte.com.co/game): Duelo Frostbyte e Impostor Frostbyte, juegos para jugar con amigos
 
-The digital menu displays products in the following categories:
-- Granizados (shaved ice drinks)
-- Frappes (blended frozen beverages)
-- Cocteles (cocktails)
-- Shots
-- Sodas Italianas (Italian sodas)
-- And additional categories as configured by the establishment
+## Ubicación y contacto
 
-### Features
+- [Google Maps](https://maps.google.com/maps?cid=6516754935463884621): Cra. 8 #18-13, Cumbal, Nariño, Colombia
+- [WhatsApp](https://wa.me/573164277879): 316 427 7879 (+57)
+- [Instagram](https://www.instagram.com/frostbyte.col/): @frostbyte.col
+- [TikTok](https://www.tiktok.com/@frostbyte.col): @frostbyte.col
 
-- **Product Display**: Each product shows name, description, price, and image
-- **Category Navigation**: Quick navigation to jump between categories
-- **Table Tracking**: Customers can view their table-specific orders at `/mesa/:tableNumber`
-- **Music Requests**: Customers can request songs to be played
-- **Customer Feedback**: Customers can submit feedback about their experience
+## Horario
 
-## Contact & Location
+Hora de Colombia (UTC-5):
 
-- **Address**: Cra. 8 #18-13, Cumbal, Nariño, Colombia
-- **Phone / WhatsApp**: +57 316 4277879 (https://wa.me/573164277879)
-- **Website**: https://frostbyte.com.co/
-- **Google Maps**: https://maps.google.com/maps?cid=6516754935463884621
-- **Instagram**: https://www.instagram.com/frostbyte.col/
-- **TikTok**: https://www.tiktok.com/@frostbyte.col
+- Lunes a jueves: 2:00 p. m. a 10:00 p. m.
+- Viernes y sábado: 2:00 p. m. a 1:00 a. m.
+- Domingo: 1:00 p. m. a 9:00 p. m.
 
-## Opening Hours (Horario)
+## Legal
 
-Local time in Colombia (UTC-5):
-
-- **Monday to Thursday** (lunes a jueves): 2:00 PM - 10:00 PM
-- **Friday and Saturday** (viernes y sábado): 2:00 PM - 1:00 AM (next day)
-- **Sunday** (domingo): 1:00 PM - 9:00 PM
+- [Política de privacidad](https://frostbyte.com.co/privacidad)
+- [Términos de servicio](https://frostbyte.com.co/terminos)
