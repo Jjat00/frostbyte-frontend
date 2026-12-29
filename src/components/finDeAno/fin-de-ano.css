@@ -1,0 +1,141 @@
+/* Fin de año: la carta de noche. Reutiliza la portada y la carta de Navidad
+   (.nv-*) y aquí solo cambia lo que las distingue. Todo cuelga de
+   .theme-fin-de-ano o de clases fa-*, así que apagada no pinta nada. */
+
+/* ── Portada ───────────────────────────────────────────────────────── */
+.fa-cielo {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  width: 100%;
+  height: 100svh;
+  max-height: 100%;
+  pointer-events: none;
+}
+
+.fa-toca {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--nv-ink) 90%, transparent);
+  pointer-events: none;
+}
+
+.theme-fin-de-ano .nv-liq__stage {
+  cursor: pointer;
+}
+
+/* ── La carta ──────────────────────────────────────────────────────── */
+.theme-fin-de-ano .nv-menu {
+  --nv-cream: #0b0c18;
+  --nv-red: #ffd679;
+  --nv-pine: #fff6e4;
+  --nv-price: #ffd679;
+  color: #fff6e4;
+}
+
+.theme-fin-de-ano .nv-menu__eyebrow {
+  font-size: 0.9rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.theme-fin-de-ano .nv-menu :is(.nv-cat__title, .nv-card__name) {
+  color: #fff6e4;
+}
+
+.theme-fin-de-ano .nv-menu :is(.nv-menu__lead, .nv-cat__count, .nv-cat__desc, .nv-card__price small) {
+  color: rgba(255, 246, 228, 0.72);
+}
+
+.theme-fin-de-ano .nv-card {
+  background: #181a2c;
+}
+
+.theme-fin-de-ano .nv-card--skeleton :is(.nv-card__img, .nv-card__body span) {
+  background: rgba(255, 246, 228, 0.1);
+}
+
+.theme-fin-de-ano .nv-cat__head {
+  border-color: rgba(255, 246, 228, 0.35);
+}
+
+.theme-fin-de-ano .nv-bar {
+  border-color: rgba(255, 246, 228, 0.12);
+}
+
+.theme-fin-de-ano .nv-bar a {
+  color: #fff6e4;
+  border-color: rgba(255, 246, 228, 0.25);
+}
+
+.theme-fin-de-ano .nv-bar a:hover {
+  border-color: rgba(255, 246, 228, 0.55);
+}
+
+.theme-fin-de-ano .nv-bar a[aria-current="true"] {
+  color: #0b0c18;
+}
+
+.theme-fin-de-ano .nv-bar__sep {
+  background: rgba(255, 246, 228, 0.22);
+}
+
+.theme-fin-de-ano .nv-bar a.nv-bar__song,
+.theme-fin-de-ano .nv-bar a.nv-bar__song:hover {
+  background: #27305f;
+  border-color: #27305f;
+}
+
+.theme-fin-de-ano .nv-bar a.nv-bar__more {
+  color: rgba(255, 246, 228, 0.78);
+}
+
+.theme-fin-de-ano .nv-extras__group {
+  background: #181a2c;
+}
+
+/* Recortes sin fondo: enteros, con aire, sobre el color del producto. */
+.nv-card__img--corte img {
+  object-fit: contain;
+  padding: 5% 4% 3%;
+}
+
+/* La ficha vive en <body>, fuera del tema: lleva su propia clase. */
+.nv-sheet--noche {
+  --nv-red: #ffd679;
+}
+
+.nv-sheet--noche .nv-sheet__panel {
+  background: #14162a;
+  color: #fff6e4;
+}
+
+.nv-sheet--noche .nv-sheet__desc {
+  color: rgba(255, 246, 228, 0.78);
+}
+
+.nv-sheet--noche .nv-sheet__prices li {
+  background: rgba(255, 246, 228, 0.08);
+}
+
+/* ── El resto de la página: azul noche, sin pino ni vino ───────────── */
+.theme-fin-de-ano .nv-body .fb-section {
+  background-color: #0b0c18;
+}
+
+.theme-fin-de-ano .nv-body .fb-section:nth-of-type(3n + 1) {
+  background-color: #11152b;
+}
+
+.theme-fin-de-ano .nv-body .fb-section:nth-of-type(3n + 2) {
+  background-color: #1b2450;
+}
+
+.theme-fin-de-ano .nv-saludo {
+  background: #1b2450;
+}

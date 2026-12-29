@@ -27,6 +27,8 @@ gsap.registerPlugin(useGSAP);
  * En el centro, el granizado con gorro y bufanda, con volumen (foto +
  * profundidad), y detrás su nombre gigante, que entra letra por letra.
  *
+ * Fin de año usa esta misma portada con otra `season`.
+ *
  * Lo que sale es lo de la carta: los granizados activos que tienen versión
  * navideña en `cups.js`, repartidos entre los más vendidos de frappés,
  * micheladas y cócteles y tres salchipapas (`NAVIDAD_BEST_SELLERS`). Cada uno
@@ -43,8 +45,20 @@ gsap.registerPlugin(useGSAP);
  */
 
 const SECONDS = 6;
-// Mientras llega la carta: rojo de Navidad, sin vaso.
-const WAITING_PALETTE = ["#5a0a12", "#9d0812", "#e3122b"];
+
+/**
+ * Lo que cambia entre temporadas. Fin de año (finDeAno/FinDeAnoHero.jsx) trae
+ * el suyo, con el fondo de noche y pólvora detrás del vaso.
+ */
+const NAVIDAD = {
+  cups: NAVIDAD_CUPS,
+  bestSellers: NAVIDAD_BEST_SELLERS,
+  waitingPalette: ["#5a0a12", "#9d0812", "#e3122b"],
+  waitingWord: "Navidad",
+  loc: "Feliz Navidad · Cumbal, Nariño",
+  // Tonos del fondo a partir de los del producto.
+  background: (liquid) => liquid,
+};
 
 const formatPrice = (value) => `$${Math.round(Number(value)).toLocaleString("es-CO")}`;
 
@@ -77,9 +91,11 @@ const TOUCH = isTouch();
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const LiquidoHero = () => {
+const LiquidoHero = ({ season = NAVIDAD }) => {
   const rootRef = React.useRef(null);
   const canvasRef = React.useRef(null);
+  const skyRef = React.useRef(null);
+  const sky = React.useRef(null);
   const stageRef = React.useRef(null);
   const cupRef = React.useRef(null);
   const tiltRef = React.useRef(null);
@@ -127,14 +143,14 @@ const LiquidoHero = () => {
       [frappes, micheladas, mocktails, salchipapas].flatMap((data) => data?.results || []).map((product) => [product.slug, product])
     );
     const priced = (flavor) => flavor.price;
-    const best = NAVIDAD_BEST_SELLERS.filter((cup) => available(bySlug.get(cup.slug))).map((cup) => toFlavor(cup, bySlug.get(cup.slug)));
+    const best = season.bestSellers.filter((cup) => available(bySlug.get(cup.slug))).map((cup) => toFlavor(cup, bySlug.get(cup.slug)));
     const iced = (granizados?.results || [])
-      .filter((product) => available(product) && NAVIDAD_CUPS[product.slug])
-      .map((product) => toFlavor(NAVIDAD_CUPS[product.slug], product))
+      .filter((product) => available(product) && season.cups[product.slug])
+      .map((product) => toFlavor(season.cups[product.slug], product))
       .filter(priced);
     if (loading) return iced.slice(0, 1);
     return mixFlavors(iced, best.filter(priced));
-  }, [loading, granizados, frappes, micheladas, mocktails, salchipapas]);
+  }, [loading, granizados, frappes, micheladas, mocktails, salchipapas, season]);
 
   const [index, setIndex] = React.useState(0);
   const [dir, setDir] = React.useState(1);
@@ -157,7 +173,7 @@ const LiquidoHero = () => {
     const instance = mountLiquid({
       canvas: canvasRef.current,
       area: rootRef.current,
-      palette: WAITING_PALETTE,
+      palette: season.waitingPalette,
       // Gama baja: un solo fotograma, a un tercio de resolución.
       still: reducedMotion() || LOW_END,
       scale: LOW_END ? 0.33 : TOUCH ? 0.4 : 0.5,
@@ -169,7 +185,25 @@ const LiquidoHero = () => {
       instance?.destroy();
       liquid.current = null;
     };
-  }, []);
+  }, [season]);
+
+  // ── Pólvora, si la temporada la trae. Con movimiento reducido, no.
+  React.useEffect(() => {
+    if (!season.mountFireworks || reducedMotion()) return undefined;
+    const instance = season.mountFireworks({
+      canvas: skyRef.current,
+      area: rootRef.current,
+      stage: stageRef.current,
+      colors: season.waitingPalette,
+      light: LOW_END,
+    });
+    instance?.setPaused(halted.current);
+    sky.current = instance;
+    return () => {
+      instance?.destroy();
+      sky.current = null;
+    };
+  }, [season]);
 
   // ── Vaso con volumen: se monta cuando la carta trae el primer sabor.
   const hasCup = count > 0;
@@ -228,7 +262,8 @@ const LiquidoHero = () => {
   // ── Cambio de sabor: color del fondo, vaso y palabra.
   React.useEffect(() => {
     if (!flavor) return undefined;
-    liquid.current?.setPalette(flavor.liquid);
+    liquid.current?.setPalette(season.background(flavor.liquid));
+    sky.current?.celebrate(flavor.liquid);
 
     const word = wordRef.current;
     const animate = !reducedMotion();
@@ -274,6 +309,7 @@ const LiquidoHero = () => {
       const halt = !visible || document.hidden;
       halted.current = halt;
       liquid.current?.setPaused(halt);
+      sky.current?.setPaused(halt);
       cupStage.current?.setPaused(halt);
       if (halt) timer.current?.pause();
       else timer.current?.resume();
@@ -336,16 +372,17 @@ const LiquidoHero = () => {
     { scope: rootRef }
   );
 
-  // Deslizar el vaso con el dedo.
+  // Deslizar el vaso con el dedo; un toque quieto lanza pólvora.
   const swipe = React.useRef(null);
   const onPointerDown = (event) => {
-    swipe.current = event.clientX;
+    swipe.current = event.target.closest("button") ? null : event.clientX;
   };
   const onPointerUp = (event) => {
     if (swipe.current === null) return;
     const dx = event.clientX - swipe.current;
     swipe.current = null;
     if (Math.abs(dx) > 44) go(dx < 0 ? 1 : -1);
+    else sky.current?.launchAt(event.clientX, event.clientY);
   };
 
   // La <img> del vaso solo la cambia cupStage.swap() cuando la foto nueva
@@ -355,11 +392,12 @@ const LiquidoHero = () => {
   if (!flavor) firstSrc.current = null;
   else if (!firstSrc.current) firstSrc.current = flavor.src;
 
-  const word = flavor?.word ?? "Navidad";
+  const word = flavor?.word ?? season.waitingWord;
 
   return (
-    <section ref={rootRef} className="nv-liq" style={flavor ? { "--nv-flavor": flavor.liquid[1] } : undefined}>
+    <section ref={rootRef} className="nv-liq" style={flavor ? { "--nv-flavor": season.background(flavor.liquid)[1] } : undefined}>
       <canvas ref={canvasRef} className="nv-liq__canvas" aria-hidden="true" />
+      {season.mountFireworks && <canvas ref={skyRef} className="fa-cielo" aria-hidden="true" />}
       <div className="nv-liq__veil" aria-hidden="true" />
 
       <div className="nv-liq__content container relative z-10 mx-auto px-5 md:px-8">
@@ -367,12 +405,19 @@ const LiquidoHero = () => {
           <div className={`nv-liq__top${WRAPPED_ON ? " nv-liq__top--aviso" : ""}`}>
             <div className="hero-reveal nv-liq__head">
               <h1 className="nv-liq__brand">FROSTBYTE</h1>
-              <p className="nv-liq__loc">Feliz Navidad · Cumbal, Nariño</p>
+              <p className="nv-liq__loc">{season.loc}</p>
             </div>
 
             <WrappedPildora className="nv-liq__aviso hero-reveal" />
 
-            <div ref={stageRef} className="nv-liq__stage">
+            <div
+              ref={stageRef}
+              className="nv-liq__stage"
+              onPointerDown={onPointerDown}
+              onPointerUp={onPointerUp}
+              onPointerCancel={() => { swipe.current = null; }}
+            >
+              {season.hint && <p className="fa-toca hidden motion-safe:block">{season.hint}</p>}
               <p className="nv-liq__word" aria-hidden="true">
                 {/* Con key: cada palabra es un nodo nuevo. Reutilizarlo contaba
                     como un salto de diseño en cada cambio de sabor. */}
@@ -388,13 +433,7 @@ const LiquidoHero = () => {
                   <button type="button" className="nv-liq__nav" onClick={() => go(-1)} aria-label="Sabor anterior" disabled={count < 2}>
                     <Chevron />
                   </button>
-                  <div
-                    ref={cupRef}
-                    className="nv-liq__cup"
-                    onPointerDown={onPointerDown}
-                    onPointerUp={onPointerUp}
-                    onPointerCancel={() => { swipe.current = null; }}
-                  >
+                  <div ref={cupRef} className="nv-liq__cup">
                     <div ref={shadowRef} className="nv-liq__shadow" />
                     <div ref={tiltRef} className="nv-liq__tilt">
                       <img ref={imgRef} src={firstSrc.current} alt="" draggable="false" decoding="async" />
