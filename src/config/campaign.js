@@ -23,7 +23,7 @@
    ═══════════════════════════════════════════════════════════════════ */
 
 /** Campaña encendida para todo el mundo, o null para el look habitual. */
-const LIVE_CAMPAIGN = "navidad";
+const LIVE_CAMPAIGN = "fin-de-ano";
 
 /**
  * Campañas terminadas pero apagadas que se pueden ver antes de encenderlas:
