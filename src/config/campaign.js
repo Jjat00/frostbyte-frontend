@@ -27,11 +27,11 @@ const LIVE_CAMPAIGN = "navidad";
 
 /**
  * Campañas terminadas pero apagadas que se pueden ver antes de encenderlas:
- * `/?campana=halloween` o `/?campana=navidad` (también en `/mesa/2/1?...`). Solo cambia la
+ * `/?campana=halloween`, `navidad` o `fin-de-ano` (también en `/mesa/2/1?...`). Solo cambia la
  * pestaña de quien abre el enlace y se recuerda en sessionStorage mientras
  * esa pestaña siga abierta; `?campana=ninguna` la quita.
  */
-const PREVIEWABLE = ["halloween", "navidad"];
+const PREVIEWABLE = ["halloween", "navidad", "fin-de-ano"];
 const PREVIEW_KEY = "frostbyte_campaign_preview";
 
 function previewCampaign() {
@@ -52,6 +52,12 @@ export const ACTIVE_CAMPAIGN = previewCampaign() ?? LIVE_CAMPAIGN;
 /** true si `name` es la campaña que está corriendo ahora mismo. */
 export const isCampaign = (name) => ACTIVE_CAMPAIGN === name;
 
+/**
+ * Navidad y fin de año pintan la carta con fotos (NavidadMenu) en lugar de la
+ * lista de precios y las secciones de detalle, que con ellas no se muestran.
+ */
+export const photoMenuOn = isCampaign("navidad") || isCampaign("fin-de-ano");
+
 /** Hay alguna campaña encendida. */
 export const campaignOn = ACTIVE_CAMPAIGN !== null;
 
@@ -69,6 +75,7 @@ const BODY_CLASS = {
   "amor-amistad": "aa-menu-body",
   halloween: "hw-menu-body",
   navidad: "nv-body",
+  "fin-de-ano": "nv-body",
 };
 
 export const campaignBodyClass = BODY_CLASS[ACTIVE_CAMPAIGN] ?? "";

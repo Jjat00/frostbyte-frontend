@@ -15,7 +15,7 @@ import { useActiveCategories, useProductsByCategory } from "@/hooks";
 import { getCategoryStyles } from "@/lib/productStyles";
 import SalchipapasPromoBanner from "@/components/SalchipapasPromoBanner";
 import SectionHeading from "@/components/SectionHeading";
-import { campaignOn, isCampaign } from "@/config/campaign";
+import { campaignOn, photoMenuOn } from "@/config/campaign";
 import { activeVariants, wineServing } from "@/lib/variants";
 
 const formatPrice = (price) => {
@@ -274,7 +274,7 @@ const CartaList = () => {
   // Con la carta de Navidad encendida, esta sección vive dentro de
   // NavidadMenu. La campaña no cambia durante la visita, así que el orden de
   // los hooks es estable.
-  if (isCampaign("navidad")) return null;
+  if (photoMenuOn) return null;
   const location = useLocation();
   const isTableRoute = location.pathname.startsWith("/mesa/");
 

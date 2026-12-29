@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Clock, LogIn, MapPin, MessageCircle } from "lucide-react";
 import SocialLink, { SOCIAL_ICON } from "@/components/SocialLink";
 import { SOCIAL_SOURCE } from "@/lib/social";
-import { isCampaign } from "@/config/campaign";
+import { photoMenuOn } from "@/config/campaign";
 import { NEGOCIO, OPENING_HOURS } from "@/config/negocio";
 
 /**
@@ -27,7 +27,7 @@ const quickLinks = [
   { label: "Explorar por sección", href: "#menu" },
   { label: "Por qué Frostbyte", href: "#features" },
   // En Navidad la navegación rápida (#menu) no se pinta: va dentro de la carta.
-].filter((link) => !(link.href === "#menu" && isCampaign("navidad")));
+].filter((link) => !(link.href === "#menu" && photoMenuOn));
 
 const Footer = () => {
   return (

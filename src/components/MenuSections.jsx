@@ -14,7 +14,7 @@ import Cuates from "./Cuates";
 import Luladas from "./Luladas";
 import PromoTicker from "./PromoTicker";
 import NavidadMenu from "./navidad/NavidadMenu";
-import { isCampaign } from "@/config/campaign";
+import { photoMenuOn } from "@/config/campaign";
 
 /**
  * Mapa de slug de categoría a componente de sección
@@ -43,7 +43,7 @@ const SECTION_COMPONENTS = {
  */
 const MenuSections = (props) =>
   // En Navidad la carta entera (lista, fotos, agua, desguayabator) es una sola.
-  isCampaign("navidad") ? <NavidadMenu /> : <ClassicMenuSections {...props} />;
+  photoMenuOn ? <NavidadMenu /> : <ClassicMenuSections {...props} />;
 
 const ClassicMenuSections = () => {
   const { data: categoriesData, isLoading } = useActiveCategories();

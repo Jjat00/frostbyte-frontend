@@ -1,7 +1,7 @@
 import React from "react";
 import { Droplets } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
-import { isCampaign } from "@/config/campaign";
+import { photoMenuOn } from "@/config/campaign";
 
 /**
  * Agua embotellada. Una sola tarjeta: el precio es toda la información.
@@ -12,7 +12,7 @@ const WaterSection = () => {
   // Con la carta de Navidad encendida, esta sección vive dentro de
   // NavidadMenu. La campaña no cambia durante la visita, así que el orden de
   // los hooks es estable.
-  if (isCampaign("navidad")) return null;
+  if (photoMenuOn) return null;
   return (
     <section
       id="agua"

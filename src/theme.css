@@ -176,7 +176,8 @@
    lee sobre oscuro y oro de acompañamiento. El hero "Líquido" pinta su
    propio fondo con el color del sabor (components/navidad/liquido.css);
    aquí solo va lo que toma el resto de la carta. */
-.theme-navidad {
+.theme-navidad,
+.theme-fin-de-ano {
   --color-dark: #0c0a0b;
   --color-dark-secondary: #171213;
   --color-light: #fbf4ec;
@@ -195,5 +196,12 @@
   --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-family: var(--font-body);
+}
+
+/* Fin de año: lo mismo, de noche (components/finDeAno/fin-de-ano.css). */
+.theme-fin-de-ano {
+  --color-dark: #0b0a10;
+  --color-dark-secondary: #14162a;
+  --color-primary: #ffd679;
 }
 
