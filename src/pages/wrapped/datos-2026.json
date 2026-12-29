@@ -1,6 +1,6 @@
 {
   "anio": 2026,
-  "corte": "2026-12-25",
+  "corte": "2026-12-28",
   "productos": {
     "distintos": 158,
     "top": [
@@ -75,7 +75,7 @@
     "horaPico": [
       {
         "categoria": "granizados",
-        "hora": 15,
+        "hora": 16,
         "slug": "mango-biche",
         "nombre": "Granizado de Mango Biche"
       },
@@ -107,16 +107,16 @@
     "diaPico": {
       "granizados": 7,
       "frappes": 7,
-      "salchipapas": 6,
+      "salchipapas": 7,
       "micheladas": 6,
       "cervezas": 5
     }
   },
   "musica": {
-    "pedidas": 10477,
-    "distintas": 3975,
-    "artistas": 1502,
-    "minutos": 36990,
+    "pedidas": 10725,
+    "distintas": 4038,
+    "artistas": 1524,
+    "minutos": 37935,
     "primera": {
       "titulo": "En El Muelle de San Blas",
       "artista": "Maná",
@@ -128,29 +128,29 @@
         "titulo": "caperuza",
         "artista": "Fuerza Regida",
         "imagen": "https://i.scdn.co/image/ab67616d0000b273a2e90fbdec84b25e46573469",
-        "veces": 121,
-        "noches": 83
+        "veces": 125,
+        "noches": 85
       },
       {
         "titulo": "El Beneficio De La Duda",
         "artista": "Grupo Firme",
         "imagen": "https://i.scdn.co/image/ab67616d0000b2738632e4c5f46220a7ad2ff6bb",
-        "veces": 91,
-        "noches": 69
+        "veces": 92,
+        "noches": 70
       },
       {
         "titulo": "Mal Amor",
         "artista": "Luis Alberto Posada",
         "imagen": "https://i.scdn.co/image/ab67616d0000b2733448dc54ca411409df132c87",
-        "veces": 87,
-        "noches": 67
+        "veces": 88,
+        "noches": 68
       },
       {
         "titulo": "Ayer Y Hoy",
         "artista": "La Combinación Vallenata",
-        "imagen": "https://i.scdn.co/image/ab67616d0000b2738a0bf1086613bb382df5a212",
-        "veces": 74,
-        "noches": 53
+        "imagen": "https://i.scdn.co/image/ab67616d0000b2735ae07ee84f17aa53f2e5f5f7",
+        "veces": 76,
+        "noches": 55
       },
       {
         "titulo": "Todo Lo Fue",
@@ -163,8 +163,8 @@
         "titulo": "He Cometido Errores",
         "artista": "Luis Alberto Posada",
         "imagen": "https://i.scdn.co/image/ab67616d0000b273bbd89f291fb775f0284e1eba",
-        "veces": 66,
-        "noches": 50
+        "veces": 67,
+        "noches": 51
       },
       {
         "titulo": "ANSIEDAD",
@@ -177,47 +177,47 @@
         "titulo": "EXCESOS",
         "artista": "Fuerza Regida",
         "imagen": "https://i.scdn.co/image/ab67616d0000b273ad57982065339f7dc2058efe",
-        "veces": 54,
-        "noches": 48
+        "veces": 55,
+        "noches": 49
       }
     ],
     "topArtistas": [
       {
         "nombre": "Fuerza Regida",
-        "veces": 512
+        "veces": 526
       },
       {
         "nombre": "Luis Alberto Posada",
-        "veces": 385
+        "veces": 389
       },
       {
         "nombre": "Yeison Jimenez",
-        "veces": 366
+        "veces": 369
       },
       {
         "nombre": "Feid",
-        "veces": 209
+        "veces": 216
       },
       {
         "nombre": "Binomio de Oro de América",
-        "veces": 193
+        "veces": 194
       },
       {
         "nombre": "Blessd",
-        "veces": 180
+        "veces": 187
       },
       {
         "nombre": "Grupo Firme",
-        "veces": 161
+        "veces": 162
       },
       {
         "nombre": "Jhonny Rivera",
-        "veces": 135
+        "veces": 139
       }
     ],
     "artista": {
       "nombre": "Fuerza Regida",
-      "veces": 512,
+      "veces": 526,
       "canciones": 50,
       "favoritas": [
         {
@@ -241,7 +241,7 @@
       {
         "slug": "popular",
         "nombre": "Popular y despecho",
-        "veces": 2317,
+        "veces": 2358,
         "cancion": {
           "titulo": "Mal Amor",
           "artista": "Luis Alberto Posada",
@@ -251,7 +251,7 @@
       {
         "slug": "corridos",
         "nombre": "Corridos",
-        "veces": 1624,
+        "veces": 1654,
         "cancion": {
           "titulo": "caperuza",
           "artista": "Fuerza Regida",
@@ -261,7 +261,7 @@
       {
         "slug": "reggaeton",
         "nombre": "Reggaetón",
-        "veces": 1548,
+        "veces": 1613,
         "cancion": {
           "titulo": "50 MIL PIEX",
           "artista": "Feid",
@@ -271,17 +271,17 @@
       {
         "slug": "vallenato",
         "nombre": "Vallenato",
-        "veces": 1050,
+        "veces": 1069,
         "cancion": {
           "titulo": "Ayer Y Hoy",
           "artista": "La Combinación Vallenata",
-          "imagen": "https://i.scdn.co/image/ab67616d0000b2738a0bf1086613bb382df5a212"
+          "imagen": "https://i.scdn.co/image/ab67616d0000b2735ae07ee84f17aa53f2e5f5f7"
         }
       },
       {
         "slug": "rock",
         "nombre": "Rock y metal",
-        "veces": 759,
+        "veces": 784,
         "cancion": {
           "titulo": "Mujer Amante",
           "artista": "Rata Blanca",
@@ -291,7 +291,7 @@
       {
         "slug": "cumbia",
         "nombre": "Cumbia",
-        "veces": 586,
+        "veces": 610,
         "cancion": {
           "titulo": "Tormentos",
           "artista": "Rodolfo Aicardi",
@@ -301,7 +301,7 @@
       {
         "slug": "salsa",
         "nombre": "Salsa",
-        "veces": 559,
+        "veces": 575,
         "cancion": {
           "titulo": "Asia",
           "artista": "Willie Colón",
@@ -311,7 +311,7 @@
       {
         "slug": "balada",
         "nombre": "Balada",
-        "veces": 546,
+        "veces": 555,
         "cancion": {
           "titulo": "Reminiscencias",
           "artista": "Julio Jaramillo",
@@ -321,17 +321,17 @@
       {
         "slug": "pop",
         "nombre": "Pop",
-        "veces": 472,
+        "veces": 489,
         "cancion": {
-          "titulo": "Doma",
-          "artista": "Jósean Log",
-          "imagen": "https://i.scdn.co/image/ab67616d0000b273a8659bf75fee7dc8c01afc67"
+          "titulo": "Dueles",
+          "artista": "Jesse",
+          "imagen": "https://i.scdn.co/image/ab67616d0000b273d01f410ddd5776121c42bf59"
         }
       },
       {
         "slug": "rap",
         "nombre": "Rap",
-        "veces": 347,
+        "veces": 355,
         "cancion": {
           "titulo": "Las Muñequitas",
           "artista": "Mr Plata",
@@ -341,7 +341,7 @@
       {
         "slug": "bachata",
         "nombre": "Bachata y merengue",
-        "veces": 207,
+        "veces": 215,
         "cancion": {
           "titulo": "Que Se Mueran",
           "artista": "Romeo Santos",
@@ -351,7 +351,7 @@
       {
         "slug": "ranchera",
         "nombre": "Ranchera",
-        "veces": 130,
+        "veces": 134,
         "cancion": {
           "titulo": "Voy A Conquistarte",
           "artista": "Joan Sebastian",
@@ -361,7 +361,7 @@
       {
         "slug": "reggae",
         "nombre": "Reggae",
-        "veces": 58,
+        "veces": 59,
         "cancion": {
           "titulo": "Coincidir",
           "artista": "Macaco",
@@ -371,7 +371,7 @@
       {
         "slug": "electronica",
         "nombre": "Electrónica",
-        "veces": 46,
+        "veces": 49,
         "cancion": {
           "titulo": "The Improv",
           "artista": "DJ Quads",
@@ -379,7 +379,7 @@
         }
       }
     ],
-    "sinGenero": 228,
+    "sinGenero": 206,
     "generoDelMes": [
       {
         "mes": 1,
@@ -446,17 +446,17 @@
   "momentos": {
     "diaSemana": [
       0.33,
-      0.35,
-      0.31,
-      0.41,
-      0.85,
+      0.34,
+      0.3,
+      0.39,
+      0.82,
       0.94,
       1.0
     ],
     "horaPico": 16,
     "mejorDia": "2026-12-25",
-    "diasAbiertos": 354,
-    "diasDelAnio": 359,
+    "diasAbiertos": 357,
+    "diasDelAnio": 362,
     "mejorNoche": {
       "fecha": "2026-09-18",
       "canciones": 182
