@@ -1,5 +1,5 @@
 import React from "react";
-import { isCampaign } from "@/config/campaign";
+import { isCampaign, photoMenuOn } from "@/config/campaign";
 import CelebrationCardBanner from "@/components/CelebrationCardBanner";
 import SaludoNavidad from "@/components/navidad/SaludoNavidad";
 
@@ -9,6 +9,6 @@ import SaludoNavidad from "@/components/navidad/SaludoNavidad";
  */
 export default function CampaignBanner() {
   if (isCampaign("amor-amistad")) return <CelebrationCardBanner />;
-  if (isCampaign("navidad")) return <SaludoNavidad />;
+  if (photoMenuOn) return <SaludoNavidad />;
   return null;
 }

@@ -5,9 +5,12 @@ import { useActiveCategories, useProductsByCategory } from "@/hooks";
 import { activeVariants, wineServing } from "@/lib/variants";
 import { GRANIZADO_EXTRAS } from "@/components/Granizados";
 import { MICHELADA_EXTRAS } from "@/components/Micheladas";
-import { NAVIDAD_MENU_IMAGES } from "@/components/navidad/menuImages";
-import { nvImg } from "@/components/navidad/imageVersion";
+import { menuPhoto } from "@/components/navidad/menuPhoto";
+import { isCampaign } from "@/config/campaign";
 import "./navidad-menu.css";
+import "@/components/finDeAno/fin-de-ano.css";
+
+const FIN_DE_ANO = isCampaign("fin-de-ano");
 
 /**
  * La carta en Navidad: una sola carta con fotos, en lugar de la lista de
@@ -17,8 +20,8 @@ import "./navidad-menu.css";
  * - Una barra de categorías fija arriba: toca y baja a esa categoría; al
  *   bajar, se marca sola la que estás viendo. Al final, lo que no es carta
  *   (pedir canción, opinión, descuentos...).
- * - Cada producto es una tarjeta con su foto navideña sobre fondo plano
- *   (rojo, verde pino o crema), el nombre y el precio. Si tiene tamaños o
+ * - Cada producto es una tarjeta con su foto de temporada sobre fondo plano
+ *   (ver menuPhoto.js), el nombre y el precio. Si tiene tamaños o
  *   presentaciones, dice el precio más bajo y lo avisa con un texto a la vista
  *   ("Ver 3 opciones"): nadie tiene que adivinar que hay que tocarla.
  *   Tocarla abre la ficha con todos los precios y la descripción.
@@ -58,9 +61,6 @@ const MORE = [
   { id: "frostbyte-play", name: "Frostbyte Play", tableOnly: true },
 ];
 
-// Fondos planos de las fotos, por turno: los mismos del hero.
-const TILES = ["#9d0812", "#073d29", "#f3ece4"];
-
 const sectionId = (category) => SECTION_IDS[category.slug] || `cat-${category.slug}`;
 const formatPrice = (value) => `$${Math.round(Number(value)).toLocaleString("es-CO")}`;
 
@@ -92,13 +92,7 @@ const scrollToId = (id) => {
 function ProductCard({ product, index, onOpen }) {
   if (!activeVariants(product).length) return null;
   const variants = pricedVariants(product);
-  const christmas = NAVIDAD_MENU_IMAGES.has(product.slug);
-  const image = christmas ? nvImg(`/images/navidad/menu/${product.slug}.webp`) : product.image_url;
-  // 320 px para el teléfono (~11 KB), 640 px para pantallas grandes.
-  const srcSet = christmas
-    ? `${nvImg(`/images/navidad/menu/${product.slug}-sm.webp`)} 320w, ${nvImg(`/images/navidad/menu/${product.slug}.webp`)} 640w`
-    : undefined;
-  const tile = TILES[index % TILES.length];
+  const photo = menuPhoto(product, index);
   // Con varias opciones la tarjeta dice el precio más bajo y lo anuncia con
   // un texto a la vista ("Ver 3 opciones"): que se sepa que hay más y que
   // hay que tocar. Si todas cuestan lo mismo (sabores), sobra el "Desde".
@@ -108,12 +102,12 @@ function ProductCard({ product, index, onOpen }) {
 
   return (
     <li>
-      <button type="button" className="nv-card" onClick={() => onOpen(product)} style={{ "--nv-tile": tile }}>
-        <span className={`nv-card__img${christmas ? "" : " nv-card__img--plain"}`}>
-          {image ? (
+      <button type="button" className="nv-card" onClick={() => onOpen(product)} style={{ "--nv-tile": photo.tile }}>
+        <span className={`nv-card__img${photo.className}`}>
+          {photo.src ? (
             <img
-              src={image}
-              srcSet={srcSet}
+              src={photo.small ?? photo.src}
+              srcSet={photo.srcSet}
               sizes="(min-width: 1024px) 260px, (min-width: 640px) 30vw, 46vw"
               alt=""
               loading="lazy"
@@ -257,19 +251,18 @@ function ProductSheet({ product, onClose }) {
 
   if (!product) return null;
   const variants = pricedVariants(product);
-  const christmas = NAVIDAD_MENU_IMAGES.has(product.slug);
-  const image = christmas ? nvImg(`/images/navidad/menu/${product.slug}.webp`) : product.image_url;
+  const photo = menuPhoto(product);
 
   // En un portal sobre <body>: así todo lo demás (la app entera) queda inerte.
   return createPortal(
-    <div className="nv-sheet" role="dialog" aria-modal="true" aria-labelledby="nv-sheet-title">
+    <div className={`nv-sheet${FIN_DE_ANO ? " nv-sheet--noche" : ""}`} role="dialog" aria-modal="true" aria-labelledby="nv-sheet-title">
       <button type="button" className="nv-sheet__scrim" aria-label="Cerrar" onClick={onClose} tabIndex={-1} />
       <div ref={panelRef} className="nv-sheet__panel fb-sheet">
         <button ref={closeRef} type="button" className="nv-sheet__close" onClick={onClose} aria-label="Cerrar">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
         </button>
-        <div className={`nv-sheet__img${christmas ? "" : " nv-card__img--plain"}`} style={{ "--nv-tile": TILES[0] }}>
-          {image && <img src={image} alt={product.name} decoding="async" />}
+        <div className={`nv-sheet__img${photo.className}`} style={{ "--nv-tile": photo.tile }}>
+          {photo.src && <img src={photo.src} alt={product.name} decoding="async" />}
         </div>
         <div className="nv-sheet__body">
           <h3 id="nv-sheet-title" className="nv-sheet__name">{product.name}</h3>
@@ -364,7 +357,7 @@ export default function NavidadMenu() {
   return (
     <section id="carta" className="nv-menu">
       <div className="nv-menu__inner">
-        <p className="nv-menu__eyebrow">Bebidas y comida · Navidad</p>
+        <p className="nv-menu__eyebrow">{FIN_DE_ANO ? "Última carta del 2026" : "Bebidas y comida · Navidad"}</p>
         <h2 className="nv-menu__title">La carta</h2>
         <p className="nv-menu__lead">Toca una categoría para ir directo. Toca un producto para ver sus tamaños, precios y descripción.</p>
       </div>

@@ -4,7 +4,7 @@ import { Sparkles, Loader2, RotateCcw, ArrowRight, Mic, MicOff } from "lucide-re
 import useAudioRecorder from "@/hooks/useAudioRecorder";
 import { env } from "@/config/env";
 import { ENDPOINTS } from "@/services/api/endpoints";
-import { navidadPhoto } from "@/components/navidad/menuPhoto";
+import { seasonPhoto } from "@/components/navidad/menuPhoto";
 
 // ── Quiz config ──────────────────────────────────────────────────────────────
 
@@ -197,8 +197,8 @@ function LoadingState() {
 
 function ResultCard({ result, onReset }) {
   const { product, reason } = result;
-  const christmas = navidadPhoto(product.slug);
-  const image = christmas || product.image_url;
+  const season = seasonPhoto(product);
+  const image = season?.src || product.image_url;
 
   const handleViewInMenu = () => {
     document
@@ -215,12 +215,15 @@ function ResultCard({ result, onReset }) {
     >
       {/* Image */}
       {image && (
-        // Las navideñas son verticales: en 16:9 se les cortaría el gorro.
-        <div className={`rounded-xl overflow-hidden border border-white/10 ${christmas ? "w-52 max-w-full aspect-[4/5] self-center" : "w-full aspect-video"}`}>
+        // Las de temporada son verticales: en 16:9 se cortarían.
+        <div
+          className={`rounded-xl overflow-hidden border border-white/10 ${season ? "w-52 max-w-full aspect-[4/5] self-center" : "w-full aspect-video"}`}
+          style={season ? { background: season.tile } : undefined}
+        >
           <img loading="lazy" decoding="async"
             src={image}
             alt={product.name}
-            className="w-full h-full object-cover"
+            className={`w-full h-full ${season ? "object-contain" : "object-cover"}`}
           />
         </div>
       )}

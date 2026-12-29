@@ -619,7 +619,7 @@ button.nv-card:focus-visible {
    acento hacia abajo y las tarjetas de accesos del hero una sombra grande;
    sobre fondos de un solo color se leían como manchas. El !important pisa
    también las utilidades de Tailwind (shadow-[...]) de cada componente. */
-.theme-navidad :is(a, button, [role="button"], .fb-btn, .fb-pill, .fb-card, .fb-inset) {
+:is(.theme-navidad, .theme-fin-de-ano) :is(a, button, [role="button"], .fb-btn, .fb-pill, .fb-card, .fb-inset) {
   box-shadow: none !important;
 }
 
