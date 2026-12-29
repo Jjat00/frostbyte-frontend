@@ -12,8 +12,9 @@ const FIN_DE_ANO = isCampaign("fin-de-ano");
  * Foto de temporada de un producto de la carta, con el color que va detrás.
  *
  * Navidad: foto con su fondo ya puesto. Fin de año: recorte sin fondo sobre
- * el color del producto, sin accesorios. Si el producto no tiene foto de la
- * temporada, sale la de siempre, entera, sobre el mismo bloque plano.
+ * el color del producto, sin accesorios; mientras un producto no
+ * tenga la suya, sale la de Navidad. Sin ninguna de las dos, la de siempre,
+ * entera, sobre el mismo bloque plano.
  */
 export function menuPhoto(product, index = 0) {
   const { slug } = product;
@@ -26,7 +27,7 @@ export function menuPhoto(product, index = 0) {
       className: " nv-card__img--corte",
     };
   }
-  if (!FIN_DE_ANO && NAVIDAD_MENU_IMAGES.has(slug)) {
+  if (NAVIDAD_MENU_IMAGES.has(slug)) {
     const src = nvImg(`/images/navidad/menu/${slug}.webp`);
     return {
       src,
