@@ -36,6 +36,7 @@ export function mountFireworks({ canvas, area, stage, colors, light = false }) {
   let last = 0;
   let next = 0.2;
   let paused = false;
+  let pace = 1;
   const rockets = [];
   const sparks = [];
   const flashes = [];
@@ -138,7 +139,7 @@ export function mountFireworks({ canvas, area, stage, colors, light = false }) {
       next -= dt;
       if (next <= 0) {
         shot();
-        next = rand(0.45, 1.05);
+        next = rand(0.45, 1.05) * pace;
       }
     }
     draw(dt);
@@ -169,6 +170,10 @@ export function mountFireworks({ canvas, area, stage, colors, light = false }) {
       palette = tones;
       if (paused) return;
       for (let i = 0; i < (light ? 1 : 3); i += 1) shot();
+    },
+    /** Cuánto se espacian los que salen solos: 1 normal, más es más calma. */
+    setPace(value) {
+      pace = value;
     },
     /** Lanza uno hacia el punto tocado (coordenadas de la ventana). */
     launchAt(clientX, clientY) {

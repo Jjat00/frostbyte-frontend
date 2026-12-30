@@ -139,3 +139,134 @@
 .theme-fin-de-ano .nv-saludo {
   background: #1b2450;
 }
+
+/* ── Pide tu canción: la escena de la portada con la carátula ──────── */
+.nv-body #solicitar-cancion.fa-musica {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: flex-start;
+  padding-top: 4.5rem;
+  background: #0b0c18;
+}
+
+.fa-musica__fondo {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: 100svh;
+  max-height: 100%;
+  pointer-events: none;
+}
+
+.fa-musica__fondo canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fa-musica__fondo--plano {
+  background: radial-gradient(90% 60% at 50% 25%, #5c4316, transparent 75%);
+}
+
+.fa-musica__fondo--plano canvas:first-child {
+  display: none;
+}
+
+/* Arriba nace del color de la página y abajo se apaga: el buscador y la cola
+   se leen sobre oscuro. */
+.fa-musica__fondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0b0c18 0%, rgba(11, 12, 24, 0) 16%, rgba(11, 12, 24, 0) 36%, rgba(11, 12, 24, 0.8) 60%, #0b0c18 100%);
+}
+
+.fa-musica__escena {
+  position: relative;
+  z-index: 1;
+  /* La palabra arriba y la carátula abajo, montada sobre sus letras: así se
+     leen las dos. */
+  display: grid;
+  grid-template: 100% / 100%;
+  justify-items: center;
+  height: clamp(270px, 42svh, 400px);
+  cursor: pointer;
+}
+
+.fa-musica__escena > * {
+  grid-area: 1 / 1;
+}
+
+.fa-musica__palabra {
+  margin: 0;
+  font-family: "Navidad Display", var(--font-display);
+  font-size: clamp(8rem, min(46vw, 30svh), 20rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+/* Sin nada sonando, la palabra sola va al centro. */
+.fa-musica__palabra:only-child {
+  align-self: center;
+}
+
+.fa-musica__caratula {
+  align-self: end;
+  width: auto;
+  height: 66%;
+  max-width: 78vw;
+  border-radius: 1.1rem;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fa-musica__caratula {
+    animation: fa-caratula 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+}
+
+@keyframes fa-caratula {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.88) rotate(-5deg);
+  }
+}
+
+.nv-body #solicitar-cancion.fa-musica > .container {
+  padding-top: 1.5rem;
+}
+
+.nv-body #solicitar-cancion.fa-musica h2 {
+  font-family: "Navidad Display", var(--font-display);
+  font-size: clamp(2.3rem, 11vw, 3.6rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+}
+
+.fa-musica .fb-eyebrow {
+  color: rgba(255, 246, 228, 0.78);
+}
+
+/* Sobre color, los grises de siempre no se leen. */
+.fa-musica :is([class*="text-light/"], [class*="text-white/"]) {
+  color: rgba(255, 246, 228, 0.78);
+}
+
+.fa-musica input::placeholder {
+  color: rgba(255, 246, 228, 0.62);
+}
+
+.fa-musica .fb-card {
+  background: rgba(11, 12, 24, 0.72);
+}
+
+.fa-musica [class*="drop-shadow"] {
+  filter: none;
+}

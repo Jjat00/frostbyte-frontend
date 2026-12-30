@@ -18,6 +18,10 @@ const PumpkinVisualizer = haunted ? React.lazy(() => import('@/components/hallow
 const snowy = isCampaign('navidad');
 const SnowVisualizer = snowy ? React.lazy(() => import('@/components/navidad/SnowVisualizer')) : null;
 
+// En fin de año, la escena de la portada con la carátula de lo que suena.
+const festive = isCampaign('fin-de-ano');
+const MusicaPolvora = festive ? React.lazy(() => import('@/components/finDeAno/MusicaPolvora')) : null;
+
 const parseSyncedLyrics = (syncedLyrics) => {
   if (!syncedLyrics) return [];
   return syncedLyrics
@@ -130,7 +134,7 @@ const NowPlayingBar = ({ data }) => {
     <div className="mb-8">
       {/* Album art + info */}
       <div className="flex items-center gap-4 mb-4">
-        {data.image && (
+        {data.image && !(festive && data.is_playing) && (
           <img loading="lazy" decoding="async"
             src={data.image}
             alt={data.name}
@@ -338,7 +342,7 @@ const SolicitarCancion = ({ floor: floorProp, active = true }) => {
   return (
     <section
       id="solicitar-cancion"
-      className={`fb-section flex min-h-[80vh] flex-col justify-center${haunted ? ' hw-haunted' : ''}${snowy ? ' nv-musica' : ''}`}
+      className={`fb-section flex min-h-[80vh] flex-col justify-center${haunted ? ' hw-haunted' : ''}${snowy ? ' nv-musica' : ''}${festive ? ' fa-musica' : ''}`}
     >
       {/* Canvas animation - PROTAGONIST */}
       {haunted ? (
@@ -348,6 +352,10 @@ const SolicitarCancion = ({ floor: floorProp, active = true }) => {
       ) : snowy ? (
         <React.Suspense fallback={null}>
           <SnowVisualizer isPlaying={!!nowPlaying?.is_playing} trackKey={nowPlaying?.uri} />
+        </React.Suspense>
+      ) : festive ? (
+        <React.Suspense fallback={<div className="fa-musica__escena" />}>
+          <MusicaPolvora isPlaying={isSpotifyConnected && !!nowPlaying?.is_playing} trackKey={nowPlaying?.uri} cover={nowPlaying?.image} />
         </React.Suspense>
       ) : (
         <MusicVisualizer isPlaying={!!nowPlaying?.is_playing} />

@@ -26,6 +26,10 @@ const PumpkinVisualizer = haunted ? React.lazy(() => import("@/components/hallow
 const snowy = isCampaign("navidad");
 const SnowVisualizer = snowy ? React.lazy(() => import("@/components/navidad/SnowVisualizer")) : null;
 
+// En fin de año, la escena de la portada con la miniatura de lo que suena.
+const festive = isCampaign("fin-de-ano");
+const MusicaPolvora = festive ? React.lazy(() => import("@/components/finDeAno/MusicaPolvora")) : null;
+
 const formatDuration = (iso) => {
   if (!iso) return "";
   const match = iso.match(/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
@@ -237,8 +241,8 @@ const SolicitarVideo = ({ active = true }) => {
   return (
     <section
       id="solicitar-cancion"
-      className={`relative overflow-hidden min-h-[80vh] flex flex-col justify-center${haunted ? " hw-haunted" : ""}${snowy ? " nv-musica" : ""}`}
-      style={snowy ? undefined : { background: "linear-gradient(to bottom, #0a0a14, #0d0d1a, #0a0a14)" }}
+      className={`relative overflow-hidden min-h-[80vh] flex flex-col justify-center${haunted ? " hw-haunted" : ""}${snowy ? " nv-musica" : ""}${festive ? " fa-musica" : ""}`}
+      style={snowy || festive ? undefined : { background: "linear-gradient(to bottom, #0a0a14, #0d0d1a, #0a0a14)" }}
     >
       {/* Canvas animation - esfera 3D de particulas */}
       {haunted ? (
@@ -248,6 +252,10 @@ const SolicitarVideo = ({ active = true }) => {
       ) : snowy ? (
         <React.Suspense fallback={null}>
           <SnowVisualizer isPlaying={!!nowPlaying?.video_id} trackKey={nowPlaying?.video_id} />
+        </React.Suspense>
+      ) : festive ? (
+        <React.Suspense fallback={<div className="fa-musica__escena" />}>
+          <MusicaPolvora isPlaying={!!nowPlaying?.video_id} trackKey={nowPlaying?.video_id} cover={nowPlaying?.thumbnail} />
         </React.Suspense>
       ) : (
         <MusicVisualizer isPlaying={!!nowPlaying?.video_id} />
