@@ -150,7 +150,8 @@
   background: #0b0c18;
 }
 
-.fa-musica__fondo {
+.fa-musica__fondo,
+.fa-conteo__fondo {
   position: absolute;
   inset: 0 0 auto;
   z-index: 0;
@@ -159,7 +160,8 @@
   pointer-events: none;
 }
 
-.fa-musica__fondo canvas {
+.fa-musica__fondo canvas,
+.fa-conteo__fondo canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -170,7 +172,8 @@
   background: radial-gradient(90% 60% at 50% 25%, #5c4316, transparent 75%);
 }
 
-.fa-musica__fondo--plano canvas:first-child {
+.fa-musica__fondo--plano canvas:first-child,
+.fa-conteo__fondo--plano canvas:first-child {
   display: none;
 }
 
@@ -269,4 +272,148 @@
 
 .fa-musica [class*="drop-shadow"] {
   filter: none;
+}
+
+/* ── Conteo para el 2027: reloj digital gigante y pólvora ── */
+.fa-conteo {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0b0c18;
+  color: #fff6e4;
+  cursor: pointer;
+}
+
+.fa-conteo__fondo {
+  height: 100%;
+}
+
+.fa-conteo__fondo--plano {
+  background: radial-gradient(90% 50% at 50% 35%, #1b2450, transparent 78%);
+}
+
+/* Nace y termina en el color de la página; abajo oscurece para las cifras. */
+.fa-conteo__fondo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #0b0c18 0%, rgba(11, 12, 24, 0) 14%, rgba(11, 12, 24, 0) 30%, rgba(11, 12, 24, 0.5) 55%, #0b0c18 100%);
+}
+
+.fa-conteo__caja {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2rem;
+  max-width: 78rem;
+  margin: 0 auto;
+  padding: 7rem 1.5rem 4rem;
+}
+
+/* Franja de arriba donde estallan los cohetes que salen solos, para que no
+   caigan sobre el título; suben desde detrás de las cifras. */
+.fa-conteo__cielo {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 45%;
+}
+
+.fa-conteo__titulo {
+  margin: 0;
+  text-align: center;
+  font-family: "Navidad Display", var(--font-display);
+  font-size: clamp(2.4rem, 12vw, 4.4rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+/* Las columnas siguen las medidas de los dibujos (dos cifras de 60 con aire,
+   puntos de 34): así cifras y puntos quedan del mismo alto a cualquier ancho. */
+.fa-digital {
+  display: grid;
+  grid-template-columns: minmax(0, 126fr) minmax(0, 34fr) minmax(0, 126fr);
+  row-gap: 1.6rem;
+}
+
+.fa-digital__numero {
+  display: flex;
+  gap: 4.75%;
+}
+
+.fa-digital__cifra {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.fa-digital svg {
+  display: block;
+  height: auto;
+  overflow: visible;
+  transform: skewX(-4deg);
+}
+
+.fa-digital__puntos {
+  width: 100%;
+}
+
+.fa-digital .fa-digital__puntos--medio {
+  display: none;
+}
+
+.fa-digital__on {
+  fill: #ffd679;
+}
+
+.fa-digital__off {
+  fill: rgba(255, 214, 121, 0.09);
+}
+
+/* El brillo va en cada dibujo: solo se repinta la cifra que cambia. */
+.fa-digital__cifra,
+.fa-digital__puntos {
+  filter: drop-shadow(0 0 10px rgba(255, 176, 46, 0.55));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fa-digital__puntos--apagados {
+    opacity: 0.15;
+  }
+}
+
+.fa-digital__unidad {
+  display: block;
+  margin-top: 0.7rem;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 500;
+  color: rgba(255, 246, 228, 0.88);
+}
+
+.fa-digital--ano {
+  display: block;
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .fa-conteo__caja {
+    gap: 3rem;
+    padding: 8rem 2.5rem 5.5rem;
+  }
+
+  .fa-digital {
+    grid-template-columns: minmax(0, 126fr) minmax(0, 34fr) minmax(0, 126fr) minmax(0, 34fr) minmax(0, 126fr) minmax(0, 34fr) minmax(0, 126fr);
+  }
+
+  .fa-digital .fa-digital__puntos--medio {
+    display: block;
+  }
+
+  .fa-digital__unidad {
+    margin-top: 1.1rem;
+    font-size: 1.15rem;
+  }
 }
