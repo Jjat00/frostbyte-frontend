@@ -292,12 +292,13 @@
   background: radial-gradient(90% 50% at 50% 35%, #1b2450, transparent 78%);
 }
 
-/* Nace y termina en el color de la página; abajo oscurece para las cifras. */
+/* Nace y termina en el color de la página; detrás de las cifras
+   oscurece, para que las chispas no se crucen con ellas. */
 .fa-conteo__fondo::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #0b0c18 0%, rgba(11, 12, 24, 0) 14%, rgba(11, 12, 24, 0) 30%, rgba(11, 12, 24, 0.5) 55%, #0b0c18 100%);
+  background: linear-gradient(180deg, #0b0c18 0%, rgba(11, 12, 24, 0) 14%, rgba(11, 12, 24, 0) 20%, rgba(11, 12, 24, 0.88) 36%, rgba(11, 12, 24, 0.92) 75%, #0b0c18 100%);
 }
 
 .fa-conteo__caja {
@@ -330,16 +331,16 @@
 }
 
 /* Las columnas siguen las medidas de los dibujos (dos cifras de 60 con aire,
-   puntos de 34): así cifras y puntos quedan del mismo alto a cualquier ancho. */
+   puntos de 56): así cifras y puntos quedan del mismo alto a cualquier ancho. */
 .fa-digital {
   display: grid;
-  grid-template-columns: minmax(0, 126fr) minmax(0, 34fr) minmax(0, 126fr);
+  grid-template-columns: minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr);
   row-gap: 1.6rem;
 }
 
 .fa-digital__numero {
   display: flex;
-  gap: 4.75%;
+  gap: 10.45%;
 }
 
 .fa-digital__cifra {
@@ -351,7 +352,6 @@
   display: block;
   height: auto;
   overflow: visible;
-  transform: skewX(-4deg);
 }
 
 .fa-digital__puntos {
@@ -367,13 +367,13 @@
 }
 
 .fa-digital__off {
-  fill: rgba(255, 214, 121, 0.09);
+  fill: rgba(255, 214, 121, 0.025);
 }
 
 /* El brillo va en cada dibujo: solo se repinta la cifra que cambia. */
 .fa-digital__cifra,
 .fa-digital__puntos {
-  filter: drop-shadow(0 0 10px rgba(255, 176, 46, 0.55));
+  filter: drop-shadow(0 0 7px rgba(255, 176, 46, 0.35));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -386,9 +386,9 @@
   display: block;
   margin-top: 0.7rem;
   text-align: center;
-  font-size: 1rem;
-  font-weight: 500;
-  color: rgba(255, 246, 228, 0.88);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff6e4;
 }
 
 .fa-digital--ano {
@@ -398,6 +398,10 @@
   margin: 0 auto;
 }
 
+.fa-digital--ano .fa-digital__numero {
+  gap: 4.5%;
+}
+
 @media (min-width: 768px) {
   .fa-conteo__caja {
     gap: 3rem;
@@ -405,7 +409,7 @@
   }
 
   .fa-digital {
-    grid-template-columns: minmax(0, 126fr) minmax(0, 34fr) minmax(0, 126fr) minmax(0, 34fr) minmax(0, 126fr) minmax(0, 34fr) minmax(0, 126fr);
+    grid-template-columns: minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr);
   }
 
   .fa-digital .fa-digital__puntos--medio {
@@ -413,7 +417,7 @@
   }
 
   .fa-digital__unidad {
-    margin-top: 1.1rem;
-    font-size: 1.15rem;
+    margin-top: 1.25rem;
+    font-size: 1.4rem;
   }
 }

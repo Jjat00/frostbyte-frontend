@@ -1,8 +1,8 @@
 import React from "react";
 
 /**
- * Cifras de reloj digital, de siete segmentos. Los apagados se alcanzan a ver,
- * como en una pantalla de verdad. Solo dibuja: el texto para lectores de
+ * Cifras de reloj digital, de siete segmentos. Los apagados apenas se
+ * insinúan: si se notan, cuesta leer la cifra. Solo dibuja: el texto para lectores de
  * pantalla lo pone quien lo usa.
  *
  *    a
@@ -11,16 +11,16 @@ import React from "react";
  *  e   c
  *    d
  */
-const HALF = 6;
-const across = (y) => `8.5,${y} ${8.5 + HALF},${y - HALF} ${51.5 - HALF},${y - HALF} 51.5,${y} ${51.5 - HALF},${y + HALF} ${8.5 + HALF},${y + HALF}`;
-const down = (x, y) => `${x},${y} ${x + HALF},${y + HALF} ${x + HALF},${y + 45 - HALF} ${x},${y + 45} ${x - HALF},${y + 45 - HALF} ${x - HALF},${y + HALF}`;
+const HALF = 7;
+const across = (y) => `7.7,${y} ${7.7 + HALF},${y - HALF} ${52.3 - HALF},${y - HALF} 52.3,${y} ${52.3 - HALF},${y + HALF} ${7.7 + HALF},${y + HALF}`;
+const down = (x, y) => `${x},${y} ${x + HALF},${y + HALF} ${x + HALF},${y + 46.6 - HALF} ${x},${y + 46.6} ${x - HALF},${y + 46.6 - HALF} ${x - HALF},${y + HALF}`;
 const SEGMENTS = {
   a: across(7),
-  b: down(53, 8.5),
-  c: down(53, 56.5),
+  b: down(53, 7.7),
+  c: down(53, 55.7),
   d: across(103),
-  e: down(7, 56.5),
-  f: down(7, 8.5),
+  e: down(7, 55.7),
+  f: down(7, 7.7),
   g: across(55),
 };
 const LIT = ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"];
@@ -46,8 +46,8 @@ export const Digits = ({ text }) => (
 
 /** Los dos puntos, que laten cada segundo. */
 export const Colon = ({ lit, className = "" }) => (
-  <svg className={`fa-digital__puntos${lit ? "" : " fa-digital__puntos--apagados"} ${className}`} viewBox="0 0 34 110" aria-hidden="true">
-    <rect x="11" y="30" width="12" height="12" rx="1.5" className="fa-digital__on" />
-    <rect x="11" y="68" width="12" height="12" rx="1.5" className="fa-digital__on" />
+  <svg className={`fa-digital__puntos${lit ? "" : " fa-digital__puntos--apagados"} ${className}`} viewBox="0 0 56 110" aria-hidden="true">
+    <rect x="22" y="30" width="12" height="12" rx="1.5" className="fa-digital__on" />
+    <rect x="22" y="68" width="12" height="12" rx="1.5" className="fa-digital__on" />
   </svg>
 );
