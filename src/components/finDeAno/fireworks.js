@@ -6,11 +6,11 @@
  * Un lienzo 2D del alto de la pantalla, detrás de la palabra y del vaso. Se
  * detiene con setPaused() igual que el fondo líquido. En gama baja no hay
  * lanzamientos solos, solo al cambiar de producto o al tocar, con la mitad de
- * chispas; y mientras no hay nada en el aire no se pinta.
+ * chispas; y mientras no hay nada en el aire no se pinta. Con movimiento
+ * reducido no sale ninguno, tampoco si lo activan con la carta abierta.
  */
 const TAU = Math.PI * 2;
 const GOLD = "#ffd679";
-const MAX_SPARKS = 760;
 const rand = (a, b) => a + Math.random() * (b - a);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const pick = (list) => list[Math.floor(Math.random() * list.length)];
@@ -37,6 +37,11 @@ export function mountFireworks({ canvas, area, stage, colors, light = false }) {
   let next = 0.2;
   let paused = false;
   let pace = 1;
+  let pending = false;
+  // Tope de lo que hay en el aire, por si tocan muchas veces seguidas.
+  const maxSparks = light ? 184 : 760;
+  const maxRockets = light ? 3 : 10;
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
   const rockets = [];
   const sparks = [];
   const flashes = [];
@@ -67,7 +72,7 @@ export function mountFireworks({ canvas, area, stage, colors, light = false }) {
       const v = speed * (ring ? rand(0.9, 1) : Math.sqrt(Math.random()) * 1.05);
       sparks.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, fade: rand(0.36, 0.62), c: Math.random() < 0.7 ? main : pick(tones), w: rand(1.3, 3) });
     }
-    if (sparks.length > MAX_SPARKS) sparks.splice(0, sparks.length - MAX_SPARKS);
+    if (sparks.length > maxSparks) sparks.splice(0, sparks.length - maxSparks);
   };
 
   const draw = (dt) => {
@@ -147,9 +152,10 @@ export function mountFireworks({ canvas, area, stage, colors, light = false }) {
     else last = 0;
   };
   function wake() {
-    if (!paused && !raf) raf = requestAnimationFrame(frame);
+    if (!paused && !calm.matches && !raf) raf = requestAnimationFrame(frame);
   }
   function launch(x, y) {
+    if (paused || calm.matches || rockets.length >= maxRockets) return;
     rockets.push({ x: x + rand(-30, 30), y: box.y + box.h, tx: x, ty: y, t: 0, d: rand(0.55, 0.8) });
     wake();
   }
@@ -157,6 +163,24 @@ export function mountFireworks({ canvas, area, stage, colors, light = false }) {
   function shot() {
     const side = Math.random() < 0.5 ? rand(0.08, 0.34) : rand(0.66, 0.92);
     launch(box.x + box.w * side, box.y + box.h * rand(-0.06, 0.4));
+  }
+
+  const onCalm = () => {
+    if (calm.matches) {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+      rockets.length = 0;
+      sparks.length = 0;
+      flashes.length = 0;
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, canvas.width, canvas.height);
+    } else wake();
+  };
+  calm.addEventListener?.("change", onCalm);
+
+  function salvo() {
+    for (let i = 0; i < (light ? 1 : 3); i += 1) shot();
   }
 
   const ro = new ResizeObserver(measure);
@@ -168,8 +192,9 @@ export function mountFireworks({ canvas, area, stage, colors, light = false }) {
     /** Tonos del producto nuevo y una salva de tres. */
     celebrate(tones) {
       palette = tones;
-      if (paused) return;
-      for (let i = 0; i < (light ? 1 : 3); i += 1) shot();
+      // Detenida, la salva espera a que la escena se vea.
+      pending = paused;
+      if (!paused) salvo();
     },
     /** Cuánto se espacian los que salen solos: 1 normal, más es más calma. */
     setPace(value) {
@@ -186,12 +211,17 @@ export function mountFireworks({ canvas, area, stage, colors, light = false }) {
       if (paused) {
         cancelAnimationFrame(raf);
         raf = 0;
-      } else wake();
+        return;
+      }
+      if (pending) salvo();
+      pending = false;
+      wake();
     },
     destroy() {
       cancelAnimationFrame(raf);
       paused = true;
       ro.disconnect();
+      calm.removeEventListener?.("change", onCalm);
     },
   };
 }

@@ -174,8 +174,9 @@ const LiquidoHero = ({ season = NAVIDAD }) => {
       canvas: canvasRef.current,
       area: rootRef.current,
       palette: season.waitingPalette,
-      // Gama baja: un solo fotograma, a un tercio de resolución.
-      still: reducedMotion() || LOW_END,
+      // Gama baja: un solo fotograma, a un tercio de resolución. El movimiento
+      // reducido lo atiende el propio fondo.
+      still: LOW_END,
       scale: LOW_END ? 0.33 : TOUCH ? 0.4 : 0.5,
       onLost: () => rootRef.current?.classList.add("nv-liq--flat"),
     });
@@ -187,9 +188,9 @@ const LiquidoHero = ({ season = NAVIDAD }) => {
     };
   }, [season]);
 
-  // ── Pólvora, si la temporada la trae. Con movimiento reducido, no.
+  // ── Pólvora, si la temporada la trae. Con movimiento reducido no lanza.
   React.useEffect(() => {
-    if (!season.mountFireworks || reducedMotion()) return undefined;
+    if (!season.mountFireworks) return undefined;
     const instance = season.mountFireworks({
       canvas: skyRef.current,
       area: rootRef.current,
@@ -197,9 +198,21 @@ const LiquidoHero = ({ season = NAVIDAD }) => {
       colors: season.waitingPalette,
       light: LOW_END,
     });
-    instance?.setPaused(halted.current);
+    instance?.setPaused(true);
     sky.current = instance;
+    // Aparte de la portada: su lienzo mide una pantalla y la portada sigue
+    // más abajo con las tarjetas de servicios.
+    let visible = false;
+    const sync = () => instance?.setPaused(!visible || document.hidden);
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    io.observe(skyRef.current);
+    document.addEventListener("visibilitychange", sync);
     return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       instance?.destroy();
       sky.current = null;
     };
@@ -309,7 +322,6 @@ const LiquidoHero = ({ season = NAVIDAD }) => {
       const halt = !visible || document.hidden;
       halted.current = halt;
       liquid.current?.setPaused(halt);
-      sky.current?.setPaused(halt);
       cupStage.current?.setPaused(halt);
       if (halt) timer.current?.pause();
       else timer.current?.resume();

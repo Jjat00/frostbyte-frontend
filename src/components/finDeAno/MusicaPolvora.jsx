@@ -29,19 +29,16 @@ export default function MusicaPolvora({ isPlaying = false, trackKey = "", cover 
   React.useEffect(() => {
     const section = stageRef.current.closest("section");
     const low = isLowEnd();
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const liquid = mountLiquid({
       canvas: liquidCanvas.current,
       area: section,
       palette: glow(WAITING),
-      still: reduced || low,
+      still: low,
       scale: low ? 0.33 : isTouch() ? 0.4 : 0.5,
       onLost: () => setFlat(true),
     });
     if (!liquid) setFlat(true);
-    const sky = reduced
-      ? null
-      : mountFireworks({ canvas: skyCanvas.current, area: section, stage: stageRef.current, colors: WAITING, light: low });
+    const sky = mountFireworks({ canvas: skyCanvas.current, area: section, stage: stageRef.current, colors: WAITING, light: low });
     scene.current = { liquid, sky };
 
     let visible = false;
@@ -55,8 +52,9 @@ export default function MusicaPolvora({ isPlaying = false, trackKey = "", cover 
       visible = entry.isIntersecting;
       sync();
     });
-    // Lo que se mira es la escena, no la sección: la cola puede ser larga.
-    io.observe(liquidCanvas.current);
+    // Se mira el fondo, no la sección (la cola puede ser larga) ni el lienzo
+    // líquido, que sin WebGL queda oculto y no contaría como visible.
+    io.observe(liquidCanvas.current.parentElement);
     document.addEventListener("visibilitychange", sync);
 
     const onClick = (event) => {

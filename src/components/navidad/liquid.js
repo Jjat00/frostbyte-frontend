@@ -84,6 +84,10 @@ export function mountLiquid({ canvas, area, palette, still = false, scale: start
   const mouse = { x: 0, y: 0, ready: false };
   const state = { paused: false, dead: false, raf: 0, frozen: still, t0: performance.now(), prev: 0, samples: [] };
 
+  // Movimiento reducido: se atiende también si lo activan con la carta abierta.
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const halted = () => state.dead || state.paused || state.frozen || calm.matches;
+
   const resize = () => {
     canvas.width = Math.max(2, Math.round(canvas.clientWidth * scale));
     canvas.height = Math.max(2, Math.round(canvas.clientHeight * scale));
@@ -91,7 +95,7 @@ export function mountLiquid({ canvas, area, palette, still = false, scale: start
   resize();
   const observer = new ResizeObserver(() => {
     resize();
-    if (state.frozen || state.paused) draw(performance.now());
+    if (halted()) draw(performance.now());
   });
   observer.observe(canvas);
 
@@ -161,23 +165,32 @@ export function mountLiquid({ canvas, area, palette, still = false, scale: start
   };
 
   const frame = (now) => {
-    if (state.dead) return;
-    state.raf = requestAnimationFrame(frame);
+    state.raf = 0;
+    if (halted()) return;
     const dt = state.prev ? Math.min(0.05, (now - state.prev) / 1000) : 0.016;
     const frameMs = state.prev ? now - state.prev : 16;
     state.prev = now;
-    if (state.paused || state.frozen) return;
     draw(now, dt);
     watch(frameMs);
+    wake();
   };
+  // Detenido no pide fotogramas: ni fuera de pantalla ni cuando se degradó.
+  function wake() {
+    if (halted()) {
+      cancelAnimationFrame(state.raf);
+      state.raf = 0;
+      state.prev = 0;
+    } else if (!state.raf) state.raf = requestAnimationFrame(frame);
+  }
+  calm.addEventListener?.("change", wake);
 
   draw(performance.now());
-  if (!still) state.raf = requestAnimationFrame(frame);
+  wake();
 
   return {
     setPalette(next) {
       target = next.map(toRGB);
-      if (state.frozen || state.paused) {
+      if (halted()) {
         current.forEach((color, i) => color.splice(0, 3, ...target[i]));
         draw(performance.now());
       }
@@ -185,11 +198,13 @@ export function mountLiquid({ canvas, area, palette, still = false, scale: start
     setPaused(value) {
       state.paused = value;
       state.prev = 0;
+      wake();
     },
     destroy() {
       state.dead = true;
       cancelAnimationFrame(state.raf);
       observer.disconnect();
+      calm.removeEventListener?.("change", wake);
       area.removeEventListener("pointermove", onMove);
       area.removeEventListener("pointerleave", onLeave);
       canvas.removeEventListener("webglcontextlost", handleLost);
