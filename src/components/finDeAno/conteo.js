@@ -15,3 +15,20 @@ export function timeLeft(now, target = NEW_YEAR) {
     done: left === 0,
   };
 }
+
+const UNITS = [
+  ["days", "día", "días"],
+  ["hours", "hora", "horas"],
+  ["minutes", "minuto", "minutos"],
+  ["seconds", "segundo", "segundos"],
+];
+
+/**
+ * Las unidades que se muestran, sin los ceros de adelante: cuando ya no faltan
+ * días el reloj empieza en las horas, y en el último minuto quedan solo los
+ * segundos. Un cero en medio sí cuenta (1 día, 0 horas).
+ */
+export function unitsToShow(left) {
+  const first = UNITS.findIndex(([key]) => left[key] > 0);
+  return UNITS.slice(first < 0 ? UNITS.length - 1 : first).map(([key, one, many]) => ({ key, value: left[key], name: left[key] === 1 ? one : many }));
+}

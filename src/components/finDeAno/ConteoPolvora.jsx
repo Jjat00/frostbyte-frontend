@@ -1,13 +1,13 @@
 import React from "react";
-import { NEW_YEAR, timeLeft } from "./conteo";
+import { NEW_YEAR, timeLeft, unitsToShow } from "./conteo";
 import { Colon, Digits } from "./RelojDigital";
 import { usePolvora } from "./usePolvora";
 import "./fin-de-ano.css";
 
 /**
  * Conteo para el 2027, antes del saludo: un reloj digital gigante sobre la
- * pólvora de la portada. En el teléfono va en dos filas para que las cifras
- * salgan grandes. A la medianoche de Colombia el reloj marca 2027 y la
+ * pólvora de la portada. Muestra solo las unidades que faltan, siempre
+ * centradas, y en el teléfono va en dos filas para que salgan grandes. A la medianoche de Colombia el reloj marca 2027 y la
  * pólvora se acelera.
  *
  * Es un <aside> por lo mismo que SaludoNavidad: una <section> más les
@@ -16,7 +16,7 @@ import "./fin-de-ano.css";
 const NIGHT = ["#05060f", "#18214c", "#7d5716"];
 const GOLD = ["#4a2a05", "#d99a26", "#ffd679"];
 const two = (n) => String(n).padStart(2, "0");
-const amount = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const spoken = new Intl.ListFormat("es", { type: "conjunction" });
 
 /**
  * La hora, renovada justo al cambiar cada segundo. El reloj compartido de
@@ -39,7 +39,9 @@ function useExactSecond() {
 }
 
 export default function ConteoPolvora() {
-  const { days, hours, minutes, seconds, done } = timeLeft(useExactSecond());
+  const left = timeLeft(useExactSecond());
+  const { done } = left;
+  const units = unitsToShow(left);
   const { liquidCanvas, skyCanvas, stageRef, scene, flat } = usePolvora({ palette: NIGHT, colors: GOLD });
 
   React.useEffect(() => {
@@ -48,13 +50,7 @@ export default function ConteoPolvora() {
     scene.current.sky?.celebrate(GOLD);
   }, [done, scene]);
 
-  const beat = seconds % 2 === 0;
-  const group = (value, one, many) => (
-    <div>
-      <Digits text={two(value)} />
-      <span className="fa-digital__unidad">{value === 1 ? one : many}</span>
-    </div>
-  );
+  const beat = left.seconds % 2 === 0;
 
   return (
     <aside id="conteo" className="fa-conteo" aria-labelledby="fa-conteo-titulo">
@@ -78,18 +74,20 @@ export default function ConteoPolvora() {
           <>
             {/* Al lector de pantalla no se le cantan los segundos. */}
             <p role="timer" className="sr-only">
-              {days || hours || minutes
-                ? `${amount(days, "día", "días")}, ${amount(hours, "hora", "horas")} y ${amount(minutes, "minuto", "minutos")}`
+              {units.length > 1
+                ? spoken.format(units.slice(0, -1).map(({ value, name }) => `${value} ${name}`))
                 : "Menos de un minuto"}
             </p>
-            <div className="fa-digital" aria-hidden="true">
-              {group(days, "día", "días")}
-              <Colon lit={beat} />
-              {group(hours, "hora", "horas")}
-              <Colon lit={beat} className="fa-digital__puntos--medio" />
-              {group(minutes, "minuto", "minutos")}
-              <Colon lit={beat} />
-              {group(seconds, "segundo", "segundos")}
+            <div className={`fa-digital fa-digital--${units.length}`} aria-hidden="true">
+              {units.map(({ key, value, name }, i) => (
+                <React.Fragment key={key}>
+                  {i > 0 && <Colon lit={beat} />}
+                  <div className="fa-digital__grupo">
+                    <Digits text={two(value)} />
+                    <span className="fa-digital__unidad">{name}</span>
+                  </div>
+                </React.Fragment>
+              ))}
             </div>
           </>
         )}

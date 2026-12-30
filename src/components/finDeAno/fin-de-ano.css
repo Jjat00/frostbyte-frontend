@@ -336,6 +336,21 @@
   display: grid;
   grid-template-columns: minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr);
   row-gap: 1.6rem;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Sin días: las horas solas arriba, al centro, y debajo minutos y segundos. */
+.fa-digital--3 .fa-digital__grupo:first-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: 41.36%;
+}
+
+/* El último minuto: solo los segundos. */
+.fa-digital--1 {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 15rem;
 }
 
 .fa-digital__numero {
@@ -358,7 +373,9 @@
   width: 100%;
 }
 
-.fa-digital .fa-digital__puntos--medio {
+/* En el teléfono, los puntos que caerían entre una fila y la otra. */
+.fa-digital--4 .fa-digital__puntos:nth-child(4),
+.fa-digital--3 .fa-digital__puntos:nth-child(2) {
   display: none;
 }
 
@@ -408,11 +425,30 @@
     padding: 8rem 2.5rem 5.5rem;
   }
 
-  .fa-digital {
+  .fa-digital--4 {
     grid-template-columns: minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr);
   }
 
-  .fa-digital .fa-digital__puntos--medio {
+  .fa-digital--3 {
+    grid-template-columns: minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr) minmax(0, 56fr) minmax(0, 134fr);
+    max-width: 60rem;
+  }
+
+  .fa-digital--3 .fa-digital__grupo:first-child {
+    grid-column: auto;
+    width: 100%;
+  }
+
+  .fa-digital--2 {
+    max-width: 42rem;
+  }
+
+  .fa-digital--1 {
+    max-width: 20rem;
+  }
+
+  .fa-digital--4 .fa-digital__puntos:nth-child(4),
+  .fa-digital--3 .fa-digital__puntos:nth-child(2) {
     display: block;
   }
 

@@ -25,7 +25,20 @@ const SEGMENTS = {
 };
 const LIT = ["abcdef", "bc", "abdeg", "abcdg", "bcfg", "acdfg", "acdefg", "abc", "abcdefg", "abcdfg"];
 
+// El 1 solo enciende el costado derecho: se corre al centro de su espacio, o
+// un "14" se vería torcido. Va sin apagados, que ya no le coincidirían.
+const ONE = [down(30, 7.7), down(30, 55.7)];
+
 const Digit = React.memo(function Digit({ value }) {
+  if (value === 1) {
+    return (
+      <svg className="fa-digital__cifra" viewBox="0 0 60 110" aria-hidden="true">
+        {ONE.map((points) => (
+          <polygon key={points} points={points} className="fa-digital__on" />
+        ))}
+      </svg>
+    );
+  }
   return (
     <svg className="fa-digital__cifra" viewBox="0 0 60 110" aria-hidden="true">
       {Object.entries(SEGMENTS).map(([key, points]) => (
@@ -45,8 +58,8 @@ export const Digits = ({ text }) => (
 );
 
 /** Los dos puntos, que laten cada segundo. */
-export const Colon = ({ lit, className = "" }) => (
-  <svg className={`fa-digital__puntos${lit ? "" : " fa-digital__puntos--apagados"} ${className}`} viewBox="0 0 56 110" aria-hidden="true">
+export const Colon = ({ lit }) => (
+  <svg className={`fa-digital__puntos${lit ? "" : " fa-digital__puntos--apagados"}`} viewBox="0 0 56 110" aria-hidden="true">
     <rect x="22" y="30" width="12" height="12" rx="1.5" className="fa-digital__on" />
     <rect x="22" y="68" width="12" height="12" rx="1.5" className="fa-digital__on" />
   </svg>
