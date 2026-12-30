@@ -1,6 +1,6 @@
 {
   "anio": 2026,
-  "corte": "2026-12-28",
+  "corte": "2026-12-29",
   "productos": {
     "distintos": 158,
     "top": [
@@ -113,10 +113,10 @@
     }
   },
   "musica": {
-    "pedidas": 10725,
-    "distintas": 4038,
-    "artistas": 1524,
-    "minutos": 37935,
+    "pedidas": 10775,
+    "distintas": 4049,
+    "artistas": 1525,
+    "minutos": 38134,
     "primera": {
       "titulo": "En El Muelle de San Blas",
       "artista": "Maná",
@@ -128,8 +128,8 @@
         "titulo": "caperuza",
         "artista": "Fuerza Regida",
         "imagen": "https://i.scdn.co/image/ab67616d0000b273a2e90fbdec84b25e46573469",
-        "veces": 125,
-        "noches": 85
+        "veces": 126,
+        "noches": 86
       },
       {
         "titulo": "El Beneficio De La Duda",
@@ -184,7 +184,7 @@
     "topArtistas": [
       {
         "nombre": "Fuerza Regida",
-        "veces": 526
+        "veces": 528
       },
       {
         "nombre": "Luis Alberto Posada",
@@ -192,11 +192,11 @@
       },
       {
         "nombre": "Yeison Jimenez",
-        "veces": 369
+        "veces": 372
       },
       {
         "nombre": "Feid",
-        "veces": 216
+        "veces": 220
       },
       {
         "nombre": "Binomio de Oro de América",
@@ -204,7 +204,7 @@
       },
       {
         "nombre": "Blessd",
-        "veces": 187
+        "veces": 191
       },
       {
         "nombre": "Grupo Firme",
@@ -217,7 +217,7 @@
     ],
     "artista": {
       "nombre": "Fuerza Regida",
-      "veces": 526,
+      "veces": 528,
       "canciones": 50,
       "favoritas": [
         {
@@ -241,7 +241,7 @@
       {
         "slug": "popular",
         "nombre": "Popular y despecho",
-        "veces": 2358,
+        "veces": 2364,
         "cancion": {
           "titulo": "Mal Amor",
           "artista": "Luis Alberto Posada",
@@ -251,7 +251,7 @@
       {
         "slug": "corridos",
         "nombre": "Corridos",
-        "veces": 1654,
+        "veces": 1657,
         "cancion": {
           "titulo": "caperuza",
           "artista": "Fuerza Regida",
@@ -261,7 +261,7 @@
       {
         "slug": "reggaeton",
         "nombre": "Reggaetón",
-        "veces": 1613,
+        "veces": 1627,
         "cancion": {
           "titulo": "50 MIL PIEX",
           "artista": "Feid",
@@ -271,7 +271,7 @@
       {
         "slug": "vallenato",
         "nombre": "Vallenato",
-        "veces": 1069,
+        "veces": 1071,
         "cancion": {
           "titulo": "Ayer Y Hoy",
           "artista": "La Combinación Vallenata",
@@ -281,7 +281,7 @@
       {
         "slug": "rock",
         "nombre": "Rock y metal",
-        "veces": 784,
+        "veces": 791,
         "cancion": {
           "titulo": "Mujer Amante",
           "artista": "Rata Blanca",
@@ -291,7 +291,7 @@
       {
         "slug": "cumbia",
         "nombre": "Cumbia",
-        "veces": 610,
+        "veces": 616,
         "cancion": {
           "titulo": "Tormentos",
           "artista": "Rodolfo Aicardi",
@@ -301,7 +301,7 @@
       {
         "slug": "salsa",
         "nombre": "Salsa",
-        "veces": 575,
+        "veces": 577,
         "cancion": {
           "titulo": "Asia",
           "artista": "Willie Colón",
@@ -311,7 +311,7 @@
       {
         "slug": "balada",
         "nombre": "Balada",
-        "veces": 555,
+        "veces": 559,
         "cancion": {
           "titulo": "Reminiscencias",
           "artista": "Julio Jaramillo",
@@ -321,7 +321,7 @@
       {
         "slug": "pop",
         "nombre": "Pop",
-        "veces": 489,
+        "veces": 491,
         "cancion": {
           "titulo": "Dueles",
           "artista": "Jesse",
@@ -331,7 +331,7 @@
       {
         "slug": "rap",
         "nombre": "Rap",
-        "veces": 355,
+        "veces": 356,
         "cancion": {
           "titulo": "Las Muñequitas",
           "artista": "Mr Plata",
@@ -341,7 +341,7 @@
       {
         "slug": "bachata",
         "nombre": "Bachata y merengue",
-        "veces": 215,
+        "veces": 217,
         "cancion": {
           "titulo": "Que Se Mueran",
           "artista": "Romeo Santos",
@@ -379,7 +379,7 @@
         }
       }
     ],
-    "sinGenero": 206,
+    "sinGenero": 207,
     "generoDelMes": [
       {
         "mes": 1,
@@ -446,7 +446,7 @@
   "momentos": {
     "diaSemana": [
       0.33,
-      0.34,
+      0.36,
       0.3,
       0.39,
       0.82,
@@ -455,8 +455,8 @@
     ],
     "horaPico": 16,
     "mejorDia": "2026-12-25",
-    "diasAbiertos": 357,
-    "diasDelAnio": 362,
+    "diasAbiertos": 358,
+    "diasDelAnio": 363,
     "mejorNoche": {
       "fecha": "2026-09-18",
       "canciones": 182
